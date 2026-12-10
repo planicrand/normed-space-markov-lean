@@ -1,0 +1,122 @@
+name = "fhkl_refutation"
+version = "0.7.0"
+defaultTargets = ["FHKL", "FHKLDirect", "FHKLWalshSensitivity", "FHKLSharp", "FHKLCompletionVerified", "FHKLCompletion", "FHKLNormGeometry", "FHKLNormMarkov", "FHKLNormJets", "FHKLNormRoots", "FHKLNormMoving", "FHKLNormLower", "FHKLNormPoisson", "FHKLNormUpper", "FHKLNormConsequences"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "FHKL"
+
+[[lean_lib]]
+name = "FHKLRootWitness"
+
+[[lean_lib]]
+name = "FHKLCotRoot"
+
+[[lean_lib]]
+name = "FHKLDirect"
+
+[[lean_lib]]
+name = "FHKLBdd"
+
+[[lean_lib]]
+name = "FHKLWalshUpper"
+
+[[lean_lib]]
+name = "FHKLWalshVertex"
+
+[[lean_lib]]
+name = "FHKLWalshSampling"
+
+[[lean_lib]]
+name = "FHKLWalshLower"
+
+[[lean_lib]]
+name = "FHKLWalshSensitivity"
+
+[[lean_lib]]
+name = "FHKLHigher"
+
+[[lean_lib]]
+name = "FHKLRSFinite"
+
+[[lean_lib]]
+name = "FHKLCotAsymptotic"
+
+[[lean_lib]]
+name = "FHKLAnalytic"
+
+[[lean_lib]]
+name = "FHKLSharp"
+
+[[lean_lib]]
+name = "FHKLCompletion"
+
+[[lean_lib]]
+name = "FHKLCompletionCalculus"
+
+[[lean_lib]]
+name = "FHKLCompletionCot"
+
+[[lean_lib]]
+name = "FHKLCompletionMontel"
+
+[[lean_lib]]
+name = "FHKLCompletionPhase"
+
+[[lean_lib]]
+name = "FHKLCompletionVerified"
+
+[[lean_lib]]
+name = "FHKLCompletionRootLimit"
+
+[[lean_lib]]
+name = "FHKLCompletionCorner"
+
+[[lean_lib]]
+name = "FHKLCompletionPoisson"
+
+[[lean_lib]]
+name = "FHKLCompletionProjective"
+
+[[lean_lib]]
+name = "FHKLBernsteinNodes"
+
+[[lean_lib]]
+name = "FHKLBernsteinRational"
+
+[[lean_lib]]
+name = "FHKLBernsteinComparison"
+
+[[lean_lib]]
+name = "FHKLCompletionBernstein"
+
+[[lean_lib]]
+name = "FHKLNormGeometry"
+
+[[lean_lib]]
+name = "FHKLNormMarkov"
+
+[[lean_lib]]
+name = "FHKLNormJets"
+
+[[lean_lib]]
+name = "FHKLNormRoots"
+
+[[lean_lib]]
+name = "FHKLNormMoving"
+
+[[lean_lib]]
+name = "FHKLNormLower"
+
+[[lean_lib]]
+name = "FHKLNormPoisson"
+
+[[lean_lib]]
+name = "FHKLNormUpper"
+
+[[lean_lib]]
+name = "FHKLNormConsequences"

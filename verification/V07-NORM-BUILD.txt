@@ -1,0 +1,50 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib commit: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+$ lake build
+✔ [3229/3281] Built FHKLBernsteinRational (4.9s)
+✔ [3230/3281] Built FHKLWalshSampling (6.0s)
+✔ [3231/3281] Built FHKLCotRoot (7.6s)
+✔ [3232/3281] Built FHKLRootWitness (8.4s)
+✔ [3233/3281] Built FHKLNormGeometry (8.9s)
+ℹ [3235/3281] Built FHKL (12s)
+info: FHKL.lean:450:0: 'FHKL.lower_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:451:0: 'FHKL.upper_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:452:0: 'FHKL.not_eventual_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:453:0: 'FHKL.not_paper_eventual_linear_of_RSLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:454:0: 'FHKL.compare_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:455:0: 'FHKL.not_K_eventual_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:456:0: 'FHKL.K_dlogd_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3237/3281] Built FHKLBdd (3.1s)
+✔ [3238/3281] Built FHKLWalshUpper (3.6s)
+✔ [3239/3281] Built FHKLNormMarkov (7.2s)
+✔ [3241/3281] Built FHKLDirect (2.5s)
+✔ [3243/3281] Built FHKLWalshVertex (3.6s)
+✔ [3244/3281] Built FHKLWalshLower (3.7s)
+✔ [3245/3281] Built FHKLWalshSensitivity (2.6s)
+✔ [3247/3281] Built FHKLHigher (2.5s)
+✔ [3248/3281] Built FHKLRSFinite (2.8s)
+✔ [3249/3281] Built FHKLCotAsymptotic (8.1s)
+✔ [3250/3281] Built FHKLAnalytic (2.4s)
+✔ [3251/3281] Built FHKLSharp (6.7s)
+✔ [3253/3281] Built FHKLBernsteinNodes (6.0s)
+✔ [3254/3281] Built FHKLCompletionPhase (7.2s)
+✔ [3255/3281] Built FHKLCompletionCalculus (8.8s)
+✔ [3256/3281] Built FHKLCompletionMontel (8.8s)
+✔ [3257/3281] Built FHKLCompletionProjective (8.9s)
+✔ [3258/3281] Built FHKLCompletionCot (10s)
+✔ [3259/3281] Built FHKLBernsteinComparison (4.4s)
+✔ [3260/3281] Built FHKLCompletionCorner (11s)
+✔ [3261/3281] Built FHKLCompletionPoisson (11s)
+✔ [3262/3281] Built FHKLNormJets (3.7s)
+✔ [3264/3281] Built FHKLCompletionBernstein (5.7s)
+✔ [3265/3281] Built FHKLCompletionRootLimit (8.5s)
+✔ [3266/3281] Built FHKLNormPoisson (8.2s)
+✔ [3268/3281] Built FHKLCompletionVerified (2.2s)
+✔ [3270/3281] Built FHKLNormRoots (2.6s)
+✔ [3272/3281] Built FHKLCompletion (2.2s)
+✔ [3274/3281] Built FHKLNormMoving (5.1s)
+✔ [3276/3281] Built FHKLNormLower (5.8s)
+✔ [3278/3281] Built FHKLNormUpper (4.8s)
+✔ [3280/3281] Built FHKLNormConsequences (4.7s)
+Build completed successfully (3281 jobs).

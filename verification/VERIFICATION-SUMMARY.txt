@@ -1,0 +1,9 @@
+v0.7 delivery verification
+Lean 4.24.0; Mathlib commit f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Built from a fresh project directory with the pinned Mathlib cache.
+All 38 project libraries compiled (Lake reported 3281 jobs).
+The v0.7 kernel audit covered 19 declarations and the baseline audit another 15.
+Only propext, Classical.choice and Quot.sound appear in either audit.
+No sorry or project-specific axiom declarations in the shipped Lean sources.
+The v0.7 general-space limit, finite-dimensional face-diameter formula,
+and vanishing-constant criterion are unconditional theorems.
