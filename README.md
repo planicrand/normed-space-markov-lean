@@ -1,5 +1,7 @@
 # Sharp Markov asymptotics on real normed spaces (Lean 4)
 
+**Preprint v0.7:** [PDF](preprint/FHKL_paper_v0.7.pdf) · [LaTeX source](preprint/FHKL_paper_v0.7.tex)
+
 The unconditional endpoint is
 `FHKL.NormMarkov.markov_asymptotic` in `FHKLNormUpper.lean`.
 For an arbitrary real normed space and a fixed positive integer derivative
@@ -38,7 +40,7 @@ This repository reuses its verified scalar and complex-analytic machinery
 from commit `019a49bbdf075a3bc58a29e5457559e643652fff`.
 
 The Dini-rate refinement and the explicit smooth reflexive example are not
-part of this formalization. The preprint itself is not included.
+part of this formalization.
 
 ## Replay
 
