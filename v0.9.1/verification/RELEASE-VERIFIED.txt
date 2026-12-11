@@ -1,0 +1,9 @@
+Markov Constants v0.9.1
+Coverage: 54/54 numbered proved statements matched in COVERAGE.md.
+Lean 4.24.0; Mathlib v4.24.0, pinned by lake-manifest.json.
+lake --wfail build succeeded (3714 jobs).
+AuditStabilityFull.lean compiled with warningAsError=true.
+check_paper_audits.py verified 501 distinct declarations across all audit logs.
+Only propext, Classical.choice and Quot.sound are allowed dependencies.
+No sorryAx or project-specific axiom is accepted.
+The preprint compiled to 36 pages; the revised appendix is on page 35.

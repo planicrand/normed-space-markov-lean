@@ -1,0 +1,185 @@
+ℹ [3086/3250] Replayed FHKL
+info: FHKL.lean:450:0: 'FHKL.lower_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:451:0: 'FHKL.upper_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:452:0: 'FHKL.not_eventual_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:453:0: 'FHKL.not_paper_eventual_linear_of_RSLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:454:0: 'FHKL.compare_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:455:0: 'FHKL.not_K_eventual_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKL.lean:456:0: 'FHKL.K_dlogd_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3284/3618] Replayed FHKLPairedRecovery
+info: FHKLPairedRecovery.lean:129:0: 'FHKL.MarkovV091.Paired.profile_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPairedRecovery.lean:130:0: 'FHKL.MarkovV091.Paired.profile_reconstruct_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPairedRecovery.lean:131:0: 'FHKL.MarkovV091.Paired.log_norm_affine_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPairedRecovery.lean:132:0: 'FHKL.MarkovV091.Paired.affine_plane_norm_eq_of_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3286/3618] Replayed FHKLPairedCoefficients
+info: FHKLPairedCoefficients.lean:85:0: 'FHKL.MarkovV091.Paired.even_coeff_paired_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPairedCoefficients.lean:86:0: 'FHKL.MarkovV091.Paired.paired_even_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3288/3618] Replayed FHKLSpectralDuality
+info: FHKLSpectralDuality.lean:113:0: 'FHKL.MarkovV091.Spectrum.pressureFrom_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLSpectralDuality.lean:114:0: 'FHKL.MarkovV091.Spectrum.spectrum_nonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLSpectralDuality.lean:115:0: 'FHKL.MarkovV091.Spectrum.pressure_nonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3296/3618] Replayed MarkovSublinear
+info: MarkovSublinear.lean:254:0: 'FHKL.MarkovV09.hasRealRoots_iterate_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovSublinear.lean:255:0: 'FHKL.MarkovV09.norm_eval_zero_le_norm_eval_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovSublinear.lean:256:0: 'FHKL.MarkovV09.elementarySymmetric_imaginary_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovSublinear.lean:258:0: 'FHKL.MarkovV09.norm_coeff_affine_product_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovSublinear.lean:260:0: 'FHKL.MarkovV09.factorial_mul_elemSymm_ge_tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3298/3618] Replayed FHKLGeneralWeighted
+info: FHKLGeneralWeighted.lean:62:0: 'FHKL.MarkovV091.Weighted.normalized_jet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLGeneralWeighted.lean:63:0: 'FHKL.MarkovV091.Weighted.jet_log_max_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLGeneralWeighted.lean:64:0: 'FHKL.MarkovV091.Weighted.jet_log_one_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3300/3618] Replayed FHKLWeightedTransfer
+info: FHKLWeightedTransfer.lean:84:0: 'FHKL.MarkovV091.Weighted.jet_degree_budget_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLWeightedTransfer.lean:85:0: 'FHKL.MarkovV091.Weighted.complex_ordinary_jet_le_real_weighted_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3302/3618] Replayed MarkovCotangentTail
+info: MarkovCotangentTail.lean:244:0: 'FHKL.MarkovV09.harmonicTail_log_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovCotangentTail.lean:245:0: 'FHKL.MarkovV09.cotWeight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovCotangentTail.lean:246:0: 'FHKL.MarkovV09.cotTail_log_sub_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovCotangentTail.lean:248:0: 'FHKL.MarkovV09.cotTailAvailable_log_sub_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovCotangentTail.lean:249:0: 'FHKL.MarkovV09.cotTailAvailable_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3304/3618] Replayed MarkovSublinearSaddle
+info: MarkovSublinearSaddle.lean:181:0: 'FHKL.MarkovV09.norm_iteratedDeriv_le_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovSublinearSaddle.lean:182:0: 'FHKL.MarkovV09.log_factorial_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovSublinearSaddle.lean:183:0: 'FHKL.MarkovV09.norm_iteratedDeriv_le_sublinear_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovSublinearSaddle.lean:185:0: 'FHKL.MarkovV09.sublinearUpperError_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3306/3618] Replayed FHKLWeightedLimits
+info: FHKLWeightedLimits.lean:115:0: 'FHKL.MarkovV091.Weighted.eventual_lower_of_scaled_complex_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FHKLWeightedLimits.lean:117:0: 'FHKL.MarkovV091.Weighted.corner_witness_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3308/3618] Replayed MarkovCotangentWitness
+info: MarkovCotangentWitness.lean:79:0: 'FHKL.MarkovV09.pow_le_factorial_norm_coeff_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovCotangentWitness.lean:80:0: 'FHKL.MarkovV09.cotangent_affine_coeff_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3310/3618] Replayed FHKLSpectralCrossing
+info: FHKLSpectralCrossing.lean:59:0: 'FHKL.MarkovV091.Spectrum.integral_score_nonneg_of_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLSpectralCrossing.lean:60:0: 'FHKL.MarkovV091.Spectrum.integral_score_eq_zero_iff_of_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3312/3618] Replayed MarkovNormSublinearUpper
+info: MarkovNormSublinearUpper.lean:218:0: 'FHKL.MarkovV09.normed_slice_small_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovNormSublinearUpper.lean:219:0: 'FHKL.MarkovV09.eventually_normed_sublinear_upper_large_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3314/3618] Replayed FHKLScalarRatios
+info: FHKLScalarRatios.lean:28:0: 'FHKL.MarkovV091.K_div_M_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3316/3618] Replayed MarkovNormSublinearLower
+info: MarkovNormSublinearLower.lean:263:0: 'FHKL.MarkovV09.normed_moving_tail_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovNormSublinearLower.lean:265:0: 'FHKL.MarkovV09.eventually_normed_sublinear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3318/3618] Replayed FHKLSublinearLimit
+info: FHKLSublinearLimit.lean:38:0: 'FHKL.MarkovV091.normed_sublinear_limit_diverging_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3320/3618] Replayed MarkovNormSublinearLimit
+info: MarkovNormSublinearLimit.lean:114:0: 'FHKL.MarkovV09.normalizedSublinearMarkov_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovNormSublinearLimit.lean:115:0: 'FHKL.MarkovV09.eventually_normed_sublinear_upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovNormSublinearLimit.lean:116:0: 'FHKL.MarkovV09.normed_markov_sublinear_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3322/3618] Replayed FHKLHarrisLift
+info: FHKLHarrisLift.lean:211:0: 'FHKL.MarkovV091.Harris.normed_markov_eq_MOrder_of_unit_lifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FHKLHarrisLift.lean:213:0: 'FHKL.MarkovV091.Harris.plane_markov_eq_MOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLHarrisLift.lean:214:0: 'FHKL.MarkovV091.Harris.plane_initialSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLHarrisLift.lean:215:0: 'FHKL.MarkovV091.Harris.MOrder_sublinear_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3324/3618] Replayed MarkovScalarSublinear
+info: MarkovScalarSublinear.lean:299:0: 'FHKL.MarkovV09.eventually_scalar_sublinear_upper_large_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: MarkovScalarSublinear.lean:301:0: 'FHKL.MarkovV09.scalar_circle_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovScalarSublinear.lean:302:0: 'FHKL.MarkovV09.scalar_markov_sublinear_of_tail_and_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3326/3618] Replayed MarkovKOrderSublinear
+info: MarkovKOrderSublinear.lean:92:0: 'FHKL.MarkovV09.KOrder_scalar_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovKOrderSublinear.lean:93:0: 'FHKL.MarkovV09.KOrder_sublinear_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkovKOrderSublinear.lean:94:0: 'FHKL.MarkovV09.KOrder_sublinear_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3328/3618] Replayed FHKLPowerOrders
+info: FHKLPowerOrders.lean:105:0: 'FHKL.MarkovV091.powerOrder_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPowerOrders.lean:106:0: 'FHKL.MarkovV091.powerOrder_logRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPowerOrders.lean:107:0: 'FHKL.MarkovV091.powerOrder_renormalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPowerOrders.lean:109:0: 'FHKL.MarkovV091.powerOrder_normed_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPowerOrders.lean:110:0: 'FHKL.MarkovV091.powerOrder_MOrder_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPowerOrders.lean:112:0: 'FHKL.MarkovV091.powerOrder_KOrder_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3330/3618] Replayed FHKLProportionalFinite
+info: FHKLProportionalFinite.lean:222:0: 'FHKL.MarkovV091.Proportional.harrisSpectralFactor_no_upper_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FHKLProportionalFinite.lean:223:0: 'FHKL.MarkovV091.Proportional.factorial_elementary_cot_le_MOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FHKLProportionalFinite.lean:225:0: 'FHKL.MarkovV091.Proportional.half_le_odd_geomSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLProportionalFinite.lean:227:0: 'FHKL.MarkovV091.Proportional.root_factor_sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLProportionalFinite.lean:229:0: 'FHKL.MarkovV091.Proportional.harrisSpectralFactor_real_sq_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FHKLProportionalFinite.lean:231:0: 'FHKL.MarkovV091.Proportional.harrisSpectralFactor_degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLProportionalFinite.lean:232:0: 'FHKL.MarkovV091.Proportional.harrisSpectralFactor_eval_ir' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3332/3618] Replayed FHKLModalRadius
+info: FHKLModalRadius.lean:75:0: 'FHKL.MarkovV091.Proportional.exists_modal_radius_of_logConcave' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FHKLModalRadius.lean:77:0: 'FHKL.MarkovV091.Proportional.exists_modal_radius_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3334/3618] Replayed FHKLPositiveCoefficient
+info: FHKLPositiveCoefficient.lean:113:0: 'FHKL.MarkovV091.Proportional.positiveLogConcave_prod_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLPositiveCoefficient.lean:114:0: 'FHKL.MarkovV091.Proportional.exists_cotangent_modal_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3336/3618] Replayed FHKLProportionalComparison
+info: FHKLProportionalComparison.lean:227:0: 'FHKL.MarkovV091.Proportional.harris_factor_quotient_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLProportionalComparison.lean:228:0: 'FHKL.MarkovV091.Proportional.harris_factor_norm_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLProportionalComparison.lean:230:0: 'FHKL.MarkovV091.Proportional.harris_factor_quotient_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLProportionalComparison.lean:231:0: 'FHKL.MarkovV091.Proportional.MOrder_le_factorial_elementary_cot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3566/3618] Replayed FHKLGeneralCornerUpper
+info: FHKLGeneralCornerUpper.lean:92:6: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3570/3618] Replayed FHKLDiniCorner
+info: FHKLDiniCorner.lean:69:6: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3627/3714] Replayed FHKLFiniteLpDini
+info: FHKLFiniteLpDini.lean:110:28: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3638/3714] Replayed FHKLSmoothBadBlocks
+info: FHKLSmoothBadBlocks.lean:76:45: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3677/3714] Built FHKLStabilityWindow (3.8s)
+ℹ [3679/3714] Built FHKLStabilityNormRealization (4.1s)
+info: FHKLStabilityNormRealization.lean:171:0: 'FHKL.MarkovV091.Spectral.supportNormedAddCommGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLStabilityNormRealization.lean:172:0: 'FHKL.MarkovV091.Spectral.supportNormedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLStabilityNormRealization.lean:173:0: 'FHKL.MarkovV091.Spectral.support_axis_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLStabilityNormRealization.lean:174:0: 'FHKL.MarkovV091.Spectral.support_plane_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLStabilityNormRealization.lean:175:0: 'FHKL.MarkovV091.Spectral.support_plane_signInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3681/3714] Built FHKLStabilityTangent (2.7s)
+ℹ [3683/3714] Built FHKLStabilityConvolution (6.9s)
+info: FHKLStabilityConvolution.lean:107:0: 'FHKL.MarkovV091.Spectral.stabilityConv_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLStabilityConvolution.lean:108:0: 'FHKL.MarkovV091.Spectral.stabilityConv_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLStabilityConvolution.lean:109:0: 'FHKL.MarkovV091.Spectral.stability_deconvolution_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FHKLStabilityConvolution.lean:110:0: 'FHKL.MarkovV091.Spectral.stability_log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3685/3714] Built FHKLStabilityWindowBounds (3.5s)
+✔ [3687/3714] Built FHKLStabilityLogNorm (2.6s)
+✔ [3689/3714] Built FHKLStabilityDeconvExact (3.6s)
+✔ [3691/3714] Built FHKLStabilityCompensation (4.6s)
+✔ [3693/3714] Built FHKLStabilityUpperPlanar (4.0s)
+✔ [3695/3714] Built FHKLStabilityGaussianHide (4.1s)
+✔ [3697/3714] Built FHKLStabilityLogistic (2.5s)
+✔ [3699/3714] Built FHKLStabilityPrimitive (3.1s)
+✔ [3701/3714] Built FHKLStabilityPlaneLink (2.4s)
+✔ [3703/3714] Built FHKLStabilityOscillation (3.1s)
+✔ [3705/3714] Built FHKLStabilityOscDeriv (3.1s)
+✔ [3707/3714] Built FHKLStabilityWindowDecay (5.6s)
+✔ [3709/3714] Built FHKLStabilityOscTails (4.4s)
+✔ [3711/3714] Built FHKLStabilityOscMass (4.4s)
+✔ [3713/3714] Built FHKLStabilityLowerPlanar (3.4s)
+Build completed successfully (3714 jobs).

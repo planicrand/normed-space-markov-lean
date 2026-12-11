@@ -1,0 +1,21 @@
+FHKL.Completion.paper_main (k : ℕ) :
+  Filter.Tendsto (fun d => FHKL.KOrder d k / FHKL.scale d ^ k) Filter.atTop (nhds ((1 / Real.pi) ^ k)) ∧
+    Filter.Tendsto (fun d => FHKL.MOrder d k / FHKL.scale d ^ k) Filter.atTop (nhds ((2 / Real.pi) ^ k))
+FHKL.Completion.paper_walsh_asymptotic :
+  Filter.Tendsto (fun d => FHKL.S d / FHKL.scale d) Filter.atTop (nhds (2 / Real.pi))
+FHKL.Completion.paper_witness_second_term : FHKL.RootSecondTerm
+'FHKL.Completion.cot_riemann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.poisson_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.corner_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.envelope_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.normal_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.entire_bernstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.jet_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.root_local_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.phase_witness_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.projective_limit_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.phase_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.bernstein_finite_residue_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.paper_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.paper_walsh_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.paper_witness_second_term' depends on axioms: [propext, Classical.choice, Quot.sound]

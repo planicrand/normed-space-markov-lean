@@ -1,4 +1,14 @@
-# Sharp Markov asymptotics on real normed spaces (Lean 4)
+# Markov constants on real normed spaces
+
+## Preprint and Lean companion v0.9.1
+
+[Release directory](v0.9.1/) · [Preprint (PDF)](v0.9.1/preprint/Markov_Constants_v0.9.1.pdf) · [LaTeX](v0.9.1/preprint/Markov_Constants_v0.9.1.tex) · [Statement-to-Lean coverage](v0.9.1/COVERAGE.md)
+
+The Lean companion covers all 54 numbered proved statements in the v0.9.1 preprint. See the [reproduction instructions](v0.9.1/README.md) and [verification summary](v0.9.1/verification/RELEASE-VERIFIED.txt).
+
+## Earlier v0.7 companion
+
+### Sharp Markov asymptotics on real normed spaces (Lean 4)
 
 **Preprint v0.7:** [PDF](preprint/FHKL_paper_v0.7.pdf) · [LaTeX source](preprint/FHKL_paper_v0.7.tex)
 

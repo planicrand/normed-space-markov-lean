@@ -1,0 +1,29 @@
+import FHKLGeneralPoissonExact
+import FHKLScalarPoissonBoundary
+import FHKLInactiveCorner
+import FHKLNonsmoothExact
+import FHKLSechFourier
+import FHKLUniformWeightExact
+import FHKLCotSharpFinite
+import FHKLUniformWeightH1
+import FHKLUniformScaleKernel
+
+#print axioms FHKL.MarkovV091.paper_general_poisson_majorant
+#print axioms FHKL.MarkovV091.kernel_integrable_of_H1
+#print axioms FHKL.Completion.poisson_upper_majorant_complex_of_weight
+#print axioms FHKL.MarkovV091.paper_scalar_poisson_majorant
+#print axioms FHKL.MarkovV091.scalarPoisson_boundary_continuous
+#print axioms FHKL.MarkovV091.scalarPoisson_rescale
+#print axioms FHKL.MarkovV091.paper_inactive_corner
+#print axioms FHKL.MarkovV091.paper_inactive_corner_limit
+#print axioms FHKL.MarkovV091.polynomial_interval_to_disk
+#print axioms FHKL.MarkovV091.paper_nonsmooth_bounds
+#print axioms FHKL.MarkovV091.paper_nonsmooth_directional_gap
+#print axioms FHKL.MarkovV091.Spectral.sechAngularTransform_formula
+#print axioms FHKL.MarkovV091.paper_uniform_weight
+#print axioms FHKL.MarkovV091.smoothRemainder_integral
+#print axioms FHKL.MarkovV091.cotRemainder_linear_lower
+#print axioms FHKL.MarkovV091.poissonH1_of_log_bounds
+#print axioms FHKL.MarkovV091.choppedLogWeight_poissonH1
+#print axioms FHKL.MarkovV091.tail_kernel_bound
+#print axioms FHKL.MarkovV091.linearKernel_abs_le_half

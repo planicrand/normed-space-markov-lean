@@ -1,0 +1,7 @@
+'FHKL.MarkovV091.right_norm_support_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.two_norm_support_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.cornerH2_of_reflected_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.planar_norm_weight_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_planar_norm_corner_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_two_dimensional_norm_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_planar_norm_corner_all' depends on axioms: [propext, Classical.choice, Quot.sound]

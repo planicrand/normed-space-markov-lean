@@ -1,0 +1,196 @@
+import FHKLPlanarSpectrumExact
+import FHKLNearbyExact
+import FHKLExplicitExact
+import FHKLScalarCornerExact
+import FHKLPlanarNormBounds
+import FHKLPlanarSaddle
+import FHKLDegreeDeficit
+import FHKLProjectiveExact
+import FHKLUniformRoots
+import FHKLPlanarCoercive
+import FHKLPlanarDirectional
+import FHKLPlanarTilt
+import FHKLPlanarStable
+import FHKLPlanarPressure
+import FHKLPlanarFactor
+import FHKLCatalanLimit
+import FHKLProportionalSaddle
+import FHKLCotPressureLimit
+import FHKLProportionalComparison
+import FHKLPositiveCoefficient
+import FHKLProportionalFinite
+import FHKLHarrisLift
+import MarkovKOrderSublinear
+import FHKLPowerOrders
+import MarkovNormSublinearLimit
+import FHKLSublinearLimit
+import MarkovNormSublinearLower
+import FHKLScalarRatios
+import FHKLSpectralCrossing
+import MarkovNormSublinearUpper
+import FHKLCompletion
+import FHKLNormConsequences
+import FHKLWeightedLimits
+import MarkovCotangentWitness
+import FHKLSpectralDuality
+import FHKLPairedRecovery
+import FHKLPairedCoefficients
+import MarkovSublinear
+import MarkovCotangentTail
+import MarkovSublinearSaddle
+
+#print axioms FHKL.Completion.paper_main
+#print axioms FHKL.Completion.root_local_limit
+#print axioms FHKL.Completion.paper_walsh_asymptotic
+#print axioms FHKL.compare_constants_direct
+#print axioms FHKL.homogeneous_walsh_sensitivity_eq_projective
+#print axioms FHKL.NormMarkov.markov_asymptotic
+#print axioms FHKL.NormMarkov.markov_asymptotic_finiteDimensional
+#print axioms FHKL.NormMarkov.markov_vanishes_iff_uniformSmooth
+#print axioms FHKL.MarkovV091.Weighted.normalized_jet_mono
+#print axioms FHKL.MarkovV091.Weighted.jet_log_max_one
+#print axioms FHKL.MarkovV091.Weighted.jet_log_one_add
+#print axioms FHKL.MarkovV091.Weighted.complex_ordinary_jet_le_real_weighted_jet
+#print axioms FHKL.MarkovV091.Weighted.jet_degree_budget_mono
+#print axioms FHKL.MarkovV091.Spectrum.pressureFrom_spectrum
+#print axioms FHKL.MarkovV091.Spectrum.spectrum_nonexpansive
+#print axioms FHKL.MarkovV091.Spectrum.pressure_nonexpansive
+#print axioms FHKL.MarkovV091.Paired.even_coeff_paired_split
+#print axioms FHKL.MarkovV091.Paired.paired_even_mass_bound
+#print axioms FHKL.MarkovV091.Paired.profile_telescope
+#print axioms FHKL.MarkovV091.Paired.profile_reconstruct_tendsto
+#print axioms FHKL.MarkovV091.Paired.log_norm_affine_tail
+#print axioms FHKL.MarkovV091.Paired.affine_plane_norm_eq_of_profiles
+#print axioms FHKL.MarkovV09.norm_coeff_affine_product_ge
+#print axioms FHKL.MarkovV09.factorial_mul_elemSymm_ge_tail_mass
+#print axioms FHKL.MarkovV09.cotTailAvailable_tendsto
+#print axioms FHKL.MarkovV09.norm_iteratedDeriv_le_sublinear_saddle
+#print axioms FHKL.MarkovV09.sublinearUpperError_tendsto
+#print axioms FHKL.MarkovV091.Weighted.corner_witness_transfer
+#print axioms FHKL.MarkovV09.cotangent_affine_coeff_lower
+#print axioms FHKL.MarkovV091.Spectrum.integral_score_nonneg_of_crossing
+#print axioms FHKL.MarkovV091.Spectrum.integral_score_eq_zero_iff_of_crossing
+#print axioms FHKL.MarkovV09.eventually_normed_sublinear_upper
+#print axioms FHKL.MarkovV091.K_div_M_tendsto
+#print axioms FHKL.MarkovV09.normed_moving_tail_witness
+#print axioms FHKL.MarkovV09.eventually_normed_sublinear_lower
+#print axioms FHKL.MarkovV09.normed_markov_sublinear_tendsto
+#print axioms FHKL.MarkovV091.normed_sublinear_limit_diverging_orders
+#print axioms FHKL.MarkovV091.Harris.normed_markov_eq_MOrder_of_unit_lifts
+#print axioms FHKL.MarkovV091.Harris.plane_markov_eq_MOrder
+#print axioms FHKL.MarkovV091.Harris.MOrder_sublinear_tendsto
+#print axioms FHKL.MarkovV09.KOrder_sublinear_tendsto
+#print axioms FHKL.MarkovV091.powerOrder_normed_tendsto
+#print axioms FHKL.MarkovV091.powerOrder_MOrder_tendsto
+#print axioms FHKL.MarkovV091.powerOrder_KOrder_tendsto
+#print axioms FHKL.MarkovV091.Proportional.harrisSpectralFactor_no_upper_root
+#print axioms FHKL.MarkovV091.Proportional.factorial_elementary_cot_le_MOrder
+#print axioms FHKL.MarkovV091.Proportional.harrisSpectralFactor_real_sq_lower
+#print axioms FHKL.MarkovV091.Proportional.harrisSpectralFactor_degree_eq
+#print axioms FHKL.MarkovV091.Proportional.harrisSpectralFactor_eval_ir
+#print axioms FHKL.MarkovV091.Proportional.positiveLogConcave_prod_affine
+#print axioms FHKL.MarkovV091.Proportional.exists_cotangent_modal_radius
+#print axioms FHKL.MarkovV091.Proportional.harris_factor_quotient_real
+#print axioms FHKL.MarkovV091.Proportional.harris_factor_norm_on_circle
+#print axioms FHKL.Completion.polynomial_quotient_upper_half_plane
+#print axioms FHKL.MarkovV091.Proportional.harris_factor_quotient_upper
+#print axioms FHKL.MarkovV091.Proportional.harris_admissible_bound_complex
+#print axioms FHKL.MarkovV091.Proportional.cotangent_generating_sum
+#print axioms FHKL.MarkovV091.Proportional.MOrder_finite_two_sided
+#print axioms FHKL.MarkovV091.Proportional.MOrder_log_coefficient_gap
+#print axioms FHKL.MarkovV091.Proportional.cotLogPressure_minorant
+#print axioms FHKL.MarkovV091.Proportional.cotLogPressure_exists_modal
+#print axioms FHKL.MarkovV091.Proportional.cotLogPressure_pointwise_tendsto
+#print axioms FHKL.MarkovV091.Proportional.cotLogPressure_tendstoUniformlyOn
+#print axioms FHKL.MarkovV091.Proportional.cotIntegralPressure_hasDerivAt_logarithmic
+#print axioms FHKL.MarkovV091.Proportional.cotIntegralSlope_strictMono
+#print axioms FHKL.MarkovV091.Proportional.cotIntegralSlope_tendsto_atBot
+#print axioms FHKL.MarkovV091.Proportional.cotIntegralSlope_tendsto_atTop
+#print axioms FHKL.MarkovV091.Proportional.existsUnique_cotIntegralSlope_eq
+#print axioms FHKL.MarkovV091.Proportional.cotIntegralSlope_zero
+#print axioms FHKL.MarkovV091.Proportional.cotLogPressure_convex
+#print axioms FHKL.MarkovV091.Proportional.cotElementary_log_tendsto_at_saddle
+#print axioms FHKL.MarkovV091.Proportional.MOrder_coefficient_log_tendsto_at_saddle
+#print axioms FHKL.MarkovV091.Proportional.cotIntegralPressure_hasDerivAt_radius
+#print axioms FHKL.MarkovV091.Proportional.existsUnique_cotIntegralRadius
+#print axioms FHKL.MarkovV091.Proportional.MOrder_proportional_tendsto
+#print axioms FHKL.MarkovV091.Proportional.MOrder_half_tendsto_integral
+#print axioms FHKL.MarkovV091.Proportional.cotIntegralPressure_one
+#print axioms FHKL.MarkovV091.Proportional.MOrder_half_tendsto_catalan
+#print axioms FHKL.MarkovV091.Proportional.paper_proportional_MOrder
+
+#print axioms FHKL.MarkovV091.Spectral.exists_unitBall_norm_net
+#print axioms FHKL.MarkovV091.Spectral.exists_dual_unitBall_norming_family
+#print axioms FHKL.MarkovV091.Spectral.exists_upperHalfPlane_spectral_factor
+#print axioms FHKL.MarkovV091.Spectral.exists_spectral_factor_of_affine_family
+#print axioms FHKL.MarkovV091.Spectral.upperHalfPlane_factor_unique
+#print axioms FHKL.MarkovV091.Spectral.normalize_spectral_factor
+#print axioms FHKL.Completion.polynomial_log_eq_poisson_of_upperHalfPlane_zeroFree
+#print axioms FHKL.Completion.integrable_kernel_and_mass
+#print axioms FHKL.Completion.spectral_factor_poisson_pressure
+#print axioms FHKL.MarkovV091.Spectral.uniform_planar_spectral_factor
+#print axioms FHKL.MarkovV091.Spectral.uniform_coordinate_planar_spectral_factor
+#print axioms FHKL.MarkovV091.Spectral.even_poisson_eq_sech_integral
+#print axioms FHKL.MarkovV091.Spectral.spectral_factor_sech_pressure
+#print axioms FHKL.MarkovV091.Spectral.rotated_spectral_factor_real
+#print axioms FHKL.MarkovV091.Spectral.real_stable_factorization
+#print axioms FHKL.MarkovV091.Spectral.positive_stableLinearFactor
+#print axioms FHKL.MarkovV091.Spectral.positive_stableQuadraticFactor
+#print axioms FHKL.MarkovV091.Spectral.real_stable_coefficients_positive
+#print axioms FHKL.MarkovV091.Spectral.rotated_spectral_factor_positive
+#print axioms FHKL.MarkovV091.Spectral.tiltedMean_mul
+#print axioms FHKL.MarkovV091.Spectral.tiltedVariance_mul
+#print axioms FHKL.MarkovV091.Spectral.tilted_sum_first
+#print axioms FHKL.MarkovV091.Spectral.tilted_sum_second
+#print axioms FHKL.MarkovV091.Spectral.tilted_sum_centered
+#print axioms FHKL.MarkovV091.Spectral.stable_tiltedVariance_le
+#print axioms FHKL.MarkovV091.Spectral.tilted_exists_large_weight
+#print axioms FHKL.MarkovV091.Spectral.exists_positive_radius_tiltedMean
+#print axioms FHKL.MarkovV091.Spectral.tilted_exists_in_degree_window
+#print axioms FHKL.MarkovV091.Spectral.log_eval_exp_sub_tiltedMean_le
+#print axioms FHKL.MarkovV091.Spectral.directionalCoefficient_le_factor
+#print axioms FHKL.MarkovV091.Spectral.coefficient_le_directionalCoefficient_of_degree_budget
+#print axioms FHKL.MarkovV091.Spectral.rotated_coeff_eq
+#print axioms FHKL.MarkovV091.Spectral.directionalCoefficient_ge_window
+#print axioms FHKL.MarkovV091.Spectral.planar_directionalCoefficient_upper
+#print axioms FHKL.MarkovV091.Spectral.sechKernel_integrable_mass
+#print axioms FHKL.MarkovV091.Spectral.max_zero_le_sechPressure
+#print axioms FHKL.MarkovV091.Spectral.abs_saddle_le_of_uniform_pressure
+#print axioms FHKL.MarkovV091.projectiveLinearEquiv
+#print axioms FHKL.MarkovV091.paper_projective_formula
+#print axioms FHKL.MarkovV091.paper_projective_lemma
+#print axioms FHKL.MarkovV091.paper_KOrder_root_upper
+#print axioms FHKL.MarkovV091.paper_KOrder_root_lower
+#print axioms FHKL.MarkovV091.MOrder_root_uniform_subpolynomial
+#print axioms FHKL.MarkovV091.Weighted.paper_degree_deficit
+#print axioms FHKL.MarkovV091.Spectral.bddBelow_pressure_objective
+#print axioms FHKL.MarkovV091.Spectral.tendsto_pressure_variational_of_comparisons
+#print axioms FHKL.MarkovV091.Spectral.planar_pressure_lower_window
+#print axioms FHKL.MarkovV091.Spectral.planar_spare_degree_budget
+#print axioms FHKL.MarkovV091.Spectral.planar_directional_log_tendsto
+#print axioms FHKL.MarkovV091.Spectral.planar_directional_root_tendsto
+#print axioms FHKL.MarkovV091.Spectral.signInvariant_normalized_planar_bounds
+#print axioms FHKL.MarkovV091.Spectral.normalized_logProfile_asymptotes
+
+#print axioms FHKL.MarkovV091.Spectral.planar_slice_ne_zero
+#print axioms FHKL.MarkovV091.Spectral.homogeneousDirectional_eq_jet
+#print axioms FHKL.MarkovV091.Spectral.logProfile_convex
+#print axioms FHKL.MarkovV091.Spectral.logProfile_secant_bounds
+#print axioms FHKL.MarkovV091.Spectral.logProfile_lipschitz
+#print axioms FHKL.MarkovV091.Spectral.profileSlope_nonconstant
+#print axioms FHKL.MarkovV091.Spectral.sechProfile_hasDerivAt
+#print axioms FHKL.MarkovV091.Spectral.sechProfileSlope_strictMono
+#print axioms FHKL.MarkovV091.Spectral.planar_sechWeight_integrable
+#print axioms FHKL.MarkovV091.Spectral.planar_sechPressure_derivative
+#print axioms FHKL.MarkovV091.Spectral.planar_sechPressure_unique_saddle
+#print axioms FHKL.MarkovV091.Spectral.paper_proportional_directional_spectrum
+#print axioms FHKL.MarkovV091.Spectral.planar_pressureFrom_spectrum
+#print axioms FHKL.MarkovV091.paper_nearby_norming_functionals
+#print axioms FHKL.MarkovV091.width_eq_normOne
+#print axioms FHKL.MarkovV091.kappaSharp_eq_twice_initialSlope
+#print axioms FHKL.MarkovV091.paper_nearby_finite_dimensional
+#print axioms FHKL.MarkovV091.paper_nearby_markov_upper
+#print axioms FHKL.MarkovV091.paper_nearby_markov_lower
+#print axioms FHKL.cotSum_even_lower
+#print axioms FHKL.MarkovV091.paper_explicit_witness
+#print axioms FHKL.MarkovV091.paper_scalar_corner

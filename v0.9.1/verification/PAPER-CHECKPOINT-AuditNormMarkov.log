@@ -1,0 +1,35 @@
+FHKL.NormGeometry.modulus_ratio_tendsto.{u_2} (X : Type u_2) [NormedAddCommGroup X] [NormedSpace ℝ X] :
+  Filter.Tendsto (fun t => FHKL.NormGeometry.modulus X t / t) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds (FHKL.NormGeometry.initialSlope X))
+FHKL.NormGeometry.width_tendsto_twice_initialSlope.{u_2} (X : Type u_2) [NormedAddCommGroup X] [NormedSpace ℝ X] :
+  Filter.Tendsto (FHKL.NormGeometry.width X) (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 * FHKL.NormGeometry.initialSlope X))
+FHKL.NormMarkov.markov_asymptotic.{u_2} (X : Type u_2) [NormedAddCommGroup X] [NormedSpace ℝ X] (k : ℕ) (hk : 0 < k) :
+  Filter.Tendsto (fun d => FHKL.NormMarkov.markovConstant X d k / FHKL.NormMarkov.scale d ^ k) Filter.atTop
+    (nhds ((2 * FHKL.NormGeometry.initialSlope X / Real.pi) ^ k))
+FHKL.NormMarkov.markov_asymptotic_finiteDimensional.{u_2} (X : Type u_2) [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [FiniteDimensional ℝ X] (k : ℕ) (hk : 0 < k) :
+  Filter.Tendsto (fun d => FHKL.NormMarkov.markovConstant X d k / FHKL.NormMarkov.scale d ^ k) Filter.atTop
+    (nhds ((FHKL.NormMarkov.faceDiameter X / Real.pi) ^ k))
+FHKL.NormMarkov.markov_vanishes_iff_uniformSmooth.{u_2} (X : Type u_2) [NormedAddCommGroup X] [NormedSpace ℝ X] (k : ℕ)
+  (hk : 0 < k) :
+  Filter.Tendsto (fun d => FHKL.NormMarkov.markovConstant X d k / FHKL.NormMarkov.scale d ^ k) Filter.atTop (nhds 0) ↔
+    FHKL.NormMarkov.UniformSmooth X
+'FHKL.NormGeometry.norms_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormGeometry.twice_modulus_le_mul_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormGeometry.dilation_mul_width_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormGeometry.modulus_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormGeometry.width_tendsto_twice_initialSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.admissible_iff_unitBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.bounded_derivativeValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.homogeneousRoot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.moving_phase_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.witnessJetLower_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.poisson_upper_majorant_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.affine_integral_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.unit_slice_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.uniformJetUpper_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.markov_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.faceWidth_eq_twice_initialSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.faceWidth_eq_faceDiameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.markov_asymptotic_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.markov_vanishes_iff_uniformSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'FHKL.MarkovV091.Spectral.profileSlope_rightContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.profileSlope_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.profileStieltjes_probability' depends on axioms: [propext, Classical.choice, Quot.sound]

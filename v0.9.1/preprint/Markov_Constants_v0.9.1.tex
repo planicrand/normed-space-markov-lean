@@ -1,0 +1,1840 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xcolor}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage[expansion=false]{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cube}{\{-1,1\}}
+\newcommand{\Pspace}{\mathcal P_d}
+\newcommand{\Hclass}{\mathcal H_d}
+\newcommand{\Kclass}{\mathcal K_d}
+\newcommand{\cRS}{c_{\mathrm{RS}}}
+\title[Markov constants on real normed spaces]{Exact asymptotics of Markov constants for homogeneous polynomials on real normed spaces}
+\author{Teruaki Murakami}
+\hypersetup{pdfauthor={Teruaki Murakami},pdftitle={Exact asymptotics of Markov constants for homogeneous polynomials on real normed spaces}}
+\date{11 December 2026 --- preprint v0.9.1}
+\subjclass[2020]{Primary 41A17, 46G25; Secondary 46B20, 30D15, 31A15, 42A85, 44A15, 06E30}
+\keywords{Markov inequality, smoothness of norms, modulus of smoothness, homogeneous polynomials on normed spaces, Harris--Markov constants, weighted polynomial inequalities, homogeneous Walsh polynomials, inverse problems, spectral factorization}
+\begin{document}
+\begin{abstract}
+We ask how much of a real norm is recorded by the sharp bounds on directional derivatives of homogeneous polynomials. Let $\mu_{d,k}(X)$ be the optimal $k$th derivative constant in degree $d$ on a nonzero real normed space $X$, and let $\ell_X=\lim_{\tau\downarrow0}\rho_X(\tau)/\tau$ be the initial slope of its modulus of smoothness. For every fixed $k\geq1$ we prove
+$\mu_{d,k}(X)/(d\log d)^k\to(2\ell_X/\pi)^k$; throughout $1\leq k=o(d)$ we prove
+$\mu_{d,k}(X)^{1/k}/[d\log(d/k)]\to2\ell_X/\pi$.
+These limits are positive precisely when $X$ is not uniformly smooth. A smooth reflexive space attains the universal worst case. The sharp constant comes from a corner principle for weighted polynomials, proved by a Poisson scaling argument and an explicit roots-of-unity construction.
+When $k/d\to\alpha\in(0,1)$, we compute the universal rate; at $\alpha=1/2$ it involves Catalan's constant. For normalized sign-invariant planar norms, the rates at one fixed coordinate center and direction determine the entire norm, with optimal logarithmic stability for full spectral data and curvature rigidity at the square and diamond. A paired coefficient observable at two centers removes the sign invariance assumption. The scalar and Walsh results from the earlier preprint are included as applications; those asymptotics and the fixed-order normed-space limit have been verified in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+How much of the geometry of a norm can be recovered from sharp polynomial derivative bounds? For derivatives of order $k=o(d)$ in degree $d$, the leading constant on the logarithmic scale records just one number: the initial slope of the modulus of smoothness. In finite dimensions this slope detects corners; in infinite dimensions it can be maximal even when every unit vector has a unique norming functional. At proportional orders, the same number no longer determines the rate. In the planar setting studied here, the profile in one fixed direction contains enough information to reconstruct the norm. The corner principle explains the first regime, while spectral factorization turns the second into an inverse problem.
+
+\subsection{Markov constants of homogeneous polynomials}\label{sec:intro-normed}
+Let $d\geq1$ be an integer and let $\Pspace$ be the real polynomials of degree at most $d$. Consider the weighted class and the Harris--Markov constants
+\begin{equation}\label{eq:Hclass}
+\Hclass=\{h\in\Pspace:\abs{h(t)}\leq(1+\abs{t})^d\text{ for every }t\in\R\},\qquad
+M_{d,k}=\sup_{h\in\Hclass}\abs{h^{(k)}(0)}\quad(1\leq k\leq d).
+\end{equation}
+Derivatives are ordinary derivatives, without division by factorials, so that $M_{d,k}$ is the constant $c_{d,k}$ of \cite{Harris} and \cite[(1.1)]{RS}. We write $M_d=M_{d,1}$.
+
+Let $X$ and $Y$ be real normed spaces. A continuous $d$-homogeneous polynomial $P\colon X\to Y$ is a map $P(x)=A(x,\dots,x)$ for a bounded symmetric $d$-linear map $A\colon X^d\to Y$; its norm is $\norm{P}=\sup_{\norm{x}\leq1}\norm{P(x)}$. For $x,y\in X$ the map $t\mapsto P(x+ty)$ is a $Y$-valued polynomial of degree at most $d$, and following \cite{Harris} and \cite[(1.8)]{RS} we put
+\[
+ \widehat D^kP(x)y=\frac{d^k}{dt^k}P(x+ty)\Big|_{t=0},\qquad
+ \norm{\widehat D^kP}=\sup_{\norm{x}\leq1,\ \norm{y}\leq1}\norm{\widehat D^kP(x)y}.
+\]
+The optimal Markov constants are
+\begin{equation}\label{eq:mu}
+ \mu_{d,k}(X,Y)=\sup\{\norm{\widehat D^kP}:P\colon X\to Y\ d\text{-homogeneous},\ \norm{P}\leq1\},\qquad
+ \mu_{d,k}=\sup_{X,Y}\mu_{d,k}(X,Y).
+\end{equation}
+
+Harris \cite[Theorem 2]{Harris} (quoted as \cite[Theorem B]{RS}) proved that $\mu_{d,k}(X,Y)\leq M_{d,k}$ for all real normed spaces, with equality for $X=\ell^1(\R^2)$ and $Y=\R$. We use the following form of this reduction; the short proof is given in Section~\ref{sec:normed} to keep the paper self-contained.
+
+\begin{proposition}[Harris's reduction]\label{prop:harris}
+For real normed spaces $X,Y$ and $1\leq k\leq d$, one has
+\[
+ \mu_{d,k}(X,Y)\leq M_{d,k}.
+\]
+Suppose that $Y\neq\{0\}$ and that $X$ satisfies
+\begin{equation}\tag{$\star$}\label{eq:star}
+\begin{gathered}
+ \text{There is a linear map }T\colon X\to\ell^1(\R^2)\text{ with }\norm{T}\leq1,\\
+ \text{and there are }x_0,y_0\in X\text{ with }
+ \norm{x_0},\norm{y_0}\leq1,\quad Tx_0=e_1,\quad Ty_0=e_2.
+\end{gathered}
+\end{equation}
+Then $\mu_{d,k}(X,Y)=M_{d,k}$. Condition \eqref{eq:star} holds for $\ell^1(\R^n)$ and $\ell^\infty(\R^n)$ with $n\geq2$, for $\ell^1$, $c_0$ and $\ell^\infty$, for $C(K)$ with $K$ a compact Hausdorff space having at least two points, and for $L^1(\nu)$ whenever $\nu$ has two disjoint sets of finite positive measure.
+\end{proposition}
+
+In particular $\mu_{d,k}=M_{d,k}$. Our first result determines the leading asymptotics of these constants for every fixed derivative order.
+
+\begin{theorem}[Sharp asymptotic Markov constants]\label{thm:normed}
+For every fixed integer $k\geq1$,
+\[
+ \lim_{d\to\infty}\frac{\mu_{d,k}}{(d\log d)^k}=\Bigl(\frac2\pi\Bigr)^k .
+\]
+The same limit holds for $\mu_{d,k}(X,Y)$ whenever $Y\neq\{0\}$ and $X$ satisfies \eqref{eq:star}, for instance for $X=\ell^1(\R^2)$, $X=\ell^\infty(\R^n)$ with $n\geq2$, or $X=C(K)$ as in Proposition~\ref{prop:harris}.
+\end{theorem}
+
+Theorem~\ref{thm:normed} follows immediately from Proposition~\ref{prop:harris} and the one-variable Theorem~\ref{thm:asymptotic} below. For comparison, the complex analogue was settled by Harris: the complex Markov constants are $c^{\C}_{d,k}=d^dk!/(k^k(d-k)^{d-k})$ \cite[Theorem 2]{Harris}, as quoted in \cite[Section 1]{RS}, and for fixed $k$ these are asymptotic to $e^kk!\,k^{-k}d^k$. The real constants are larger by a factor of order $(\log d)^k$, and Theorem~\ref{thm:normed} identifies the constant in front.
+
+\subsection{Main results: exact constants for individual spaces}\label{sec:intro-dichotomy}
+Theorem~\ref{thm:normed} concerns the worst space. For an individual space write $\mu_{d,k}(X)=\mu_{d,k}(X,\R)$; by the Hahn--Banach theorem $\mu_{d,k}(X,Y)=\mu_{d,k}(X)$ whenever $Y\neq\{0\}$ (Remark~\ref{rem:scalar}). For $x$ in the unit sphere $S_X$ let $J(x)=\{f\in X^*:\norm f=1,\ f(x)=1\}$. The norm is smooth at $x$ if $J(x)$ consists of a single functional, and $X$ is smooth if this holds at every $x\in S_X$. Put
+\[
+\kappa^*(X)=\sup_{x\in S_X}\operatorname{diam}J(x)\in[0,2],
+\]
+where the diameter is taken in the dual norm. For $0<\delta\leq1/2$, define $\kappa_X(\delta)$ as the supremum of $f_+(y)-f_-(y)$ over $x,y\in S_X$ and norm-one real functionals $f_\pm$ satisfying $f_\pm(x\pm\delta y)=\norm{x\pm\delta y}$. Set
+\[
+ \kappa^\sharp(X)=\liminf_{\delta\downarrow0}\kappa_X(\delta).
+\]
+We will show that this lower limit is a limit. Let $\rho_X(\tau)=\sup\{\frac12(\norm{x+\tau y}+\norm{x-\tau y})-1:x,y\in S_X\}$ be the modulus of smoothness. The function $\rho_X(\tau)/\tau$ is nondecreasing, so $\ell_X:=\lim_{\tau\downarrow0}\rho_X(\tau)/\tau$ exists in $[0,1]$. The space $X$ is uniformly smooth if $\ell_X=0$. We call it Dini-smooth if $\int_0^{1/2}\rho_X(\tau)\tau^{-2}\,d\tau<\infty$. This holds whenever $\rho_X$ has power type $s>1$, in particular for Hilbert spaces and for $L^p(\nu)$ with $1<p<\infty$ \cite{LT}.
+
+\begin{theorem}[Exact asymptotic Markov constants]\label{thm:dichintro}
+Let $X$ be a nonzero real normed space and $k\geq1$ a fixed integer. Then
+\begin{equation}\label{eq:sharp-space}
+ \lim_{d\to\infty}\frac{\mu_{d,k}(X)}{(d\log d)^k}
+ =\left(\frac{\kappa^\sharp(X)}{\pi}\right)^k
+ =\left(\frac{2\ell_X}{\pi}\right)^k.
+\end{equation}
+Moreover, $0\leq\kappa^*(X)\leq\kappa^\sharp(X)\leq2$, and the following hold.
+\begin{enumerate}
+\item If $X$ is finite-dimensional, then $\kappa^\sharp(X)=\kappa^*(X)$.
+\item The limit in \eqref{eq:sharp-space} vanishes exactly when $X$ is uniformly smooth. If $X$ is Dini-smooth, there is a constant $B_X$ depending only on $\rho_X$ such that $\mu_{d,k}(X)\leq k!e^{B_X}d^k$ for all $d\geq8$ and $k\geq1$.
+\item There is a smooth reflexive space $X$ with $\kappa^*(X)=0$, $\kappa^\sharp(X)=2$, and $\mu_{d,k}(X)=M_{d,k}$ for all $1\leq k\leq d$.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{corollary}[Finite-dimensional spaces]\label{cor:findim}
+Let $X$ be nonzero and finite-dimensional and let $k\geq1$. The factor $(\log d)^k$ is present in $\mu_{d,k}(X)$ if and only if $X$ is not smooth, and then $\mu_{d,k}(X)\sim(\kappa^*(X)/\pi)^k(d\log d)^k$. For $\ell^p(\R^n)$ with $n\geq2$, the limit is $(2/\pi)^k$ if $p\in\{1,\infty\}$, while $\mu_{d,k}=O(d^k)$ if $1<p<\infty$.
+\end{corollary}
+
+The constant in \eqref{eq:sharp-space} is determined by the first-order behavior of the modulus of smoothness. In finite dimensions it can be read from the norming faces at actual corners. In infinite dimensions the same constant can be positive even when every point has a unique norming functional. For the upper bound we use functionals norming $x\pm\delta y$ to majorize $\log\norm{x+ty}$ near $0$ by a piecewise-linear function. For the matching lower bound we use two such functionals at a scale $\delta=o(1/d)$, adjust them to agree at $x$, and insert them into the homogeneous roots-of-unity product. The adjustment has asymptotically no cost in the norm.
+
+The same geometric invariant governs every derivative order that is small compared with the degree. The following result concerns $k$th roots, not a relative asymptotic for the unrooted constants. A zero limit gives a smaller order on the displayed scale, not necessarily an $O(d^k)$ bound for fixed $k$.
+
+\begin{theorem}[The sublinear transition]\label{thm:sublinear}
+Let $X$ be a nonzero real normed space and let $1\leq k=k(d)=o(d)$. Then
+\[
+ \frac{\mu_{d,k}(X)^{1/k}}{d\log(d/k)}\longrightarrow
+ \frac{\kappa^\sharp(X)}{\pi}=\frac{2\ell_X}{\pi}.
+\]
+With the same normalization, the limits for $K_{d,k}^{1/k}$ and $M_{d,k}^{1/k}$ are $1/\pi$ and $2/\pi$, respectively. In particular, for $k=\lfloor d^\alpha\rfloor$ with $0<\alpha<1$, normalization by $d\log d$ gives $(1-\alpha)$ times the corresponding fixed-order constant.
+\end{theorem}
+
+At proportional orders, Theorem~\ref{thm:proportionalM} gives a variational formula for the limit of $M_{d,k}^{1/k}/d$ when $k/d\to\alpha\in(0,1)$. Here $M_{d,k}$ is the universal constant, not the constant of a prescribed space. At $\alpha=1/2$ the limit is $\exp(4G/\pi-1)$, where $G$ is Catalan's constant, and the real and complex constants differ exponentially in $d$ (Remark~\ref{rem:catalan}). The examples at the end of Section~\ref{sec:growing} show that $\ell_X$ no longer determines the proportional behavior space by space. Section~\ref{sec:spectrum} computes a different quantity for normalized sign-invariant planar norms: the rate at the fixed center $e_1$ in direction $e_2$, with no supremum over centers or directions.
+
+\subsection{The one-variable problem and the corner of the weight}\label{sec:intro-onevar}
+Together with $\Hclass$ we use the class
+\[
+\Kclass=\{P\in\Pspace:\abs{P(t)}\leq\max(1,\abs{t}^d)\text{ for every }t\in\R\},\qquad
+K_{d,k}=\sup_{P\in\Kclass}|P^{(k)}(1)|,\qquad K_d=K_{d,1}.
+\]
+The degree restriction in the definition of $\Kclass$ is redundant: a nonzero polynomial of degree greater than $d$ cannot obey the growth bound as $t\to+\infty$. Thus $K_d$ agrees with the quantity introduced in \cite[Definition 5.5]{FHKL}, with the numbering referring to arXiv:1404.3396v3. The classes $\Hclass$ and $\Kclass$ are related by a projective change of variables (Lemma~\ref{lem:projective}), under which the point $0$ for $\Hclass$ corresponds to the point $1$ for $\Kclass$, where the weight exponent $\log\max(1,|x|)$ has a corner.
+
+\begin{theorem}[Sharp asymptotics]\label{thm:asymptotic}
+For every fixed integer $k\geq1$, as $d\to\infty$,
+\begin{equation}\label{eq:mainasymptotic}
+ \boxed{\displaystyle
+ \frac{K_{d,k}}{(d\log d)^k}\longrightarrow\frac1{\pi^k},\qquad
+ \frac{M_{d,k}}{(d\log d)^k}\longrightarrow\left(\frac2\pi\right)^k.}
+\end{equation}
+\end{theorem}
+The proof isolates the corner of $\log\max(1,|x|)$ at $1$ as the source of the logarithmic factor. After scaling by $(d\log d)^{-1}$, the admissible polynomials have subsequential limits in a Bernstein space of type $1/\pi$. An explicit family converges, after the same scaling, to $e^{iz/\pi}$, and suitable real parts give asymptotically extremizing polynomials for each fixed derivative order.
+
+The lower bound for $K_d$ comes from the following explicit family, whose analysis is elementary.
+
+\begin{theorem}[Explicit witness]\label{thm:explicit}
+For $d\geq1$, put $\zeta=\exp(2\pi i/(2d+1))$ and define the complex polynomial
+\[
+ Q_d(X)=\prod_{j=1}^d\frac{X-\zeta^j}{1-\zeta^j},\qquad
+ P_d=\operatorname{Im}_{\mathrm{coeff}}Q_d.
+\]
+Here $\operatorname{Im}_{\mathrm{coeff}}$ denotes taking the imaginary part of every coefficient. Then $P_d\in\Kclass$, $P_d(1)=0$, and
+\begin{equation}\label{eq:cotangent}
+ P_d'(1)=\frac12\sum_{j=1}^d\cot\frac{\pi j}{2d+1}.
+\end{equation}
+For every integer $m\geq1$, $P_{2m}'(1)\geq(m/\pi)\log(m+1)$. Moreover,
+\begin{equation}\label{eq:witness-asymptotic}
+ P_d'(1)=\frac d\pi\left(\log d+\gamma+\log\frac2\pi\right)+O(\log d)\qquad(d\to\infty),
+\end{equation}
+where $\gamma$ is Euler's constant. In particular, for every $C\in\R$ and $d_0\in\mathbb N$ there exist $d\geq d_0$ and $P\in\Kclass$ with $\abs{P'(1)}>Cd$.
+\end{theorem}
+The leading coefficient of this witness is optimal by Theorem~\ref{thm:asymptotic}.
+
+\begin{theorem}[Comparison of extremal constants]\label{thm:compare}
+For every integer $d\geq1$,
+\begin{equation}\label{eq:comparison}
+ \frac{M_d}{2}\leq K_d\leq\frac{M_d+d}{2}.
+\end{equation}
+\end{theorem}
+
+R\'ev\'esz and Sarantopoulos \cite[Theorem 1]{RS} proved that, for an absolute constant $\cRS>0$ and all $d\geq2$,
+\begin{equation}\label{eq:RS}
+ \cRS\, d\log d\leq M_d\leq3d\log d.
+\end{equation}
+
+\begin{corollary}[On the conjecture $K_d=\Theta(d)$]\label{cor:refute}
+For every $d\geq2$,
+\[
+ \frac{\cRS}{2}d\log d\leq K_d\leq\frac32d\log d+\frac d2.
+\]
+Consequently $K_d=\Theta(d\log d)$, $K_d/d\to\infty$, and $K_d/M_d\to1/2$ as $d\to\infty$.
+\end{corollary}
+
+\subsection{The corner principle and growing derivative orders}\label{sec:intro-corner}
+Theorem~\ref{thm:asymptotic} is an instance of a general principle. Let $Q\colon\R\to\R$ be a Borel weight with $\int_\R|Q(t)|(1+t^2)^{-1}dt<\infty$, and put $\Lambda_{d,k}(Q,x_0)=\sup\{|P^{(k)}(x_0)|:P\text{ real},\ \deg P\leq d,\ |P|\leq e^{dQ}\text{ on }\R\}$. If $Q$ has one-sided derivatives $a_\pm$ at $x_0$ with $\kappa=a_+-a_->0$, then for each fixed $k$
+\[
+\limsup_{d\to\infty}\frac{\Lambda_{d,k}(Q,x_0)}{e^{dQ(x_0)}(d\log d)^k}\leq\Bigl(\frac\kappa\pi\Bigr)^k
+\]
+(Theorem~\ref{thm:cornerQ}); only the jump $\kappa$ enters. Equality holds under a global parallelogram minorant condition (Theorem~\ref{thm:PC}), in particular at every corner of every weight $\log\norm{(t,1)}$ defined by a norm on $\R^2$ (Corollary~\ref{cor:norms}), but not at every convex corner (Proposition~\ref{prop:inactive}). At points where $Q$ is differentiable with a Dini remainder, the logarithmic factor disappears (Proposition~\ref{prop:smoothconcave}). Theorem~\ref{thm:dichintro} follows by applying these results to the weights $\log\norm{x+ty}$ and to their piecewise-linear majorants.
+
+For the scalar constants, Theorem~\ref{thm:growing} also bounds the unrooted ratios between $1-o(1)$ and $2+o(1)$ for $k=o(\log d/\log\log d)$.
+
+\subsection{Application to homogeneous Walsh polynomials}\label{sec:intro-walsh}
+The scalar estimates of Section~\ref{sec:intro-onevar} and their Walsh application appeared in the earlier preprint \cite{MurakamiScalar}. We include them to illustrate the corner mechanism and to distinguish pointwise sensitivity from the average total $L^1$ influence. Filmus, Hatami, Keller and Lifshitz \cite[Section~5.2]{FHKL} conjectured
+\begin{equation}\label{eq:conjecture}
+ K_d=\Theta(d).
+\end{equation}
+Their pointwise estimate was $2K_d$. Theorem~\ref{thm:asymptotic} gives $K_d\sim d\log d/\pi$; the conjecture about $K_d$ is false, but this does not settle the separate question about average influence. The elementary comparison with $M_d$ and the earlier lower bound in \eqref{eq:RS} already disprove the conjectured order. Theorem~\ref{thm:explicit} gives explicit witnesses and a self-contained refutation.
+
+For $f:\cube^n\to\R$, write its unique multilinear extension as
+\[
+ f(x)=\sum_{A\subseteq[n]}\widehat f(A)x^A,
+ \qquad x^A=\prod_{i\in A}x_i.
+\]
+We say that $f$ is $d$-homogeneous if $\widehat f(A)=0$ whenever $\abs{A}\neq d$. Write $D_i f(x)=(f(x)-f(x^{\oplus i}))/2$, where $x^{\oplus i}$ is obtained by flipping the $i$th coordinate. On the cube $D_i f(x)=x_i\partial_i f(x)$, so $\abs{D_i f(x)}=\abs{\partial_i f(x)}$. Define
+\begin{equation}\label{eq:S}
+ S_d=\sup_{\substack{n\geq d,\, f\not\equiv0\\f\text{ is }d\text{-homogeneous}}}
+ \frac{\max_{x\in\cube^n}\sum_{i=1}^n\abs{D_i f(x)}}{\norm{f}_{\infty}},
+\end{equation}
+where $\norm{f}_{\infty}=\max_{x\in\cube^n}\abs{f(x)}$.
+
+\begin{theorem}[Exact pointwise gradient constant]\label{thm:walsh}
+For every integer $d\geq1$,
+\begin{equation}\label{eq:sharp}
+ S_d=M_d=\sup_{P\in\Kclass}\abs{2P'(1)-dP(1)}.
+\end{equation}
+In particular, $S_d\sim(2/\pi)d\log d$ as $d\to\infty$. The lower bound may be approached by Walsh polynomials invariant under permutations within each of two disjoint variable blocks.
+\end{theorem}
+
+Harris's inequality applied to the multilinear extension on $\ell^\infty(\R^n)$ gives $S_d\leq M_d$, as in \cite[Theorem~3.6]{FHKL}. The converse realizes the sharp one-variable bound at cube vertices via the two-block construction of Section~\ref{sec:walsh}.
+
+\subsection{A finer invariant: proportional spectra of planar norms}\label{sec:intro-inverse}
+The proportional regime retains more than the initial slope of the modulus of smoothness. For a normalized planar norm with separate coordinate sign symmetries, keep the center $e_1$ and the direction $e_2$ fixed. Theorem~\ref{thm:spectrum} identifies the resulting coefficient rate as a function of $\alpha=k/d$: it is the negative Legendre transform of a Poisson average of the log norm. This directional spectrum determines the unit ball, even from exact data on an open interval of order ratios (Theorem~\ref{thm:spectrum-inverse}). For full data the inverse has a sharp logarithmic modulus of stability (Theorem~\ref{thm:stability-spectrum}). The square and diamond bound the curvature, with equality at one interior order ratio characterizing the corresponding norm (Theorem~\ref{thm:spectral-curvature}). Finally, Theorem~\ref{thm:two-center} replaces the individual derivatives by even coefficients of a reflected product: these paired observations remove the symmetry assumption, with recovery from two centers. This is a different observable, not an inversion of the unrestricted Markov constants.
+
+\subsection{Relation to previous work}\label{sec:previous}
+Harris \cite{Harris} reduced the universal problem to $M_{d,k}$ and proved $M_{d,k}\leq(Cd\log d)^k$. His subsequent work \cite{Harris98,HarrisOsc} treats finite-degree weighted coefficient extrema by oscillation and interpolation; see \cite[Tables I--II]{Harris98} for the numerical results through degree 20. R\'ev\'esz and Sarantopoulos \cite{RS} obtained the two-sided order $d\log d$ for $k=1$ by weighted potential theory; see also \cite{Revesz07,ST,Totik}. Their upper bound for the normalized first derivative is $e/\pi$, not its exact limit; Section~\ref{sec:sharp} discusses their higher-order estimate. Self-reciprocal polynomials and other weighted Bernstein inequalities supply related bounds \cite{KS,BE,Kilgore}; see \cite{BE2,Klurman} for different polynomial classes. For Hilbert spaces the quadratic weight reduces to trigonometric polynomials and gives $O(d^k)$ for fixed $k$ \cite{Harris75,Kilgore05,CS19,MS02}.
+
+R\'ev\'esz and Sarantopoulos, crediting Totik, already connect the corner of the weight to the logarithmic singularity of the equilibrium density. Our local argument gives the sharp coefficient $(\kappa/\pi)^k$ for the derivative bound and an explicit construction attaining it for norm weights. The normed-space limit identifies which geometric invariant survives the supremum over positions and directions. The Walsh lower bound extends the degree-two two-block example of \cite[Section~3.2]{FHKL} to all degrees; for related dimension-free inequalities in $L^p$, see \cite{EI}.
+
+In the proportional regime the weighted coefficient problem still lies in Harris's setting \cite{Harris98}; the spectrum gives it an inverse interpretation. The sharp stability result requires the lower-bound perturbations to remain actual norms, in contrast with unconstrained deconvolution by exponentially decaying multipliers \cite{Fan92}. The curvature comparison is related to dispersive ordering under convolution \cite{LewisThompson}. The literature comparison is not exhaustive.
+
+\subsection{Organization}
+Sections~\ref{sec:normed}--\ref{sec:sharp} develop the scalar model.
+Sections~\ref{sec:corner}--\ref{sec:growing} prove the corner principle and the fixed, sublinear, and universal proportional limits.
+Sections~\ref{sec:walsh} and~\ref{sec:scope} give the Walsh application and its implications for influence.
+Sections~\ref{sec:spectrum}--\ref{sec:paired} prove the direct and inverse results for planar norms.
+Appendix~\ref{sec:lean} specifies the scope of formal verification.
+
+\section{Reduction to one variable}\label{sec:normed}
+\begin{proof}[Proof of Proposition~\ref{prop:harris}]
+Upper bound. Let $P\colon X\to Y$ be $d$-homogeneous with $\norm{P}\leq1$, so that $\norm{P(z)}\leq\norm{z}^d$ for all $z\in X$. Fix $x,y\in X$ with $\norm{x},\norm{y}\leq1$ and a linear functional $\ell\in Y^*$ with $\norm{\ell}\leq1$, and put $h(t)=\ell(P(x+ty))$. Writing $P(x+ty)=\sum_{j=0}^d\binom dj t^jA(x^{[d-j]},y^{[j]})$ shows that $h\in\Pspace$. Since $\norm{x+ty}\leq1+\abs t$, we have $\abs{h(t)}\leq(1+\abs t)^d$, so $h\in\Hclass$ and
+\[
+ \abs{\ell(\widehat D^kP(x)y)}=\abs{h^{(k)}(0)}\leq M_{d,k}.
+\]
+Taking the supremum over $\ell$ (Hahn--Banach), $y$ and $x$ gives $\norm{\widehat D^kP}\leq M_{d,k}$.
+
+Lower bound. Assume \eqref{eq:star} and let $h(t)=\sum_{j=0}^da_jt^j\in\Hclass$. On $\ell^1(\R^2)$ define the $d$-homogeneous polynomial $H(\xi,\eta)=\sum_{j=0}^da_j\eta^j\xi^{d-j}$. For $\xi\neq0$, $H(\xi,\eta)=\xi^dh(\eta/\xi)$, so $\abs{H(\xi,\eta)}\leq\abs\xi^d(1+\abs\eta/\abs\xi)^d=(\abs\xi+\abs\eta)^d$; by continuity the bound also holds for $\xi=0$. Fix $y_1\in Y$ with $\norm{y_1}=1$ and set $P(x)=H(Tx)\,y_1$. Then $P$ is a continuous $d$-homogeneous polynomial with $\norm{P(x)}\leq\norm{Tx}_1^d\leq\norm{x}^d$, so $\norm{P}\leq1$. Moreover $P(x_0+ty_0)=H(1,t)y_1=h(t)y_1$, so $\widehat D^kP(x_0)y_0=h^{(k)}(0)y_1$ and $\norm{\widehat D^kP}\geq\abs{h^{(k)}(0)}$. Taking the supremum over $h\in\Hclass$ gives $\mu_{d,k}(X,Y)\geq M_{d,k}$.
+
+Examples. For $\ell^1(\R^n)$ ($n\geq2$) and $\ell^1$, let $T$ be the projection onto the first two coordinates, $x_0=e_1$, $y_0=e_2$. For $\ell^\infty(\R^n)$ ($n\geq2$), $c_0$ and $\ell^\infty$, let $Tx=((x_1+x_2)/2,(x_1-x_2)/2)$; then $\norm{Tx}_1=\max(\abs{x_1},\abs{x_2})\leq\norm{x}_\infty$, and $x_0=e_1+e_2$, $y_0=e_1-e_2$ satisfy $Tx_0=e_1$, $Ty_0=e_2$. For $C(K)$, choose distinct $s_1,s_2\in K$ and put $Tf=((f(s_1)+f(s_2))/2,(f(s_1)-f(s_2))/2)$, $x_0=1$, and let $y_0$ be a continuous function with values in $[-1,1]$, $y_0(s_1)=1$ and $y_0(s_2)=-1$, which exists by Urysohn's lemma. For $L^1(\nu)$, with disjoint sets $A,B$ of finite positive measure, put $Tf=(\int_Af\,d\nu,\int_Bf\,d\nu)$, $x_0=\mathbf 1_A/\nu(A)$ and $y_0=\mathbf 1_B/\nu(B)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:normed}]
+By Proposition~\ref{prop:harris}, $\mu_{d,k}=M_{d,k}$ and $\mu_{d,k}(X,Y)=M_{d,k}$ for the spaces described there. The limit follows from the second formula in \eqref{eq:mainasymptotic}.
+\end{proof}
+
+\section{An elementary roots-of-unity witness}\label{sec:witness}
+\begin{proof}[Proof of Theorem \ref{thm:explicit}]
+The retained roots $\zeta^j$, $1\leq j\leq d$, are distinct from $1$ and lie in the upper half-plane. Their conjugates are precisely the remaining nontrivial $(2d+1)$st roots. Pairing the factors gives, for every real $x$,
+\begin{align*}
+ |Q_d(x)|^2
+ &=\prod_{j=1}^{2d}\frac{x-\zeta^j}{1-\zeta^j}\\
+ &=\frac{1}{2d+1}\sum_{j=0}^{2d} x^j.
+\end{align*}
+Indeed, the numerator is the polynomial $(X^{2d+1}-1)/(X-1)=\sum_{j=0}^{2d}X^j$, and its evaluation at $1$ is $2d+1$. This is a polynomial identity and holds also at $x=1$. In particular,
+\[
+ |P_d(x)|^2\leq |Q_d(x)|^2
+ \leq\frac{1}{2d+1}\sum_{j=0}^{2d}|x|^j
+ \leq\max(1,|x|^{2d}).
+\]
+Taking square roots gives $P_d\in\Kclass$, since taking imaginary parts of coefficients does not increase the degree. Also $Q_d(1)=1$, hence $P_d(1)=0$.
+
+Differentiating the product at $1$, where each normalized factor is $1$, gives
+\[
+ Q_d'(1)=\sum_{j=1}^d\frac{1}{1-\zeta^j}.
+\]
+For $0<\theta<\pi$ the elementary identity
+\[
+ \frac{1}{1-e^{2i\theta}}=\frac12+\frac{i}{2}\cot\theta
+\]
+follows by multiplying numerator and denominator by $1-e^{-2i\theta}$. The imaginary part of the product derivative is the derivative of $P_d$ at the real point $1$. This proves \eqref{eq:cotangent}.
+
+All summands in \eqref{eq:cotangent} are positive, since $0<\pi j/(2d+1)<\pi/2$. For $d=2m$ and $1\leq j\leq m$, write $\theta=\pi j/(4m+1)$. Then $\theta<\pi/4$, so $\cos\theta\geq 1/2$ and $0<\sin\theta\leq\theta$. Consequently
+\[
+ \frac12\cot\theta\geq\frac{1}{4\theta}
+ =\frac{4m+1}{4\pi j}\geq\frac{m}{\pi j}.
+\]
+Summation and the integral bound $\sum_{j=1}^m1/j\geq\log(m+1)$ yield the stated even-degree estimate. Choosing $m\geq\max(1,d_0)$ with $m>\exp(2\pi C)$ gives $d=2m\geq d_0$ and $P_d'(1)>Cd$, proving the last assertion without any appeal to \eqref{eq:RS}.
+
+For the refined witness asymptotics, put $\tau_d=\pi/(2d+1)$ and
+\[
+ r(t)=\cot t-\frac1t\quad(0<t\leq\pi/2),\qquad r(0)=0.
+\]
+The expansion of sine and cosine at zero shows that $r$ is continuously differentiable on $[0,\pi/2]$. Its integral is
+\[
+ \int_0^{\pi/2}r(t)\,dt
+ =\left[\log\frac{\sin t}{t}\right]_0^{\pi/2}
+ =\log\frac2\pi.
+\]
+Since $d\tau_d=\pi/2-\tau_d/2$, the right-endpoint Riemann sum, including the missing interval of length $\tau_d/2$, gives
+\[
+ \tau_d\sum_{j=1}^d r(j\tau_d)=\log(2/\pi)+O(\tau_d).
+\]
+Writing $H_d=\sum_{j=1}^d j^{-1}$, we obtain
+\begin{align*}
+ P_d'(1)&=\frac{1}{2\tau_d}\bigl(H_d+\log(2/\pi)\bigr)+O(1)\\
+ &=\frac d\pi\bigl(\log d+\gamma+\log(2/\pi)\bigr)+O(\log d),
+\end{align*}
+using $H_d=\log d+\gamma+O(d^{-1})$. This proves \eqref{eq:witness-asymptotic}. The second term is for this explicit, unrenormalized family; it is not asserted to be the second term of $K_d$.
+\end{proof}
+
+\section{Projective equivalence of the weighted problems}\label{sec:projective}
+\begin{lemma}[Projective transformation]\label{lem:projective}
+For $h(t)=\sum_{j=0}^d a_j t^j\in\Pspace$, define
+\begin{equation}\label{eq:forward}
+ (T_dh)(s)=2^{-d}\sum_{j=0}^d a_j(s-1)^j(s+1)^{d-j}.
+\end{equation}
+Then $T_d$ is a linear bijection from $\Hclass$ onto $\Kclass$ in the sense that its underlying linear map on $\Pspace$ is invertible and maps the first class exactly onto the second. Moreover,
+\begin{equation}\label{eq:derivative}
+ (T_dh)(1)=h(0),\qquad (T_dh)'(1)=\frac{d h(0)+h'(0)}2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The expression in \eqref{eq:forward} is a polynomial of degree at most $d$. For $s\neq-1$, it can be written as
+\[
+ (T_dh)(s)=\left(\frac{s+1}{2}\right)^d h\left(\frac{s-1}{s+1}\right).
+\]
+If $h\in\Hclass$, then
+\begin{align*}
+ \abs{(T_dh)(s)}&\leq 2^{-d}\bigl(\abs{s+1}+\abs{s-1}\bigr)^d\\
+ &=\max(1,\abs{s})^d=\max(1,\abs{s}^d).
+\end{align*}
+Continuity supplies the inequality at $s=-1$. Thus $T_dh\in\Kclass$.
+
+Conversely, for $P(s)=\sum_{j=0}^d b_j s^j$, define
+\begin{equation}\label{eq:inverse}
+ (U_dP)(t)=\sum_{j=0}^d b_j(1+t)^j(1-t)^{d-j}.
+\end{equation}
+For $t\neq1$, this is $(1-t)^d P((1+t)/(1-t))$. If $P\in\Kclass$, then
+\[
+ \abs{(U_dP)(t)}\leq\max(\abs{1-t},\abs{1+t})^d=(1+\abs{t})^d.
+\]
+Again the exceptional point is covered by continuity. Direct substitution away from the exceptional points shows $U_dT_dh=h$ and $T_dU_dP=P$; these identities extend everywhere as polynomial identities. Hence the classes correspond exactly. Finally, the formula for $T_dh$ in a neighborhood of $s=1$ gives \eqref{eq:derivative} by differentiation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:compare}]
+The bijection and \eqref{eq:derivative} imply the exact variational identity
+\begin{equation}\label{eq:variational}
+ 2K_d=\sup_{h\in\Hclass}\abs{d h(0)+h'(0)}.
+\end{equation}
+Because $\abs{h(0)}\leq1$, the right-hand side is at most $d+M_d$. For the lower bound, the odd part $h_o(t)=(h(t)-h(-t))/2$ of any $h\in\Hclass$ is also in $\Hclass$, satisfies $h_o(0)=0$, and has $h_o'(0)=h'(0)$. Applying \eqref{eq:variational} to $h_o$ and taking the supremum gives $2K_d\geq M_d$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:refute}]
+The two-sided estimates follow from \eqref{eq:RS} and \eqref{eq:comparison}. Alternatively, the lower order of growth follows directly from Theorem \ref{thm:explicit}; only the upper estimate of \cite{RS} is then needed. In addition,
+\[
+ 0\leq\frac{K_d}{M_d}-\frac12\leq\frac{d}{2M_d}
+ \leq\frac{1}{2\cRS\log d}\longrightarrow0.
+\]
+The explicit witness in Theorem \ref{thm:explicit} already contradicts the eventual linear upper bound in \eqref{eq:conjecture}.
+\end{proof}
+
+\section{The complex-analytic upper bound}\label{sec:upper}
+Put $V(t)=\log\max(1,|t|)$, so that $\Kclass$ is the unit ball for the weighted norm with weight $e^{-dV}$. The essential fact is that $V$ has a corner at $t=1$. Its harmonic extension has a logarithmic singularity in the normal derivative at that point.
+
+\begin{lemma}[Poisson majorant]\label{lem:poisson}
+For $z=x+iy$ with $y>0$, let
+\[
+ \Phi(z)=\frac1\pi\int_{\R}\frac{yV(t)}{(t-x)^2+y^2}\,dt.
+\]
+The integral converges, and for every $P\in\Kclass$,
+\begin{equation}\label{eq:majorant}
+ |P(z)|\leq \exp(d\Phi(z)).
+\end{equation}
+The majorant on the lower half-plane is obtained by reflection, and its boundary value on the real line is $V$.
+\end{lemma}
+\begin{proof}
+The convergence follows from $V(t)=O(\log(2+|t|))$. The majorization is a half-plane version of the usual weighted potential-theoretic principle; see \cite{ST,RS} for the broader setting. We give a direct proof to handle the unbounded real line. Set $\Psi(z)=P(z)/(z+i)^d$, a rational function holomorphic in the upper half-plane and continuous on its closure, including infinity. On the real line,
+\[
+ \log|\Psi(t)|\leq d b(t),\qquad b(t)=V(t)-\log|t+i|.
+\]
+The function $b$ is bounded, continuous and tends to zero at infinity. Its Poisson integral $B$ extends continuously to the compactified closed half-plane, with boundary value zero at infinity. This follows, for example, by conformally mapping the half-plane to the disk and applying the Poisson formula to the continuous boundary data. The coefficient of $X^d$ in $P$ has modulus at most one by the growth constraint (and is zero if the degree is less than $d$), so $\limsup_{z\to\infty}\log|\Psi(z)|\leq0$. Applying the subharmonic maximum principle to $\log|\Psi|-dB$ in the disk gives $\log|\Psi(z)|\leq d B(z)$ (the zero polynomial is immediate).
+
+For completeness, the Poisson integral of $\log|t+i|$ equals $\log|z+i|$. Indeed, for $a>0$, differentiating the Poisson integral of $\frac12\log(t^2+a^2)$ in $a$ gives the convolution of the Poisson kernel at height $y$ with $a/(t^2+a^2)$; by the Poisson semigroup property it equals $(a+y)/(x^2+(a+y)^2)$. This is the $a$-derivative of $\frac12\log(x^2+(a+y)^2)$. The two expressions differ by a constant in $a$, which is zero on subtracting $\log a$ and letting $a\to\infty$ by dominated convergence: for $a\geq1$, the integrand after subtracting $\log a$ is bounded by the Poisson kernel at $z$ times $\tfrac12\log(1+t^2)$, which is integrable. Setting $a=1$ proves the identity. Thus $B(z)=\Phi(z)-\log|z+i|$ and \eqref{eq:majorant} follows. Reflection uses the reality of the coefficients; continuity of the Poisson integral at each finite boundary point follows from the continuity and logarithmic growth of $V$.
+\end{proof}
+
+\begin{lemma}[Corner scaling]\label{lem:corner}
+For every fixed $R>0$, uniformly for $|w|\leq R$ and $\operatorname{Im}w\geq0$,
+\begin{equation}\label{eq:corner}
+ \Phi(1+\varepsilon w)=\frac{\varepsilon\operatorname{Im}w}{\pi}\log\frac1\varepsilon+O_R(\varepsilon)
+ \qquad(\varepsilon\downarrow0),
+\end{equation}
+where $\Phi$ on the real axis means its boundary value.
+\end{lemma}
+\begin{proof}
+Write $w=u+iv$, initially with $v>0$. Since $V(1+s)=s_++O(s^2)$ near zero, the Poisson formula becomes
+\[
+ \Phi(1+\varepsilon w)=\frac{1}{\pi}\int_{\R}
+ \frac{\varepsilon v V(1+s)}{(s-\varepsilon u)^2+\varepsilon^2v^2}\,ds.
+\]
+Fix $\varrho>2R+1$ and take $\varepsilon$ small enough that $\varrho\varepsilon<1/2$. Split the integral into $|s|\leq \varrho\varepsilon$, $\varrho\varepsilon<|s|\leq 1/2$ and $|s|>1/2$. On the first region the boundary data have size $O_R(\varepsilon)$, so the contribution is $O_R(\varepsilon)$ by the unit mass of the Poisson kernel. On the third region the denominator is bounded below by a constant times $s^2$ and $\int_{|s|>1/2}V(1+s)s^{-2}\,ds$ is finite, giving the same estimate. On the middle region with $s<0$ the integrand vanishes. For $\varrho\varepsilon<s\leq1/2$, uniformly in $w$,
+\[
+ V(1+s)=s+O(s^2),\qquad
+ \frac1{(s-\varepsilon u)^2+\varepsilon^2v^2}
+ =\frac1{s^2}+O_R\left(\frac{\varepsilon}{s^3}\right).
+\]
+The product of these expressions is $1/s+O_R(1+\varepsilon/s^2)$. Integration gives
+\[
+ \frac{\varepsilon v}{\pi}\int_{\varrho\varepsilon}^{1/2}\frac{ds}{s}
+ +O_R(\varepsilon)=\frac{\varepsilon v}{\pi}\log\frac1\varepsilon+O_R(\varepsilon).
+\]
+All error bounds are independent of $v\in(0,R]$. For $v=0$, the real-axis bound $V(1+\varepsilon u)=O_R(\varepsilon)$ gives the required formula.
+\end{proof}
+
+\subsection{The scaling limit and Bernstein's inequality}
+For $d\geq2$ write $L_d=d\log d$ and $\varepsilon_d=L_d^{-1}$. For each $P\in\Kclass$ define $F_{d,P}(w)=P(1+\varepsilon_d w)$. Lemmas \ref{lem:poisson} and \ref{lem:corner} give, uniformly in $P$ and on each disk $|w|\leq R$,
+\begin{equation}\label{eq:normal}
+ |F_{d,P}(w)|\leq\exp\left(\frac{|\operatorname{Im}w|}{\pi}+o_R(1)\right),
+\end{equation}
+since $d\varepsilon_d=1/\log d$ and $d\varepsilon_d\log(1/\varepsilon_d)=1+(\log\log d)/\log d$. In particular, any sequence with $d\to\infty$ admits a subsequence converging locally uniformly on $\C$ to an entire function $F$ with
+\begin{equation}\label{eq:limitclass}
+ |F(w)|\leq e^{|\operatorname{Im}w|/\pi}.
+\end{equation}
+This is Montel's theorem applied using the locally uniform estimate \eqref{eq:normal}. The limit is real on the real axis, has exponential type at most $1/\pi$, and has supremum norm at most one on the real line.
+
+Recall the classical Bernstein inequality for entire functions of exponential type: if $F$ has type at most $\sigma$ and is bounded on $\R$, then $\norm{F'}_{L^\infty(\R)}\leq \sigma\norm{F}_{L^\infty(\R)}$; see \cite{Boas} or \cite[Eq.~(1)]{FO}. Differentiation preserves the type bound by Cauchy's integral formula, and iteration gives $\norm{F^{(k)}}_{L^\infty(\R)}\leq\sigma^k\norm{F}_{L^\infty(\R)}$ for every fixed $k$. Applied to \eqref{eq:limitclass}, this yields $|F^{(k)}(0)|\leq\pi^{-k}$.
+
+The derivative suprema are finite at each degree by interpolation at $d+1$ fixed distinct points of $[-1,1]$, where admissible polynomials have bounded values. If the bound below failed, one could select a sequence of degrees and admissible polynomials with scaled derivatives exceeding $\pi^{-k}$ by a fixed positive amount, using the definition of supremum. Passing to a locally uniformly convergent subsequence contradicts Bernstein's inequality, by convergence of derivatives at zero. Hence
+\begin{equation}\label{eq:upperK}
+ \limsup_{d\to\infty}\frac{K_{d,k}}{L_d^k}\leq \pi^{-k}.
+\end{equation}
+
+\section{Matching lower bounds and sharp asymptotics}\label{sec:sharp}
+\begin{lemma}[Local limit of the explicit witness]\label{lem:rootlimit}
+For $Q_d$ from Theorem \ref{thm:explicit},
+\begin{equation}\label{eq:rootlimit}
+ Q_d(1+\varepsilon_d w)\longrightarrow e^{iw/\pi}
+\end{equation}
+locally uniformly in the complex plane.
+\end{lemma}
+\begin{proof}
+Put $\beta_{d,j}=(1-\zeta_d^j)^{-1}$, with $\zeta_d=e^{2\pi i/(2d+1)}$. By \eqref{eq:cotangent} and \eqref{eq:witness-asymptotic},
+\[
+ \sum_{j=1}^d \beta_{d,j}=\frac d2+i\left(\frac d\pi\log d+O(d)\right).
+\]
+Also $|1-\zeta_d^j|=2\sin(\pi j/(2d+1))\geq4j/(2d+1)$ by concavity of sine on $[0,\pi/2]$. Consequently $\max_j|\beta_{d,j}|=O(d)$ and $\sum_j|\beta_{d,j}|^2=O(d^2)$. For each fixed $R$, all $|\varepsilon_d w\beta_{d,j}|\leq1/2$ when $d$ is sufficiently large and $|w|\leq R$. The logarithm defined by its power series at $1$ therefore gives
+\begin{align*}
+ Q_d(1+\varepsilon_d w)&=\prod_{j=1}^d(1+\varepsilon_d w\beta_{d,j})\\
+ &=\exp\left(\varepsilon_d w\sum_{j=1}^d \beta_{d,j}
+ +O_R\left(\varepsilon_d^2\sum_{j=1}^d|\beta_{d,j}|^2\right)\right).
+\end{align*}
+The linear term differs uniformly from $iw/\pi$ by $O_R((\log d)^{-1})$; the quadratic-and-higher logarithmic remainder is $O_R((\log d)^{-2})$. Thus the total error in the exponent is $O_R((\log d)^{-1})$, proving \eqref{eq:rootlimit}.
+\end{proof}
+
+\begin{proof}[Proof of the $K_{d,k}$ assertion of Theorem \ref{thm:asymptotic}]
+For a complex polynomial $Q$ write $Q^*(z)=\overline{Q(\overline z)}$ and $\operatorname{Re}_{\mathrm{coeff}} Q=(Q+Q^*)/2$. Define
+\[
+ P_{d,k}=\operatorname{Re}_{\mathrm{coeff}}(i^{-k}Q_d).
+\]
+For real $x$, $|P_{d,k}(x)|\leq |Q_d(x)|\leq\max(1,|x|)^d$, by the product identity in Section \ref{sec:witness}. Thus $P_{d,k}\in\Kclass$. Equation \eqref{eq:rootlimit} and its reflected counterpart imply local uniform convergence
+\[
+ P_{d,k}(1+\varepsilon_d w)\longrightarrow
+ \frac{i^{-k}e^{iw/\pi}+i^k e^{-iw/\pi}}{2}
+ =\cos(w/\pi-k\pi/2).
+\]
+The $k$th derivative of this limit at zero equals $\pi^{-k}$. Cauchy's formula for convergence of derivatives now gives $\liminf K_{d,k}/L_d^k\geq\pi^{-k}$. Together with \eqref{eq:upperK}, this proves the first formula in \eqref{eq:mainasymptotic}.
+\end{proof}
+
+\subsection{Transfer to Harris--Markov constants}
+\begin{proof}[Proof of the $M_{d,k}$ assertion of Theorem \ref{thm:asymptotic}]
+Use the inverse projective transformation $h=U_dP$ from \eqref{eq:inverse}. In the scaled variable, for $|w|\leq R$ and $d$ large,
+\begin{equation}\label{eq:scaledprojective}
+ h(\varepsilon_dw)=(1-\varepsilon_dw)^d
+ F_{d,P}\left(\frac{2w}{1-\varepsilon_dw}\right).
+\end{equation}
+The prefactor converges to one locally uniformly, since $d\varepsilon_d\to0$, and the argument converges locally uniformly to $2w$. Every sequence of admissible $h$ therefore has a subsequence for which the left-hand side converges locally uniformly to $F(2w)$ with $F$ satisfying \eqref{eq:limitclass}. Bernstein's inequality gives $|(F(2\cdot))^{(k)}(0)|\leq (2/\pi)^k$. The same near-maximizing-sequence argument as before yields the upper bound for $M_{d,k}/L_d^k$. For the lower bound, apply $U_d$ to $P_{d,k}$ from the preceding proof. Equation \eqref{eq:scaledprojective} then gives the limit $\cos(2w/\pi-k\pi/2)$, whose $k$th derivative at zero is $(2/\pi)^k$. This proves the second formula in \eqref{eq:mainasymptotic}.
+\end{proof}
+
+\begin{remark}[Comparison with the second-order estimate in \cite{RS}]\label{rem:RS}
+Theorem \ref{thm:asymptotic} agrees with the order of growth in \cite[Theorem 1]{RS} and sharpens the first-order asymptotic upper bound $e/\pi$ of \cite[Corollary 2]{RS}. For the second derivative, however, the printed statements in \cite[Lemma~7 and Corollary~4]{RS} require care.
+
+We recall the notation of \cite[(2.11)--(2.12)]{RS}. For a positive weight $w$ on $\R$ and $n\geq1$, the weighted Chebyshev constant is
+\[
+ E_n(w)=\inf\Bigl\{\sup_{x\in\R}\bigl|w(x)^n\bigl(x^n-p(x)\bigr)\bigr|:p\in\mathcal P_{n-1}\Bigr\},
+\]
+and \cite[Lemma 4]{RS} states that $1/E_n(w)$ is the largest leading coefficient of a polynomial $p\in\mathcal P_n$ with $\sup_x|p(x)w(x)^n|\leq1$. Lemma~7 of \cite{RS} uses the weight $w(x)=(|x|^m+(1+|x|)^m)^{-1/(m-2)}$ in (3.5) and asserts in (3.6) that $c_{m,2}=1/(2E_{m-2}(w))$.
+
+A finite-degree check, independent of our asymptotic analysis, suffices to see the discrepancy in (3.6). At $m=3$ the weight in (3.5) is $w(x)=(|x|^3+(1+|x|)^3)^{-1}$ and $E_1(w)$ involves monic linear polynomials. For every monic linear polynomial $x+b$, one of the two absolute values at $x=\pm1/2$ is at least $1/2$. Since $w(\pm1/2)=2/7$, its weighted norm is at least $1/7$, and $E_1(w)\geq1/7$. The printed (3.6) would therefore give $c_{3,2}=1/(2E_1(w))\leq7/2$. On the other hand $h(t)=3t^2$ is admissible, because $(1+|t|)^3-3t^2=1+3|t|+|t|^3\geq0$, and $h''(0)=6$. Thus (3.6), as printed, cannot hold under the ordinary-derivative definition (1.1) of \cite{RS}. This is consistent with Harris's tabulated extremal polynomial $6.9768501x^2-1$ for $m=3$ \cite[Table I]{Harris98}, whose second derivative at $0$ is about $13.95$.
+
+In the proof of Lemma~7, the identity for a polynomial $p(x)=\sum_j\beta_jx^j$ printed as $2p''(0)=\beta_2$ should be $p''(0)=2\beta_2$. Likewise the reciprocal polynomial with coefficient $\alpha_{m-2}$ at degree two has second derivative $2\alpha_{m-2}$ at zero, not $\alpha_{m-2}/2$. The upper-bound argument from the weighted coefficient estimate $|\beta_2|\leq1/E_{m-2}(w)$ thus gives $c_{m,2}\leq 2/E_{m-2}(w)$, a factor four larger than the printed bound. We do not claim that changing this coefficient restores the equality in Lemma~7: its other direction would require a separate admissibility argument.
+
+Correspondingly, the upper-bound derivation of (5.30), with the corrected coefficient and the same weighted estimates, yields $(e/\pi)^2\approx0.749$, compatible with the sharp limit $(2/\pi)^2\approx0.405$. The printed $(e/(2\pi))^2\approx0.187$ is contradicted by our explicit witness. The factor $4^{-\lfloor k/2\rfloor}$ in (5.31), obtained by iterating (5.30), is consequently not justified, and for fixed $k\geq2$ the printed bound is incompatible with Theorem~\ref{thm:asymptotic}. Our proof does not use these second-order estimates or assert uniformity when $k$ increases with $d$. This comparison concerns the available published text, without presuming whether a subsequent correction has appeared.
+\end{remark}
+
+\subsection{Finite-degree numerical illustration}\label{sec:numerics}
+The witness $P_d$ need not exhaust the weighted norm at finite degree. Put
+\[
+ A_d=\sup_{x\in\R}\frac{|P_d(x)|}{\max(1,|x|)^d}.
+\]
+From the root product, $x^d Q_d(1/x)=\overline{Q_d(x)}$ for real $x\ne0$, by applying the reciprocal identity to every normalized factor. Taking imaginary parts gives $x^dP_d(1/x)=-P_d(x)$, so $A_d=\max_{|x|\leq1}|P_d(x)|$. Since $P_d(1)=0$ and $P_d'(1)>0$, $0<A_d\leq1$. Applying the inverse projective map to $P_d/A_d$ gives the rigorous inequality
+\[
+ M_d\geq 2P_d'(1)/A_d.
+\]
+Moreover $A_d\to1$: the scaled $P_d$ converges to $\sin(w/\pi)$, and its values at the interior real point $w=-\pi^2/2$ have absolute value approaching one. Table~\ref{tab:finite} illustrates the finite-degree gain, not a second-order expansion of the optimal constants.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{r r r r r}
+\hline
+$d$ & $A_d$ & $2P_d'(1)$ & $2P_d'(1)/A_d$ & $M_d$ (Harris)\\
+\hline
+2 & 0.425325 & 1.701302 & 4.000000 & 4.000000\\
+3 & 0.446717 & 3.102238 & 6.944531 & 6.976850\\
+4 & 0.466201 & 4.692908 & 10.066280 & 10.392305\\
+5 & 0.482359 & 6.428686 & 13.327587 & 13.889998\\
+6 & 0.495820 & 8.282189 & 16.704011 & 17.614678\\
+7 & 0.507219 & 10.234827 & 20.178323 & 21.411366\\
+8 & 0.517030 & 12.273122 & 23.737740 & 25.358580\\
+9 & 0.525596 & 14.386845 & 27.372415 & 29.365943\\
+10 & 0.533168 & 16.567960 & 31.074531 & 33.485122\\
+11 & 0.539931 & 18.809988 & 34.837734 & 37.655346\\
+12 & 0.546026 & 21.107587 & 38.656761 & 41.914185\\
+13 & 0.551560 & 23.456282 & 42.527179 & 46.217198\\
+14 & 0.556619 & 25.852266 & 46.445206 & 50.593432\\
+15 & 0.561270 & 28.292262 & 50.407577 & 55.008544\\
+16 & 0.565569 & 30.773418 & 54.411443 & 59.485946\\
+17 & 0.569560 & 33.293228 & 58.454300 & 63.998042\\
+18 & 0.573280 & 35.849478 & 62.533927 & 68.564278\\
+19 & 0.576761 & 38.440190 & 66.648342 & 73.161829\\
+20 & 0.580029 & 41.063594 & 70.795765 & 77.807218\\
+\hline
+\end{tabular}
+\caption{Numerical comparison with Harris's tabulated extremal polynomials \cite[Tables I--II]{Harris98}. By \cite[Abstract]{Harris98}, the polynomial $P$ of Table I is extremal for $|p^{(k)}(0)|$ when $k$ and the degree have opposite parity, and the polynomial $Q$ of Table II when they have the same parity. Accordingly the last column lists the coefficient of $x$ in $P$ for even $d$ and in $Q$ for odd $d$. For $k=1$ this coefficient is the first derivative at $0$, so no factorial convention enters. The witness columns are computed by evaluating the root product on a uniform grid of 40{,}001 points in $[-1,1]$, refining each detected local maximum of $|P_d|$ by golden-section search, and including the two endpoints. Values are rounded numerical estimates, not certified extrema; none is used in a proof.}
+\label{tab:finite}
+\end{table}
+
+\section{General corner weights}\label{sec:corner}
+The proof of \eqref{eq:upperK} uses the weight $V$ only through a Poisson
+integrability condition and its two one-sided slopes at the corner. Let
+$Q:\R\to\R$ be Borel, fix $x_0\in\R$, and assume
+\begin{enumerate}
+\item[(H1)] $\displaystyle\int_\R\frac{|Q(t)|}{1+t^2}\,dt<\infty$;
+\item[(H2)] there are $\delta\in(0,1]$, $a_\pm\in\R$ and a nondecreasing
+$\omega:(0,\delta]\to[0,\infty)$ with $\omega(0+)=0$ such that
+$r(s):=Q(x_0+s)-Q(x_0)-a_+s_++a_-s_-$ satisfies $|r(s)|\le|s|\,\omega(|s|)$
+for $|s|\le\delta$. Here $s_\pm=\max(\pm s,0)$.
+\end{enumerate}
+We say (H2) holds \emph{with Dini remainder} if moreover
+$\int_0^\delta\omega(s)\,s^{-1}ds<\infty$, e.g.\ $|r(s)|\le C|s|^{1+\alpha}$.
+Hypothesis (H1) holds whenever $Q(t)-\log(1+|t|)$ is bounded. Put
+$\kappa=a_+-a_-$,
+\[
+\Phi_Q(x+iy)=\frac1\pi\int_\R\frac{yQ(t)}{(t-x)^2+y^2}\,dt\quad(y>0).
+\]
+\[
+\Lambda_{d,k}=\sup\{|P^{(k)}(x_0)|:P\in\R[X],\ \deg P\le d,\ |P|\le e^{dQ}\text{ on }\R\}.
+\]
+Each $\Lambda_{d,k}$ is finite: admissible polynomials are bounded at $d+1$
+fixed nodes, and Lagrange interpolation bounds their coefficients.
+For $Q=V$ and $x_0=1$ one has $a_+=1$, $a_-=0$, $\kappa=1$.
+
+\begin{lemma}[Poisson majorant, general weight]\label{lem:poissonQ}
+Assume \textup{(H1)}. If $P\in\C[X]$, $\deg P\le d$ and $|P|\le e^{dQ}$ on $\R$,
+then $|P(z)|\le\exp(d\Phi_Q(z))$ for $\operatorname{Im}z>0$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal P_z[f]$ for the Poisson integral at $z=x+iy$. Translating the
+identity in the proof of Lemma~\ref{lem:poisson}, for $\zeta=\xi-ia$ with $a>0$,
+$\mathcal P_z[\log|t-\zeta|]=\frac12\log((x-\xi)^2+(y+a)^2)=\log|z-\zeta|$. As
+$a\downarrow0$ the integrands decrease to $\log|t-\xi|$ and are dominated above
+by the integrand for $a=1$, so monotone convergence extends the identity to
+real $\zeta$. If $\operatorname{Im}\zeta>0$ then $|t-\zeta|=|t-\bar\zeta|$ on
+$\R$, whence $\mathcal P_z[\log|t-\zeta|]=\log|z-\bar\zeta|\ge\log|z-\zeta|$.
+For $P=c\prod_{j\le m}(X-\zeta_j)\not\equiv0$ with $m\le d$, summing over the
+factors and using $\mathcal P_z[1]=1$ gives
+\[
+\log|P(z)|\le\mathcal P_z[\log|P|]\le\mathcal P_z[dQ]=d\Phi_Q(z).
+\]
+The second inequality is the pointwise bound $\log|P|\le dQ$ together with
+positivity of the kernel. Both integrals converge by (H1) and by the local
+integrability and logarithmic growth of $\log|P|$.
+\end{proof}
+
+No maximum principle is used, so neither a lower growth bound on $Q$ nor
+continuity of $Q$ is needed. The point at infinity is accounted for by the
+exact identity for $\mathcal P_z[\log|t-\zeta|]$. For real $P$,
+$|P(\bar z)|=|P(z)|$ gives the bound in the lower half-plane.
+
+\begin{lemma}[General corner scaling]\label{lem:cornerQ}
+Assume \textup{(H1)} and \textup{(H2)}, and fix $R\ge1$. For
+$0<\varepsilon\le\delta/(4R)$, $|w|\le R$ and $v=\operatorname{Im}w>0$,
+\[
+\Phi_Q(x_0+\varepsilon w)=Q(x_0)+\frac{\kappa\varepsilon v}{\pi}\log\frac1\varepsilon
++\mathcal E(\varepsilon,w),
+\]
+\[
+|\mathcal E|\le C\varepsilon+2R\varepsilon\,\omega(2R\varepsilon)
++\frac{8\varepsilon v}{\pi}\int_{2R\varepsilon}^{\delta}\frac{\omega(s)}{s}\,ds,
+\]
+with $C$ depending only on $Q,x_0,\delta,R$. Hence $\mathcal E=O_R(\varepsilon)$
+under the Dini condition, and $\mathcal E=o_R(\varepsilon\log(1/\varepsilon))$
+uniformly in $w$ in general. This holds for either sign of $\kappa$.
+\end{lemma}
+\begin{proof}
+Let $\varepsilon w=c+ih$ and $p(s)=\frac1\pi h/((s-c)^2+h^2)$, so that
+$\Phi_Q(x_0+\varepsilon w)=\int p(s)Q(x_0+s)\,ds$ with $\int p=1$ and
+$|c|,h\le\delta/4$. We decompose
+$Q(x_0+s)-Q(x_0)=[a_+s_+-a_-s_-+r(s)]\mathbf 1_{|s|\le\delta}
++[Q(x_0+s)-Q(x_0)]\mathbf 1_{|s|>\delta}$.
+
+\emph{Far part.} For $|s|>\delta$ we have $|s-c|\ge|s|/2$, so
+$p(s)\le4h/(\pi s^2)$, and the contribution is at most
+$\frac{4h}{\pi}\int_{|s|>\delta}(|Q(x_0+s)|+|Q(x_0)|)s^{-2}ds=O(\varepsilon)$
+by (H1).
+
+\emph{Corner part.} Put $I(c,h)=\int_0^\delta p(s)\,s\,ds$. The substitution
+$s\mapsto-s$ gives $\int_{-\delta}^0p(s)(-s)\,ds=I(-c,h)$, and differentiation
+verifies
+\[
+I(c,h)=\frac h{2\pi}\log\frac{(\delta-c)^2+h^2}{c^2+h^2}
++\frac c\pi\Big[\arctan\frac{\delta-c}h+\arctan\frac ch\Big].
+\]
+The bracketed term has modulus at most $|c|\le R\varepsilon$. Also
+$(\delta\mp c)^2+h^2\asymp\delta^2$, and
+$-\frac h{2\pi}\log(c^2+h^2)=\frac{\varepsilon v}\pi\log\frac1\varepsilon
+-\frac{\varepsilon v}\pi\log|w|$, where $|v\log|w||\le\max(R\log R,e^{-1})$
+because $0<v\le|w|\le R$. Therefore
+$I(\pm c,h)=\frac{\varepsilon v}{\pi}\log\frac1\varepsilon+O_R(\varepsilon)$, and
+the corner contributes
+$a_+I(c,h)-a_-I(-c,h)=\frac{\kappa\varepsilon v}\pi\log\frac1\varepsilon
++O_R(\varepsilon)$.
+
+\emph{Remainder.} On $|s|\le2R\varepsilon$, $|r|\le2R\varepsilon\,\omega(2R\varepsilon)$
+and the mass is at most one. On $2R\varepsilon<|s|\le\delta$, $|s-c|\ge|s|/2$,
+so $p(s)\le4h/(\pi s^2)$, and $|r(s)|\le|s|\omega(|s|)$ gives the integral term.
+In general, given $\eta>0$ choose $s_\eta$ with $\omega\le\eta$ on
+$(0,s_\eta]$. The integral is then at most $\eta\log(1/\varepsilon)+C_\eta$.
+\end{proof}
+
+The real-analytic linear part, $\varepsilon a_{\rm avg}\operatorname{Re}w$ with
+$a_{\rm avg}=\frac12(a_++a_-)$, is $O_R(\varepsilon)$ and is part of $\mathcal E$.
+At the scale $\varepsilon=1/(d\log d)$, multiplication by $d$ reduces it to
+$O_R(1/\log d)$, so no compensating factor $e^{-da_{\rm avg}(z-x_0)}$ is needed.
+
+\begin{theorem}\label{thm:cornerQ}
+Assume \textup{(H1)}, \textup{(H2)} and $\kappa>0$. For each fixed $k\ge0$,
+\[
+\limsup_{d\to\infty}\frac{\Lambda_{d,k}}{e^{dQ(x_0)}(d\log d)^k}\le\Big(\frac\kappa\pi\Big)^k .
+\]
+\end{theorem}
+\begin{proof}
+Let $\varepsilon_d=1/(d\log d)$ and $F_{d,P}(w)=e^{-dQ(x_0)}P(x_0+\varepsilon_dw)$
+for admissible $P$. Fix $R$ and take $d$ large enough that
+$\varepsilon_d\le\delta/(4R)$. Lemmas~\ref{lem:poissonQ} and \ref{lem:cornerQ}
+give, for $|w|\le R$ and $\operatorname{Im}w>0$,
+\[
+\log|F_{d,P}(w)|\le\frac{\kappa\operatorname{Im}w}{\pi}\,d\varepsilon_d\log\frac1{\varepsilon_d}
++d\,\mathcal E(\varepsilon_d,w)\le\frac{\kappa\operatorname{Im}w}{\pi}+o_R(1).
+\]
+This uses $d\varepsilon_d\log(1/\varepsilon_d)=1+\frac{\log\log d}{\log d}$
+and $d\cdot o(\varepsilon_d\log(1/\varepsilon_d))=o(1)$, uniformly in $P$.
+Reflection handles $\operatorname{Im}w<0$, continuity handles the real axis,
+and so $|F_{d,P}(w)|\le e^{\kappa|\operatorname{Im}w|/\pi+o_R(1)}$ on $|w|\le R$.
+Suppose the claim fails. Then there are $\gamma>0$, degrees $d_j\to\infty$ and
+admissible $P_j$ with $|F^{(k)}_{d_j,P_j}(0)|\ge(\kappa/\pi)^k+\gamma$. By
+Montel's theorem a subsequence converges locally uniformly to an entire $F$
+that is real on $\R$ and satisfies $|F(w)|\le e^{\kappa|\operatorname{Im}w|/\pi}$.
+Thus $F$ has type at most $\kappa/\pi$ and $\norm{F}_{L^\infty(\R)}\le1$, and
+the iterated Bernstein inequality gives $|F^{(k)}(0)|\le(\kappa/\pi)^k$. Since
+the $k$-th derivatives at $0$ converge, this is a contradiction.
+\end{proof}
+
+Only the corner data $\kappa$ enter the limit. The rest of $Q$ affects only
+the constant $C$ of Lemma~\ref{lem:cornerQ}, and the factor
+$d\varepsilon_d=1/\log d$ removes it.
+
+\begin{proposition}[Smooth and concave points]\label{prop:smoothconcave}
+Assume \textup{(H1)} and \textup{(H2)} with Dini remainder.
+\begin{enumerate}
+\item If $\kappa=0$, then $\Lambda_{d,k}=O_k(d^ke^{dQ(x_0)})$.
+\item If $\kappa<0$, then $\Lambda_{d,k}=o(d^ke^{dQ(x_0)})$ for every $k\ge0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use the scale $\varepsilon=1/d$, $R=1$, and $F(w)=e^{-dQ(x_0)}P(x_0+w/d)$. By
+Lemma~\ref{lem:cornerQ}, on the upper half-disc,
+$\log|F(w)|\le\frac{\kappa\operatorname{Im}w}{\pi}\log d+O(1)$. If $\kappa=0$,
+$|F|$ is uniformly bounded on $|w|\le1$ by reflection and continuity, and
+Cauchy's estimate gives (1). If $\kappa<0$, the family is still uniformly
+bounded on $|w|\le1$, and $F\to0$ pointwise on the open upper half-disc. Every
+locally uniform limit therefore vanishes identically, so $F^{(k)}(0)\to0$
+uniformly in $P$ by the subsequence argument of Theorem~\ref{thm:cornerQ}.
+\end{proof}
+
+\begin{proposition}[Sharp constant at smooth points]\label{prop:smoothsharp}
+Assume \textup{(H1)}, $a_+=a_-=a$ and $|r(s)|\le C|s|^{1+\alpha}$ with
+$0<\alpha<1$. Let
+$\beta=\frac1\pi\int_\R\big(Q(x_0+s)-Q(x_0)-as\mathbf 1_{|s|\le\delta}\big)s^{-2}\,ds$.
+If $\beta<0$, then $\Lambda_{d,k}=o(d^ke^{dQ(x_0)})$ for all $k$. If $\beta\ge0$, then
+\[
+\limsup_{d\to\infty}\frac{\Lambda_{d,1}}{d\,e^{dQ(x_0)}}\le\sqrt{a^2+\beta^2},
+\qquad
+\limsup_{d\to\infty}\frac{\Lambda_{d,k}}{d^ke^{dQ(x_0)}}\le(|a|+\beta)^k .
+\]
+For $Q(t)=\frac12\log(1+t^2)$ the first bound is attained.
+\end{proposition}
+\begin{proof}
+Arguing as in Lemma~\ref{lem:cornerQ}, and replacing $((s-c)^2+h^2)^{-1}$ by
+$s^{-2}$ at cost $O(\varepsilon|s|^{-3})$ for $|s|\ge2R\varepsilon$, one obtains
+$\Phi_Q(x_0+\varepsilon w)=Q(x_0)+\varepsilon(a\operatorname{Re}w+\beta\operatorname{Im}w)
++O_R(\varepsilon^{1+\alpha})$. With $\varepsilon=1/d$, every locally uniform
+limit $F$ of $e^{-dQ(x_0)}P(x_0+w/d)$ is real entire with
+$|F(w)|\le e^{a\operatorname{Re}w+\beta|\operatorname{Im}w|}$. Put $G=e^{-aw}F$,
+so that $|G|\le e^{\beta|\operatorname{Im}w|}$. If $\beta<0$, $G$ is bounded and
+tends to $0$ along $i\R$, so $G\equiv0$. If $\beta\ge0$, $G$ has type at most
+$\beta$ and $|G|\le1$ on $\R$. Since
+$F^{(k)}(0)=\sum_j\binom kja^{k-j}G^{(j)}(0)$, Bernstein's inequality gives
+$(|a|+\beta)^k$. For $k=1$ the Duffin--Schaeffer inequality
+$\beta^2G^2+G'^2\le\beta^2$ on $\R$ \cite{DS} and the Cauchy--Schwarz inequality
+give $|aG(0)+G'(0)|\le\sqrt{a^2+\beta^2}$ (if $\beta=0$, $G$ is constant).
+In the example, $\Phi_Q=\log|z+i|$, $a=x_0/(1+x_0^2)$ and
+$\beta=1/(1+x_0^2)$. The admissible polynomials
+$\operatorname{Re}(e^{i\varphi}(t+i)^d)$ give
+$\Lambda_{d,1}\ge d|x_0+i|^{d-1}=d\,e^{dQ(x_0)}(1+x_0^2)^{-1/2}=\sqrt{a^2+\beta^2}\,d\,e^{dQ(x_0)}$.
+\end{proof}
+\subsection{Sharpness of the corner bound}\label{subsec:cornersharp}
+The upper bound of Theorem~\ref{thm:cornerQ} is attained for a broad class of weights, including every weight arising from a two-dimensional normed space, but not for every convex corner. Throughout this subsection $Q$ is continuous, $L_d=d\log d$ and $\varepsilon_d=L_d^{-1}$.
+
+\begin{lemma}[Transfer from a complex witness]\label{lem:transfer}
+Let $\Omega_d$ be complex polynomials with $\deg\Omega_d\le d$ and $|\Omega_d|\le e^{dQ}$ on $\R$, and suppose that $e^{-dQ(x_0)}\Omega_d(x_0+\varepsilon_dw)\to e^{i\sigma\kappa w/\pi}$ locally uniformly on $\C$ for some $\kappa>0$ and $\sigma\in\{\pm1\}$. Then for every fixed $k\ge1$,
+\[
+\liminf_{d\to\infty}\frac{\Lambda_{d,k}}{e^{dQ(x_0)}L_d^k}\ge\Big(\frac\kappa\pi\Big)^k.
+\]
+\end{lemma}
+\begin{proof}
+Put $P_d=\operatorname{Re}_{\mathrm{coeff}}(i^{-k}\Omega_d)=\frac12(i^{-k}\Omega_d+i^k\Omega_d^*)$. It is real, of degree at most $d$, and $|P_d(t)|=|\operatorname{Re}(i^{-k}\Omega_d(t))|\le e^{dQ(t)}$ for real $t$. Since $\Omega_d^*(x_0+\varepsilon_dw)=\overline{\Omega_d(x_0+\varepsilon_d\bar w)}$, the rescaled $P_d$ converge locally uniformly to $\cos(\sigma\kappa w/\pi-k\pi/2)$, whose $k$th derivative at $0$ is $(\sigma\kappa/\pi)^k$. Cauchy's estimates give $|P_d^{(k)}(x_0)|\ge(1-o(1))(\kappa/\pi)^ke^{dQ(x_0)}L_d^k$.
+\end{proof}
+
+\begin{lemma}[Monotonicity]\label{lem:monotone}
+If $Q\ge\widetilde Q$ on $\R$ and $Q(x_0)=\widetilde Q(x_0)$, then for all $d$ and $k$,
+\[
+ e^{-dQ(x_0)}\Lambda_{d,k}(Q)\ge e^{-d\widetilde Q(x_0)}\Lambda_{d,k}(\widetilde Q).
+\]
+\end{lemma}
+\begin{proof}
+Every polynomial admissible for $\widetilde Q$ is admissible for $Q$, and the normalizations coincide.
+\end{proof}
+
+\begin{lemma}[Parallelogram weights]\label{lem:parallelogram}
+Let $\ell,m$ be real affine functions with $D:=\ell'm-\ell m'\ne0$ (a constant), and put $\Pi=\log\max(|\ell|,|m|)$. Let $s_0$ satisfy $|\ell(s_0)|=|m(s_0)|=\rho>0$. Then $\Pi$ has a convex corner at $s_0$ with jump $\kappa=|D|/\rho^2$. Before forming the product, replace $\ell$ by $-\ell$ if necessary to ensure $\ell(s_0)=m(s_0)$. The product
+\[
+\Omega_d(s)=\prod_{j=1}^d\frac{\ell(s)-\zeta^jm(s)}{1-\zeta^j},\qquad\zeta=e^{2\pi i/(2d+1)},
+\]
+satisfies the hypotheses of Lemma~\ref{lem:transfer} for $\Pi$ at $s_0$, after multiplication by $(\operatorname{sgn} m(s_0))^d$.
+\end{lemma}
+\begin{proof}
+Replacing $\ell$ by $-\ell$ we may assume $\ell(s_0)=m(s_0)=:m_0$. Near $s_0$ both functions have the sign of $m_0$, so $\Pi$ is locally $\max(\log|\ell|,\log|m|)$ with one-sided slopes $\ell'/m_0$ and $m'/m_0$; since $D=(\ell'-m')m_0$, the jump is $|\ell'-m'|/\rho=|D|/\rho^2$. Homogenizing the identity of Section~\ref{sec:witness} gives, for real $s$,
+\[
+|\Omega_d(s)|^2=\frac1{2d+1}\sum_{j=0}^{2d}\ell(s)^jm(s)^{2d-j}\le e^{2d\Pi(s)}.
+\]
+Where $m(s)\ne0$ we have $\Omega_d=m^dQ_d(\ell/m)$, and $\ell(s)/m(s)=1+\varepsilon_du_d(w)$ for $s=s_0+\varepsilon_dw$, where $u_d(w)=(\ell'-m')w/(m_0+m'\varepsilon_dw)\to Dw/m_0^2$ locally uniformly. Lemma~\ref{lem:rootlimit} and the continuity of its limit give $Q_d(1+\varepsilon_du_d(w))\to e^{iDw/(\pi m_0^2)}$, and $(m(s)/m_0)^d\to1$ because $d\varepsilon_d\to0$. Hence $m_0^{-d}\Omega_d(s_0+\varepsilon_dw)\to e^{i\sigma\kappa w/\pi}$ with $\sigma=\operatorname{sgn}D$, while $e^{-d\Pi(s_0)}=|m_0|^{-d}$.
+\end{proof}
+
+\begin{theorem}[Parallelogram criterion]\label{thm:PC}
+Assume \textup{(H1)} and \textup{(H2)} with $\kappa=a_+-a_->0$, and suppose that
+\begin{equation}\label{eq:PC}
+Q(t)\ge Q(x_0)+\log\max\bigl(|1+a_-(t-x_0)|,\ |1+a_+(t-x_0)|\bigr)\qquad(t\in\R).
+\end{equation}
+Then for every fixed $k\ge1$, $\Lambda_{d,k}\sim(\kappa/\pi)^ke^{dQ(x_0)}(d\log d)^k$.
+\end{theorem}
+\begin{proof}
+The right side of \eqref{eq:PC} is $Q(x_0)+\Pi$ with $\ell=1+a_-(t-x_0)$, $m=1+a_+(t-x_0)$. Here $\ell(x_0)=m(x_0)=1$ and $D=a_--a_+$, so by Lemma~\ref{lem:parallelogram} its corner at $x_0$ has jump $\kappa$ and the normalized lower bound $(\kappa/\pi)^k$. Lemma~\ref{lem:monotone} transfers this bound to $Q$, and Theorem~\ref{thm:cornerQ} gives the matching upper bound.
+\end{proof}
+
+Condition \eqref{eq:PC} holds to first order at $x_0$ automatically; it is a global condition. Among weights $c+\log\max(|\ell|,|m|)$ touching $Q$ at $x_0$ with the same one-sided slopes, the right side of \eqref{eq:PC} is the only one.
+
+\begin{corollary}[Two-dimensional norms]\label{cor:norms}
+Let $\norm\cdot$ be a norm on $\R^2$, $c\in\R$, and $Q(t)=c+\log\norm{(t,1)}$. At every point $x_0$ where $Q$ is not differentiable, $\Lambda_{d,k}\sim(\kappa/\pi)^ke^{dQ(x_0)}(d\log d)^k$ for every fixed $k$. Equivalently, if $X=(\R^2,\norm\cdot)$, $v_0=(x_0,1)$ and $e_1=(1,0)$, then
+\[
+\sup\bigl\{|\partial_{e_1}^kp(v_0)|:\ p\text{ real }d\text{-homogeneous},\ \sup_{\norm v\le1}|p(v)|\le1\bigr\}\sim\Big(\frac\kappa\pi\Big)^k\norm{v_0}^d(d\log d)^k.
+\]
+\end{corollary}
+\begin{proof}
+$N(t)=\norm{(t,1)}$ is convex, positive and comparable to $1+|t|$, so \textup{(H1)} holds, and convexity gives one-sided derivatives with $o(|s|)$ remainder, which is \textup{(H2)}. The subdifferential of the norm at $v_0$ is a segment $[u_a,u_b]$ of functionals of dual norm one with $\langle u,v_0\rangle=N(x_0)$, labelled so that $N'(x_0-)=\langle u_a,e_1\rangle$ and $N'(x_0+)=\langle u_b,e_1\rangle$. The affine functions $\ell(t)=\langle u_a,(t,1)\rangle$ and $m(t)=\langle u_b,(t,1)\rangle$ satisfy $\max(|\ell|,|m|)\le N$, with $\ell(x_0)=m(x_0)=N(x_0)$. Dividing by $N(x_0)$ gives \eqref{eq:PC}, and Theorem~\ref{thm:PC} applies. For the reformulation, $p\mapsto P(t)=p(t,1)$ identifies the unit ball of $d$-homogeneous polynomials on $X$ with the polynomials satisfying $|P|\le N^d$ on $\R$, by homogeneity and continuity, and $\partial_{e_1}^kp(v_0)=P^{(k)}(x_0)$.
+\end{proof}
+
+Examples covered by Corollary~\ref{cor:norms} include $\log(1+|t|)$ at $0$ (the Harris case, $\kappa=2$), $\log\max(1,|t|)$ at $\pm1$, and polygonal weights $\log\max_i|\ell_i|$, such as $\log\max(1,|t|,2|t-1|)$ at its corners $\tfrac12,1,2$ with $\kappa=2,1,\tfrac12$. Combined with Proposition~\ref{prop:smoothconcave}, the corollary separates the directions of a two-dimensional norm: at non-smooth directions the $k$th derivative constant carries the factor $(\log d)^k$ with leading constant $(\kappa/\pi)^k$; at smooth directions with Dini remainder it is $O(d^k)$.
+
+Condition \eqref{eq:PC} is sufficient but not necessary.
+
+\begin{proposition}[Degree deficit]\label{prop:deficit}
+Let $\Pi$ be a weight with $\Pi\ge\Pi(x_0)=0$ that admits witnesses as in Lemma~\ref{lem:transfer} at $x_0$ with jump $\kappa_\Pi$. Then for every $\theta\in(0,1]$ the weight $\theta\Pi$ satisfies $\liminf_d\Lambda_{d,k}(\theta\Pi)/L_d^k\ge(\theta\kappa_\Pi/\pi)^k$.
+\end{proposition}
+\begin{proof}
+Let $n=\lfloor\theta d\rfloor$ and use $\Omega_n$. Since $\Pi\ge0$, $|\Omega_n|\le e^{n\Pi}\le e^{d\theta\Pi}$. Moreover $\Omega_n(x_0+\varepsilon_dw)=\Omega_n(x_0+\varepsilon_n(\varepsilon_d/\varepsilon_n)w)$ with $\varepsilon_d/\varepsilon_n\to\theta$, so the rescaled witnesses converge to $e^{i\sigma\theta\kappa_\Pi w/\pi}$. Apply Lemma~\ref{lem:transfer}.
+\end{proof}
+For instance $\theta\log\max(1,|t|)$ with $0<\theta<1$ is sharp at $t=1$, although \eqref{eq:PC} fails there.
+
+Sharpness does fail at corners that the admissible polynomials cannot reach.
+
+\begin{proposition}[An inactive corner]\label{prop:inactive}
+Let $\eta>\log45$ and let $\beta_\eta$ be the continuous even function equal to $\eta+|t|$ on $|t|\le\frac14$, linear on $\frac14\le|t|\le\frac12$, and $0$ for $|t|\ge\frac12$. Then $Q=\log\max(1,|t|)+\beta_\eta$ has a convex corner at $0$ with $\kappa=2$, but $\Lambda_{d,k}\le k!\,45^d$, so $\Lambda_{d,k}/(e^{dQ(0)}L_d^k)\to0$ exponentially for every $k$.
+\end{proposition}
+\begin{proof}
+An admissible $P$ satisfies $|P|\le3^d$ on $[2,3]$. By the Bernstein--Walsh inequality for this interval, $|P(z)|\le3^d|\phi(z)|^d$ with $\phi(z)=\omega+\sqrt{\omega^2-1}$, $\omega=2z-5$, on the branch with $|\phi|\ge1$. For $|z|\le1$ one has $|\omega|\le7$ and $|\phi(z)|\le7+\sqrt{50}<15$, so $|P|\le45^d$ on the unit disc, and Cauchy's estimate gives $|P^{(k)}(0)|\le k!\,45^d$, while $e^{dQ(0)}=e^{d\eta}$.
+\end{proof}
+
+\begin{remark}[An open question]\label{rem:cornerconj}
+We conjecture that $\Lambda_{d,k}\sim(\kappa/\pi)^ke^{dQ(x_0)}(d\log d)^k$ whenever $Q$ is (weakly) admissible, has a convex corner at $x_0$, is Dini-smooth on a punctured neighbourhood of $x_0$, and $x_0$ is an interior point of the support of the weighted equilibrium measure. The missing ingredient is a degree-$d$ polynomial $\Omega$ with $|\Omega|\le e^{dQ}$ and $|\Omega(x_0)|\ge(1-o(1))e^{dQ(x_0)}$ whose zeros are controlled at the scale $(d\log d)^{-1}$ near $x_0$. This is not proved here. For instance, for $\theta\log\max(1,|t|)$ with $\theta>1$ at $t=1$, the results above give only the lower bound $\pi^{-k}$ against the upper bound $(\theta/\pi)^k$.
+\end{remark}
+
+
+\section{Markov constants of individual normed spaces}\label{sec:dichotomy}
+We use the notation of Section~\ref{sec:intro-dichotomy}: $\mu_{d,k}(X)=\mu_{d,k}(X,\R)$, $S_X$ is the unit sphere, $J(x)=\{f\in X^*:\norm f=1,\ f(x)=1\}$ for $x\in S_X$ (nonempty by the Hahn--Banach theorem), and $\kappa^*(X)=\sup_{x\in S_X}\operatorname{diam}J(x)\in[0,2]$. By Proposition~\ref{prop:harris} and Theorem~\ref{thm:asymptotic}, $\mu_{d,k}(X)\le M_{d,k}=(1+o(1))(\frac2\pi d\log d)^k$ for every $X$.
+
+\subsection{Lower bound at non-smooth points}
+\begin{lemma}[Two-dimensional quotients]\label{lem:quot}
+Let $x\in S_X$, $f\ne g\in J(x)$, $Z=\ker f\cap\ker g$, $E=X/Z$, $q\colon X\to E$ the quotient map, $v_0=qx$.
+\begin{enumerate}
+\item $\dim E=2$; $\phi\mapsto\phi\circ q$ is an isometry of $E^*$ onto $\operatorname{span}(f,g)\subset X^*$.
+\item $\norm{v_0}_E=1$, and $\tilde f,\tilde g$ (with $\tilde f\circ q=f$, $\tilde g\circ q=g$) are distinct elements of
+$J_E(v_0)$; thus $E$ is not smooth at $v_0$ and $J_E(v_0)\supseteq[\tilde f,\tilde g]$.
+\item For every real $d$-homogeneous $p$ on $E$, $P=p\circ q$ satisfies $\norm P_X=\norm p_E$ and
+$\widehat D^kP(x)y=\widehat D^kp(v_0)(qy)$.
+\item $\mu_{d,k}(X)\ge\sup\{|\widehat D^kp(v_0)e|:\norm p_E\le1,\ \norm e_E\le1\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $f,g$ are linearly independent: if $g=\lambda f$ then $1=g(x)=\lambda$, so $g=f$. Hence $Z$ is closed of
+codimension $2$. The map $\phi\mapsto\phi\circ q$ is the standard isometry $(X/Z)^*\cong Z^\perp$:
+$\norm{\phi\circ q}=\sup_{\norm z<1}|\phi(qz)|=\sup_{\norm e<1}|\phi(e)|=\norm\phi$, because $q$ maps the open
+unit ball of $X$ onto that of $E$ (definition of the quotient norm). Finally $Z^\perp=\operatorname{span}(f,g)$:
+if $h\in X^*$ vanishes on $\ker f\cap\ker g$, then $h$ factors through $(f,g)\colon X\to\R^2$, hence is a linear
+combination of $f,g$.
+
+(2) $\norm{v_0}\le\norm x=1$, and $\tilde f(v_0)=f(x)=1$ with $\norm{\tilde f}=\norm f=1$ by (1), so
+$\norm{v_0}=1$ and $\tilde f\in J_E(v_0)$; likewise $\tilde g$, and $\tilde f\neq\tilde g$ since $f\neq g$.
+$J_E(v_0)$ is convex.
+
+(3) $P$ is a continuous $d$-homogeneous polynomial. Since $q$ maps the open unit ball onto the open unit ball,
+$\sup_{\norm z<1}|P(z)|=\sup_{\norm e<1}|p(e)|$, and by homogeneity both suprema equal the norms over closed
+balls. Also $P(x+ty)=p(v_0+t\,qy)$ for all $t$; differentiate $k$ times at $t=0$.
+
+(4) If $\norm e<1$, choose $y$ with $qy=e$ and $\norm y<1$; by (3),
+$\mu_{d,k}(X)\ge|\widehat D^kp(v_0)e|$. The map $e\mapsto\widehat D^kp(v_0)e$ is $k$-homogeneous, so the supremum
+over $\norm e<1$ equals that over $\norm e\le1$.
+\end{proof}
+
+\begin{lemma}[Corner of a two-dimensional norm]\label{lem:corner2}
+Let $E$ be a $2$-dimensional normed space, $v_0\in S_E$, and $e\in E$ not parallel to $v_0$. Put
+$N(t)=\norm{v_0+te}$ and $\kappa(e)=N'(0+)-N'(0-)$. Then
+$\kappa(e)=\max_{u\in J_E(v_0)}u(e)-\min_{u\in J_E(v_0)}u(e)$, and for every fixed $k\ge1$,
+\[
+\sup\{|\widehat D^kp(v_0)e|:\norm p_E\le1\}\sim\Big(\frac{\kappa(e)}\pi\Big)^k(d\log d)^k\qquad(d\to\infty)
+\]
+whenever $\kappa(e)>0$.
+\end{lemma}
+\begin{proof}
+For a continuous convex function, the one-sided directional derivative of the norm at $v_0$ is
+$\lim_{t\downarrow0}(\norm{v_0+te}-1)/t=\max_{u\in J_E(v_0)}u(e)$ (max formula; $J_E(v_0)$ is the subdifferential
+of $\norm\cdot$ at $v_0$). Applying it to $-e$ gives $N'(0-)=\min_{u\in J_E(v_0)}u(e)$.
+Let $\Lambda\colon\R^2\to E$, $\Lambda(s,u)=se+uv_0$, an isomorphism, and give $\R^2$ the norm
+$\norm{(s,u)}:=\norm{\Lambda(s,u)}_E$. Then $p\mapsto p\circ\Lambda$ is a bijection between the unit balls of
+$d$-homogeneous polynomials on $E$ and on $(\R^2,\norm\cdot)$, $\Lambda(0,1)=v_0$, $\Lambda(1,0)=e$, and
+$\partial_{e_1}^k(p\circ\Lambda)(0,1)=\widehat D^kp(v_0)e$. With $c=0$, $Q(t)=\log\norm{(t,1)}=\log N(t)$ and
+$x_0=0$ we have $Q'(0\pm)=N'(0\pm)/N(0)=N'(0\pm)$, so $Q$ is non-differentiable at $0$ with jump $\kappa(e)$.
+Corollary~\ref{cor:norms} with $\norm{v_0}=1$ gives the claim.
+\end{proof}
+
+\begin{theorem}[Non-smooth spaces]\label{thm:nonsmooth}
+If $X$ is not smooth, then for every fixed $k\ge1$
+\[
+\Big(\frac{\kappa^*(X)}\pi\Big)^k\le\liminf_{d\to\infty}\frac{\mu_{d,k}(X)}{(d\log d)^k}
+\le\limsup_{d\to\infty}\frac{\mu_{d,k}(X)}{(d\log d)^k}\le\Big(\frac2\pi\Big)^k .
+\]
+More precisely, for $x\in S_X$, $f,g\in J(x)$ and $\norm y\le1$ with $f(y)\ne g(y)$,
+$\mu_{d,k}(X)\ge(1-o(1))\big(|f(y)-g(y)|/\pi\big)^k(d\log d)^k$.
+\end{theorem}
+\begin{proof}
+Upper bound: $\mu_{d,k}(X)\le M_{d,k}$ and Theorem~\ref{thm:asymptotic}. For the precise lower bound, use
+Lemma~\ref{lem:quot} with $e=qy$; then $\norm e\le1$, and $e$ is not parallel to $v_0$ because
+$(\tilde f-\tilde g)(v_0)=0\ne(\tilde f-\tilde g)(e)=f(y)-g(y)$. By Lemma~\ref{lem:corner2},
+$\kappa(e)\ge|\tilde f(e)-\tilde g(e)|=|f(y)-g(y)|>0$, and Lemmas~\ref{lem:quot}(4) and \ref{lem:corner2} give
+$\mu_{d,k}(X)\ge(1-o(1))(\kappa(e)/\pi)^k(d\log d)^k$. Given $\eta>0$, choose $x,f,g$ with
+$\norm{f-g}>\kappa^*(X)-\eta$ and then $y\in B_X$ with $(f-g)(y)>\kappa^*(X)-\eta$ (possible if
+$\kappa^*-\eta>0$); let $\eta\downarrow0$.
+\end{proof}
+
+\begin{remark}
+No approximate lifts are needed: Lemma~\ref{lem:quot}(4) lifts open-ball elements exactly and uses
+$k$-homogeneity in $e$. The quantity $\kappa(e)$ is the width of the face $J_E(v_0)$ in direction $e$, and
+$\sup_{\norm e\le1}\kappa(e)=\operatorname{diam}_{E^*}J_E(v_0)=\operatorname{diam}\big(J(x)\cap\operatorname{span}(f,g)\big)$
+by Lemma~\ref{lem:quot}(1), which is how $\kappa^*(X)$ arises.
+\end{remark}
+
+\subsection{Upper bounds for uniformly smooth spaces}
+Let $\rho_X(\tau)=\sup\{\frac12(\norm{x+\tau y}+\norm{x-\tau y})-1:\ x,y\in S_X\}$. It is convex with
+$\rho_X(0)=0$ and $\rho_X(\tau)\le\tau$, so $\rho_X(\tau)/\tau$ is nondecreasing; $X$ is uniformly smooth iff
+$\rho_X(\tau)/\tau\to0$, and \emph{Dini-smooth} if moreover $I_X:=\int_0^{1/2}\rho_X(\tau)\tau^{-2}d\tau<\infty$.
+
+\begin{lemma}[Uniform weights]\label{lem:unifweight}
+Let $X$ be uniformly smooth, $x,y\in S_X$, $N(t)=\norm{x+ty}$ and $Q(t)=\max(\log N(t),-\log2)$. Then $Q(0)=0$,
+$-\log 2\le Q(t)\le\log(1+|t|)$, and there is $a=a_{x,y}\in[-1,1]$ with
+\[
+|Q(s)-as|\le|s|\,\omega(|s|)\quad(|s|\le\tfrac12),\qquad \omega(s):=\frac{2\rho_X(s)}s+s .
+\]
+$\omega$ is nondecreasing, $\omega\le3$, $\omega(0+)=0$, and $\int_0^{1/2}\omega(s)s^{-1}ds=2I_X+\frac12$.
+None of these data depend on $(x,y)$. Moreover, for every real $d$-homogeneous $P$ with $\norm P\le1$, the real
+polynomial $h(t)=P(x+ty)$ has degree $\le d$ and $|h|\le e^{dQ}$ on $\R$.
+\end{lemma}
+\begin{proof}
+$N$ is convex, $N(0)=1$, $|N(t)-1|\le|t|$ and $N(t)+N(-t)-2\le2\rho_X(|t|)$. Hence
+$0\le N'(0+)-N'(0-)\le\lim_{t\downarrow0}2\rho_X(t)/t=0$, so $a:=N'(0)$ exists, $|a|\le1$, and $N(t)\ge1+at$ by
+convexity. Thus $0\le N(t)-1-at=[N(t)+N(-t)-2]-[N(-t)-1+at]\le2\rho_X(|t|)$. For $|s|\le\frac12$ we have
+$N(s)\ge\frac12$, so $Q=\log N$ there; with $u=N(s)-1\in[-\frac12,\frac12]$,
+$as-s^2\le u-u^2\le\log(1+u)\le u\le as+2\rho_X(|s|)$. The bounds on $Q$ follow from $|1-|t||\le N(t)\le1+|t|$
+and the truncation at $-\log2$. Finally $|h(t)|\le N(t)^d\le e^{dQ(t)}$.
+\end{proof}
+
+\begin{lemma}[Uniform smooth-point scaling]\label{lem:unifscale}
+Let $Q$ be Borel with $Q(0)=0$, $-\log2\le Q\le\log(1+|t|)$, and $|Q(s)-as|\le|s|\omega(|s|)$ for
+$|s|\le\delta:=\frac12$, where $|a|\le1$ and $\omega$ is nondecreasing with $\omega\le3$. Let
+$A=\frac4\pi\int_{|s|>1/2}(\log2+\log(1+|s|))s^{-2}ds$. For $R\ge1$, $0<\varepsilon\le1/(8R)$, $|w|\le R$,
+$\operatorname{Im}w>0$,
+\[
+|\Phi_Q(\varepsilon w)|\le R\varepsilon(A+2)+2R\varepsilon\,\omega(2R\varepsilon)
++\frac{8R\varepsilon}\pi\int_{2R\varepsilon}^{1/2}\frac{\omega(s)}s\,ds .
+\]
+\end{lemma}
+\begin{proof}
+This is the proof of Lemma~\ref{lem:cornerQ} with $a_+=a_-=a$, $x_0=0$, every constant tracked. Write
+$\varepsilon w=c+ih$, so $|c|,h\le R\varepsilon\le\frac1{16}$, and $p(s)=\frac h\pi((s-c)^2+h^2)^{-1}$;
+$\Phi_Q(\varepsilon w)=\int pQ$. \emph{Far part} ($|s|>\frac12$): $|s-c|\ge|s|/2$, so $p\le4h/(\pi s^2)$ and the
+contribution is at most $hA\le R\varepsilon A$. \emph{Linear part}: $\int_{|s|\le\delta}p(s)s\,ds
+=c\int_{|s|\le\delta}p+\int_{|s|\le\delta}p(s)(s-c)ds$. The last integrand is odd about $c$, so it cancels on
+$[c-\rho_0,c+\rho_0]$, $\rho_0=\delta-|c|\ge\frac7{16}$; the rest of $[-\delta,\delta]$ has length $2|c|$ and
+there $|p(s)(s-c)|\le h/(\pi\rho_0)<\frac12$. Hence $|a\int_{|s|\le\delta}ps|\le2|c|\le2R\varepsilon$.
+\emph{Remainder} $r(s)=Q(s)-as$: on $|s|\le2R\varepsilon$, $|r|\le2R\varepsilon\,\omega(2R\varepsilon)$ and
+$\int p\le1$; on $2R\varepsilon<|s|\le\delta$, $|s-c|\ge|s|/2$, so $p\le4h/(\pi s^2)$ and the contribution is at
+most $\frac{8h}\pi\int_{2R\varepsilon}^{\delta}\omega(s)s^{-1}ds$.
+\end{proof}
+
+\begin{theorem}[Uniformly smooth spaces]\label{thm:unifsmooth}
+Let $X$ be uniformly smooth.
+\begin{enumerate}
+\item For every fixed $k$, $\mu_{d,k}(X)=o((d\log d)^k)$.
+\item If $X$ is Dini-smooth, then $\mu_{d,k}(X)\le k!\,e^{B_X}d^k$ for all $d\ge8$, $k\ge1$, with
+$B_X=A+8+\frac8\pi(2I_X+\frac12)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Reduction to unit vectors: let $\norm P\le1$, $\norm x,\norm y\le1$. If $y=0$ or $k>d$ the derivative vanishes.
+If $x=0$, $\widehat D^kP(0)y$ is $0$ for $k<d$ and $d!P(y)$ for $k=d$, which obeys both bounds. Otherwise
+$x=\lambda\hat x$, $y=\mu\hat y$ with $\hat x,\hat y\in S_X$, $\lambda,\mu\in(0,1]$, and
+$\widehat D^kP(x)y=\lambda^{d-k}\mu^k\widehat D^kP(\hat x)\hat y$. So it suffices to bound $|h^{(k)}(0)|$ for
+$h(t)=P(\hat x+t\hat y)$, which by Lemma~\ref{lem:unifweight} is admissible for the weight $Q=Q_{\hat x,\hat y}$;
+$Q$ satisfies (H1) uniformly. By Lemma~\ref{lem:poissonQ}, $\log|h(z)|\le d\Phi_Q(z)$ for $\operatorname{Im}z>0$.
+
+(2) Take $R=1$, $\varepsilon=1/d$ and $F(w)=h(w/d)$. Lemma~\ref{lem:unifscale} (with $\omega\le3$) gives
+$\log|F(w)|\le B_X$ on the open upper half-disc; since $h$ is real, $|F(\bar w)|=|F(w)|$, and continuity covers
+the real diameter, so $|F|\le e^{B_X}$ on $|w|\le1$. Cauchy's estimate gives
+$|h^{(k)}(0)|=d^k|F^{(k)}(0)|\le k!e^{B_X}d^k$.
+
+(1) Fix $R\ge1$, let $\varepsilon_d=1/(d\log d)$, $F(w)=h(\varepsilon_dw)$, and $d$ so large that
+$\varepsilon_d\le1/(8R)$. Given $\eta>0$ pick $s_\eta\in(0,\frac12)$ with $\omega\le\eta$ on $(0,s_\eta]$; then
+$\int_{2R\varepsilon}^{1/2}\omega/s\le\eta\log\frac1\varepsilon+3\log\frac1{2s_\eta}$. Since
+$d\varepsilon_d=1/\log d$ and $d\varepsilon_d\log(1/\varepsilon_d)\to1$, Lemma~\ref{lem:unifscale} gives
+$\limsup_d\sup\log|F|\le8R\eta/\pi$ on $|w|\le R$, the supremum over all $\hat x,\hat y,P$. As $\eta$ is
+arbitrary, $|F|\le e^{o_R(1)}$ on $|w|\le R$ uniformly, and Cauchy's estimate on the circle $|w|=R$ gives
+$\limsup_d \mu_{d,k}(X)/(d\log d)^k\le k!R^{-k}$. Let $R\to\infty$.
+\end{proof}
+
+\subsection{An upper bound through nearby norming functionals}\label{subsec:nearby}
+Recall $\kappa_X(\delta)$ and $\kappa^\sharp(X)$ from Section~\ref{sec:intro-dichotomy}. For $x,y\in S_X$ and $0<\delta\le\frac12$ we have $\norm{x\pm\delta y}\ge\frac12$, so functionals $f_\pm$ as in the definition of $\kappa_X(\delta)$ exist by the Hahn--Banach theorem.
+
+\begin{lemma}[Nearby norming functionals]\label{lem:nearby}
+Let $x,y\in S_X$, $0<\delta\le\frac12$, let $f_\pm\in X^*$ satisfy $\norm{f_\pm}=1$ and $f_\pm(x\pm\delta y)=\norm{x\pm\delta y}$, and put $a_\pm=f_\pm(y)$ and $N(t)=\norm{x+ty}$. Then:
+\begin{enumerate}
+\item $|a_\pm|\leq1$ and $a_+\geq a_-$.
+\item $N(t)\leq1+a_+t$ for $0\leq t\leq\delta$, and $N(t)\leq1+a_-t$ for $-\delta\leq t\leq0$.
+\item $2\rho_X(\delta)/\delta\leq\kappa_X(\delta)$ and, for every $b>1$,
+\[
+ \kappa_X(\delta)\leq\frac{2\rho_X(b\delta)}{(b-1)\delta}.
+\]
+\end{enumerate}
+Consequently $\kappa_X(\delta)\to2\ell_X=\kappa^\sharp(X)$ as $\delta\downarrow0$.
+\end{lemma}
+\begin{proof}
+For (1), $|a_\pm|\leq1$ and $f_\pm(x)\leq1$ give $N(\delta)\leq1+\delta a_+$ and $N(-\delta)\leq1-\delta a_-$. Adding them and using $N(\delta)+N(-\delta)\geq2$ gives $a_+\geq a_-$. The same inequalities and convexity of $N$ on $[-\delta,0]$ and $[0,\delta]$ give (2). Taking the supremum of $N(\delta)+N(-\delta)-2\leq\delta(a_+-a_-)$ gives the lower estimate in (3).
+
+For the upper estimate, $N(b\delta)\geq N(\delta)+(b-1)\delta a_+$ and $N(-b\delta)\geq N(-\delta)-(b-1)\delta a_-$, by evaluating $f_+$ and $f_-$, respectively. Thus
+\[
+ (b-1)\delta(a_+-a_-)
+ \leq N(b\delta)+N(-b\delta)-N(\delta)-N(-\delta)
+ \leq2\rho_X(b\delta).
+\]
+Take the supremum over $x,y,f_\pm$. Since $\rho_X(t)/t$ tends to $\ell_X$, for each fixed $b>1$ we obtain
+\[
+ 2\ell_X\leq\liminf_{\delta\downarrow0}\kappa_X(\delta)
+ \leq\limsup_{\delta\downarrow0}\kappa_X(\delta)\leq\frac{2b}{b-1}\ell_X.
+\]
+Let $b\to\infty$.
+\end{proof}
+
+\begin{lemma}[Finite dimensions]\label{lem:findimnearby}
+If $X$ is nonzero and finite-dimensional, then $\limsup_{\delta\downarrow0}\kappa_X(\delta)\le\kappa^*(X)$.
+\end{lemma}
+\begin{proof}
+Otherwise there are $\eta>0$, $\delta_n\downarrow0$, $x_n,y_n\in S_X$ and norm-one $f_\pm^{(n)}$ with $f_\pm^{(n)}(x_n\pm\delta_ny_n)=\norm{x_n\pm\delta_ny_n}$ and $f_+^{(n)}(y_n)-f_-^{(n)}(y_n)\ge\kappa^*(X)+\eta$. By compactness of the unit spheres of $X$ and $X^*$ we may assume $x_n\to x$, $y_n\to y$ and $f_\pm^{(n)}\to f_\pm$. Then $\norm{f_\pm}=1$, $f_\pm(x)=\lim\norm{x_n\pm\delta_ny_n}=1$, so $f_\pm\in J(x)$, and $\norm{f_+-f_-}\ge(f_+-f_-)(y)\ge\kappa^*(X)+\eta>\operatorname{diam}J(x)$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Upper bound]\label{thm:nearbyupper}
+For every nonzero real normed space $X$ and every fixed $k\ge1$, $\limsup_{d\to\infty}\mu_{d,k}(X)/(d\log d)^k\le(\kappa^\sharp(X)/\pi)^k$.
+\end{theorem}
+\begin{proof}
+Fix $\eta>0$ and $\delta\in(0,\frac12]$ with $\kappa_X(\delta)\le\kappa^\sharp(X)+\eta$. As in the proof of Theorem~\ref{thm:unifsmooth} it suffices, for $d>k$, to bound $|h^{(k)}(0)|$ for $h(t)=P(x+ty)$ with $x,y\in S_X$ and $\norm P\le1$. Choose $f_\pm$ and $a_\pm$ as in Lemma~\ref{lem:nearby}, and define
+\[
+\widetilde Q(t)=a_+t_+-a_-t_-\quad(|t|\le\delta),\qquad\widetilde Q(t)=\log(1+|t|)\quad(|t|>\delta).
+\]
+By Lemma~\ref{lem:nearby}(2), $N(t)\le1+|t|$ and $1+u\le e^u$, we have $|h|\le N^d\le e^{d\widetilde Q}$ on $\R$. The weight $\widetilde Q$ satisfies \textup{(H1)}, and \textup{(H2)} at $x_0=0$ with slopes $a_\pm$, remainder $r\equiv0$ and jump $\kappa_{x,y}=a_+-a_-\in[0,\kappa^\sharp(X)+\eta]$. In the proof of Lemma~\ref{lem:cornerQ} with $r\equiv0$, the constant $C$ depends only on $\delta$, $R$, an upper bound for $|a_\pm|$ and $\int_{|s|>\delta}|\widetilde Q(s)|s^{-2}\,ds=2\int_\delta^\infty\log(1+s)s^{-2}\,ds$. Hence there is $C_{\delta,R}$, independent of $x$, $y$ and $P$, with
+\[
+\Phi_{\widetilde Q}(\varepsilon w)\le\frac{\kappa_{x,y}\,\varepsilon\operatorname{Im}w}{\pi}\log\frac1\varepsilon+C_{\delta,R}\,\varepsilon\qquad(0<\varepsilon\le\delta/(4R),\ |w|\le R,\ \operatorname{Im}w>0).
+\]
+With $\varepsilon_d=1/(d\log d)$ and $F(w)=h(\varepsilon_dw)$, Lemma~\ref{lem:poissonQ}, reflection and continuity give, uniformly in $x$, $y$ and $P$,
+\[
+\log|F(w)|\le\frac{(\kappa^\sharp(X)+\eta)|\operatorname{Im}w|}{\pi}\Bigl(1+\frac{\log\log d}{\log d}\Bigr)+\frac{C_{\delta,R}}{\log d}\qquad(|w|\le R).
+\]
+If $\limsup_d\mu_{d,k}(X)/(d\log d)^k>((\kappa^\sharp(X)+\eta)/\pi)^k$, the Montel--Bernstein argument in the proof of Theorem~\ref{thm:cornerQ}, applied to these uniformly bounded families, yields an entire function $F$, real on $\R$, with $|F(w)|\le e^{(\kappa^\sharp(X)+\eta)|\operatorname{Im}w|/\pi}$ and $|F^{(k)}(0)|>((\kappa^\sharp(X)+\eta)/\pi)^k$, contradicting Bernstein's inequality. Since $h^{(k)}(0)=(d\log d)^kF^{(k)}(0)$, the bound with $\kappa^\sharp(X)+\eta$ follows; let $\eta\downarrow0$.
+\end{proof}
+\subsection{A matching lower bound from nearby norming functionals}
+
+\begin{theorem}[Matching lower bound]\label{thm:nearbylower}
+For every nonzero real normed space $X$ and every fixed $k\geq1$,
+\[
+ \liminf_{d\to\infty}\frac{\mu_{d,k}(X)}{(d\log d)^k}
+ \geq\left(\frac{\kappa^\sharp(X)}{\pi}\right)^k .
+\]
+\end{theorem}
+\begin{proof}
+The claim is immediate if $\kappa^\sharp(X)=0$. For $d\geq2$ put $\delta_d=d^{-2}$ and $r_d=1-2\delta_d$. Choose $x_d,y_d\in S_X$ and norm-one $f_{+,d},f_{-,d}$ norming $x_d+\delta_d y_d$ and $x_d-\delta_d y_d$, respectively, with
+\[
+ f_{+,d}(y_d)-f_{-,d}(y_d)\geq\kappa_X(\delta_d)-d^{-1}.
+\]
+Write $u_{\pm,d}=f_{\pm,d}(x_d)$. The reverse triangle inequality gives $r_d\leq u_{\pm,d}\leq1$, so the real linear functionals
+\[
+ g_{\pm,d}=\frac{r_d}{u_{\pm,d}}f_{\pm,d}
+\]
+have norm at most one and both take the value $r_d$ at $x_d$. Put $b_{\pm,d}=f_{\pm,d}(y_d)/u_{\pm,d}$. These numbers are bounded, and $b_{+,d}-b_{-,d}\to\kappa^\sharp(X)$ by Lemma~\ref{lem:nearby} and $u_{\pm,d}=1+O(\delta_d)$.
+
+Let $\zeta_d=e^{2\pi i/(2d+1)}$ and form the complex-valued homogeneous polynomial on the real space $X$
+\[
+ \Omega_d(z)=\prod_{j=1}^d\frac{g_{+,d}(z)-\zeta_d^j g_{-,d}(z)}{1-\zeta_d^j}.
+\]
+For real $a,b$, the homogenized identity in Lemma~\ref{lem:parallelogram} bounds the modulus of this product with $(g_{+,d}(z),g_{-,d}(z))=(a,b)$ by $\max(|a|,|b|)^d$. Hence $|\Omega_d(z)|\leq\norm z^d$ for $z\in X$. Write $q_d(t)=\Omega_d(x_d+t y_d)$ for real $t$ and extend this one-variable polynomial to complex $t$. With $\varepsilon_d=(d\log d)^{-1}$,
+\[
+ q_d(\varepsilon_d w)
+ =r_d^d(1+b_{-,d}\varepsilon_d w)^d
+ Q_d\!\left(1+\varepsilon_d\frac{(b_{+,d}-b_{-,d})w}
+                                      {1+b_{-,d}\varepsilon_d w}\right).
+\]
+The two prefactors tend to one locally uniformly: $d\delta_d\to0$ and $d\varepsilon_d\to0$. The scaled argument increment converges locally uniformly to $\kappa^\sharp(X)w$. By Lemma~\ref{lem:rootlimit}, the expression therefore converges locally uniformly to $\exp(i\kappa^\sharp(X)w/\pi)$. Taking $P_{d,k}=\operatorname{Re}(i^{-k}\Omega_d)$ on $X$ gives a real $d$-homogeneous polynomial of norm at most one. The corresponding rescaled one-variable polynomials converge locally uniformly to $\cos(\kappa^\sharp(X)w/\pi-k\pi/2)$, by taking real parts coefficientwise. Cauchy's formula then gives
+\[
+ \frac{\widehat D^k P_{d,k}(x_d)y_d}{(d\log d)^k}
+ \longrightarrow \left(\frac{\kappa^\sharp(X)}{\pi}\right)^k .
+\]
+This proves the lower bound.
+\end{proof}
+
+\subsection{Smoothness alone is not enough}
+\begin{proposition}\label{prop:smoothbad}
+Let $p_n\downarrow1$, $E_n=\ell^{p_n}(\R^2)$ and $X=(\bigoplus_nE_n)_{\ell^2}$. Then $X$ is smooth and
+reflexive, but $\mu_{d,k}(X)=M_{d,k}$ for all $1\le k\le d$; in particular
+$\mu_{d,k}(X)/(d\log d)^k\to(2/\pi)^k$.
+\end{proposition}
+\begin{proof}
+$X^*=(\bigoplus E_n^*)_{\ell^2}$. If $x\in S_X$ and $F=(F_n)\in J(x)$, then
+$1=\sum F_n(x_n)\le\sum\norm{F_n}\norm{x_n}\le1$, so equality in Cauchy--Schwarz forces
+$\norm{F_n}=\norm{x_n}$ and $F_n(x_n)=\norm{x_n}^2$; as each $E_n$ is smooth, $F_n$ is uniquely determined
+($F_n=0$ if $x_n=0$). So $J(x)$ is a singleton. For the constant, let $h\in\Hclass$, $H$ as in the proof of
+Proposition~\ref{prop:harris}, $T_nz=z_n\in\ell^1(\R^2)$ and $\theta_n=1-1/p_n$. Since
+$\norm{z_n}_1\le2^{\theta_n}\norm{z_n}_{p_n}\le2^{\theta_n}\norm z$, the polynomial
+$P(z)=2^{-d\theta_n}H(T_nz)$ has $\norm P\le1$, and with $x_0=e_1,y_0=e_2$ in the $n$-th block,
+$\widehat D^kP(x_0)y_0=2^{-d\theta_n}h^{(k)}(0)$. Hence $\mu_{d,k}(X)\ge2^{-d\theta_n}M_{d,k}$ for every $n$; let
+$n\to\infty$ and use $\mu_{d,k}\le M_{d,k}$.
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{thm:dichintro} and Corollary~\ref{cor:findim}}
+\begin{proof}[Proof of Theorem~\ref{thm:dichintro}]
+Theorems~\ref{thm:nearbyupper} and \ref{thm:nearbylower} give the first equality in \eqref{eq:sharp-space}. Lemma~\ref{lem:nearby} gives $\kappa^\sharp(X)=2\ell_X\leq2$; comparing Theorem~\ref{thm:nonsmooth} for $k=1$ with \eqref{eq:sharp-space} gives $\kappa^*(X)\leq\kappa^\sharp(X)$, trivially also when $\kappa^*(X)=0$.
+(1) In finite dimensions the reverse inequality follows from Lemma~\ref{lem:findimnearby}.
+(2) The equivalence follows from $\kappa^\sharp(X)=2\ell_X$; the Dini estimate is Theorem~\ref{thm:unifsmooth}(2).
+(3) Proposition~\ref{prop:smoothbad} gives the smooth reflexive space and exact finite-degree identity. By Theorem~\ref{thm:asymptotic} and \eqref{eq:sharp-space}, it has $\kappa^\sharp(X)=2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:findim}]
+The first statement is Theorem~\ref{thm:dichintro}(1), since $\kappa^*(X)>0$ if and only if $X$ is not smooth. For $\ell^p(\R^n)$ with $n\ge2$: if $p\in\{1,\infty\}$, then $\kappa^*=2$ by the examples below; if $1<p<\infty$, then $\ell^p(\R^n)$ is a subspace of $L^p$, whose modulus of smoothness has power type $\min(p,2)$ \cite{LT}, so it is Dini-smooth and Theorem~\ref{thm:dichintro}(2) applies.
+\end{proof}
+
+\begin{remark}[Vector-valued polynomials]\label{rem:scalar}
+If $Y\ne\{0\}$ then $\mu_{d,k}(X,Y)=\mu_{d,k}(X)$. Indeed, $p\mapsto p\,y_1$ with $\norm{y_1}=1$ gives $\ge$. Conversely, for $P\colon X\to Y$, $x,y\in X$, choose $\varphi\in Y^*$ of norm one with $\varphi(\widehat D^kP(x)y)=\norm{\widehat D^kP(x)y}$; then $\varphi\circ P$ is a scalar $d$-homogeneous polynomial with $\norm{\varphi\circ P}\le\norm P$ and $\widehat D^k(\varphi\circ P)(x)y=\varphi(\widehat D^kP(x)y)$.
+\end{remark}
+
+\paragraph{Examples.}
+(i) $\ell^1$, $\ell^1(\R^n)$: $x=e_1$, $J(x)\ni e_1^*\pm e_2^*$, so $\kappa^*=2$.
+(ii) $\ell^\infty$, $\ell^\infty(\R^n)$ ($n\ge2$), $c_0$: $x=e_1+e_2$, $J(x)\ni e_1^*,e_2^*$, $\kappa^*=2$.
+(iii) $C(K)$, $|K|\ge2$: $x=\mathbf1$, $J(x)\ni\delta_{s_1},\delta_{s_2}$, $\kappa^*=2$.
+(iv) $L^1(\nu)$ with disjoint $A,B$ of finite positive measure: $x=\mathbf1_A/\nu(A)$,
+$f,g=\mathbf1_A\pm\mathbf1_B\in J(x)$, $\norm{f-g}=2$, $\kappa^*=2$.
+In (i)--(iv) $\kappa^*(X)=2$ already forces $\kappa^\sharp(X)=2$, and \eqref{eq:sharp-space} gives $\mu_{d,k}/(d\log d)^k\to(2/\pi)^k$, in agreement with Proposition~\ref{prop:harris}.
+(v) Hilbert spaces: $\norm{x+\tau y}+\norm{x-\tau y}\le\sqrt{2(\norm{x+\tau y}^2+\norm{x-\tau y}^2)}=2\sqrt{1+\tau^2}$,
+so $\rho(\tau)\le\tau^2/2$ and $X$ is Dini-smooth.
+(vi) $L^p$, $1<p<\infty$: $\rho(\tau)\le\tau^p/p$ for $p\le2$ and $\rho(\tau)\le(p-1)\tau^2/2$ for $p\ge2$
+(standard; Lindenstrauss--Tzafriri II), so the modulus has power type $\min(p,2)>1$ and is Dini.
+More generally any space whose modulus of smoothness has power type $s>1$ is Dini-smooth.
+
+\begin{remark}[Two further questions]\label{rem:dichopen}
+For uniformly smooth spaces whose modulus is not Dini, the limit in \eqref{eq:sharp-space} is zero; the finer order of $\mu_{d,k}(X)$ remains to be determined. For $k=o(d)$, Theorem~\ref{thm:sublinear} gives the limit at the level of $k$th roots; whether the unrooted ratio $\mu_{d,k}(X)/(2\ell_Xd\log(d/k)/\pi)^k$ stays bounded, or tends to one, for increasing $k$ remains open.
+\end{remark}
+
+\section{Derivative orders growing with the degree}\label{sec:growing}
+Throughout, $d\ge3$, $L_d=d\log d$, $\varepsilon_d=L_d^{-1}$, $\lambda_d=\log\log d/\log d$, and
+$V(t)=\log\max(1,|t|)$. Note $d\varepsilon_d=1/\log d$ and $d\varepsilon_d\log(1/\varepsilon_d)=1+\lambda_d$.
+
+The fixed-$k$ limits of Theorem~\ref{thm:asymptotic} extend, at the level of $k$th roots, to derivative orders growing with the degree. The proofs replace compactness by an explicit corner estimate, Cauchy's formula averaged over a circle, and an estimate for elementary symmetric functions of the witness data.
+
+\subsection{An explicit corner estimate}
+\begin{lemma}[Explicit corner scaling]\label{lem:cornerexplicit}
+Let $R\ge1$, $0<\varepsilon\le 1/(8R)$ and $|w|\le R$. Then
+\[
+ \Phi(1+\varepsilon w)\le\frac{\varepsilon|\operatorname{Im}w|}{\pi}\log\frac1\varepsilon
+ +8\varepsilon(1+R\log R).
+\]
+\end{lemma}
+\begin{proof}
+By reflection we may take $v=\operatorname{Im}w\ge0$; for $v=0$, $\Phi(1+\varepsilon u)=V(1+\varepsilon u)\le\varepsilon R$.
+Let $v>0$ and apply the proof of Lemma~\ref{lem:cornerQ} with $Q=V$, $x_0=1$, $\delta=\tfrac12$,
+$a_+=1$, $a_-=0$, $Q(x_0)=0$; write $\varepsilon w=c+ih$, so $|c|,h\le\varepsilon R\le\delta/4$.
+Here $r(s)=V(1+s)-s_+$ vanishes for $-\tfrac12\le s\le0$ and $|r(s)|=s-\log(1+s)\le s^2/2$ for $0\le s\le\tfrac12$.
+\emph{Far part.} Since $|s-c|\ge|s|/2$ for $|s|>\frac12$ and $V(1+s)\le\log(1+|s|)$,
+its contribution is at most $\frac{4h}{\pi}\cdot2\int_{1/2}^\infty\frac{\log(1+s)}{s^2}ds
+=\frac{8h}{\pi}(2\log\tfrac32+\log3)\le4.9\,\varepsilon R$.
+\emph{Corner part.} In the formula for $I(c,h)$: $(\delta-c)^2+h^2\in[\frac9{64},\frac{26}{64}]$ gives
+$|\frac h{2\pi}\log((\delta-c)^2+h^2)|\le\frac{h}{2\pi}\log\frac{64}9\le0.32\,\varepsilon R$; the arctangent term is at most $|c|\le\varepsilon R$;
+and $-\frac h{2\pi}\log(c^2+h^2)=\frac{\varepsilon v}\pi\log\frac1\varepsilon-\frac{\varepsilon v}{\pi}\log|w|$ with
+$|v\log|w||\le\max(R\log R,e^{-1})$.
+\emph{Remainder.} On $0\le s\le2R\varepsilon$: $|r|\le2R^2\varepsilon^2\le\varepsilon R/4$ against unit mass. On
+$2R\varepsilon<s\le\frac12$: $p(s)\le4h/(\pi s^2)$, so $\int p|r|\le\frac{2h}{\pi}\cdot\frac12\le0.32\,\varepsilon R$.
+Summing, $\Phi(1+\varepsilon w)-\frac{\varepsilon v}\pi\log\frac1\varepsilon\le6.8\,\varepsilon R+0.32\,\varepsilon(1+R\log R)$,
+and $R\le1+R\log R$ (as $\log R\ge1-1/R$) gives the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:Fbound}
+For $P\in\Kclass$, $F(w)=P(1+\varepsilon_dw)$, $1\le R\le L_d/8$ and $|w|\le R$,
+\[
+ \log|F(w)|\le\frac{|\operatorname{Im}w|}{\pi}(1+\lambda_d)+\frac{8(1+R\log R)}{\log d}.
+\]
+\end{corollary}
+\begin{proof}Multiply Lemma~\ref{lem:cornerexplicit} by $d$ and use Lemma~\ref{lem:poisson}.\end{proof}
+
+\subsection{Uniform upper bound}
+\begin{theorem}\label{thm:upperuniform}
+For $d\ge3$ and $1\le k\le L_d/(8\pi)$,
+\[
+ K_{d,k}\le\Big(\frac{L_d}{\pi}\Big)^k\cdot\frac{k!\,e^k}{k^k}\cdot\frac{\sqrt\pi}{2\sqrt k}\cdot
+ \exp\Big(k\lambda_d+\frac{8(1+\pi k\log(\pi k))}{\log d}\Big).
+\]
+Since $k!e^k/k^k\le\sqrt{2\pi k}\,e^{1/(12k)}$, the first three factors after $(L_d/\pi)^k$ are at most
+$\frac{\pi}{\sqrt2}e^{1/(12k)}\le2.43$.
+\end{theorem}
+\begin{proof}
+Let $R=\pi k$ and $w=Re^{i\theta}$. Cauchy's formula (averaging $|F|$, not taking its maximum) and
+Corollary~\ref{cor:Fbound} give
+\[
+ \varepsilon_d^k|P^{(k)}(1)|=|F^{(k)}(0)|\le\frac{k!}{R^k}e^{\eta}\frac1{2\pi}\int_0^{2\pi}e^{k(1+\lambda_d)|\sin\theta|}d\theta,
+ \qquad \eta=\frac{8(1+R\log R)}{\log d}.
+\]
+Write $a=k(1+\lambda_d)$. Then $\frac1{2\pi}\int_0^{2\pi}e^{a|\sin\theta|}d\theta=\frac1\pi\int_{-\pi/2}^{\pi/2}e^{a\cos\varphi}d\varphi$, and
+$1-\cos\varphi=2\sin^2(\varphi/2)\ge4\varphi^2/\pi^2$ on $|\varphi|\le\pi/2$. So the average is at most
+$\frac{e^a}{\pi}\int_{\R}e^{-4a\varphi^2/\pi^2}d\varphi=e^a\frac{\sqrt\pi}{2\sqrt a}\le e^{k+k\lambda_d}\frac{\sqrt\pi}{2\sqrt k}$.
+Since $k!R^{-k}e^k=\pi^{-k}k!e^k/k^k$, the claim follows. The condition $R\le L_d/8$ is $k\le L_d/(8\pi)$.
+\end{proof}
+
+\begin{remark}
+By Laplace's method, $\frac1\pi\int_{-\pi/2}^{\pi/2}e^{a\cos\varphi}d\varphi=e^a\sqrt{2/(\pi a)}\,(1+O(1/a))$. So the constant
+$\frac{\pi}{\sqrt2}e^{1/(12k)}$ improves to $2+O(1/k)$, uniformly in $d$, as $k\to\infty$. For bounded $k$, the fixed-$k$ statement
+\eqref{eq:upperK} gives the constant $1+o(1)$.
+\end{remark}
+
+\begin{corollary}[$k$th-root upper bound]\label{cor:upperroot}
+Let $k(d)\ge1$ with $\log k(d)=o(\log d)$. Then
+\[
+ \max_{1\le k\le k(d)}\frac{K_{d,k}^{1/k}}{L_d/\pi}\le1+o(1).
+\]
+\end{corollary}
+\begin{proof}
+Given $\eta>0$, choose $k_0$ such that $(2.43)^{1/k}\le1+\eta$ for $k>k_0$. For $k\le k_0$ use \eqref{eq:upperK} (finitely many $k$).
+For $k_0<k\le k(d)$, the $k$th root of the exponential in Theorem~\ref{thm:upperuniform} is
+$\exp(\lambda_d+8/(k\log d)+8\pi\log(\pi k(d))/\log d)=1+o(1)$.
+\end{proof}
+
+\subsection{Uniform lower bound}
+For the witness $Q_d$ of Theorem~\ref{thm:explicit} write $\theta_j=\pi j/(2d+1)$ and $b_j=(1-\zeta_d^j)^{-1}=\frac12+\frac i2\cot\theta_j$
+($1\le j\le d$). Then $Q_d(1+u)=\prod_j(1+ub_j)$, so $Q_d^{(k)}(1)=k!\,e_k(b)$. Put $p_m=\sum_jb_j^m$, $\mu_d=\operatorname{Im}p_1=\frac12\sum_j\cot\theta_j$,
+$S=\sum_j|b_j|^2$ and $B=\max_j|b_j|$.
+
+\begin{lemma}[Explicit witness data]\label{lem:witnessdata}
+For $d\ge2$: $\operatorname{Re}p_1=d/2$, $|p_1|\ge\mu_d\ge L_d/\pi$, $B\le(2d+1)/4\le5d/8$, and $S\le d/4+(2d+1)^2/24\le d^2/2$.
+\end{lemma}
+\begin{proof}
+The function $r(t)=\cot t-1/t=-\sum_{n\ge1}\frac{2^{2n}|B_{2n}|}{(2n)!}t^{2n-1}$ is concave on $[0,\pi/2]$ (all its coefficients are negative), and $r(0)=0$, $r(\pi/2)=-2/\pi$.
+So $r(t)\ge-4t/\pi^2$. Hence
+$\mu_d\ge\frac{2d+1}{2\pi}H_d-\frac2{\pi^2}\sum_j\theta_j=\frac{2d+1}{2\pi}H_d-\frac{d(d+1)}{\pi(2d+1)}
+\ge\frac1\pi\big[(d+\tfrac12)H_d-\tfrac{d+1}2\big]$.
+With $H_d\ge\log d+\gamma$ this is at least $\frac1\pi[d\log d+d(\gamma-\frac12)+\frac12\log d+\frac\gamma2-\frac12]\ge L_d/\pi$ for $d\ge2$.
+Next, $|b_j|=1/(2\sin\theta_j)\le(2d+1)/(4j)$, because $\sin t\ge2t/\pi$. Finally,
+$|b_j|^2=\frac14(1+\cot^2\theta_j)\le\frac14+\frac1{4\theta_j^2}$ and $\sum_j\theta_j^{-2}\le(2d+1)^2/6$.
+\end{proof}
+
+\begin{lemma}[Elementary symmetric functions]\label{lem:ek}
+Let $b_1,\dots,b_d\in\C$ with $p_1\ne0$, and let $k\ge1$ satisfy $kB\le|p_1|/2$. Then
+\[
+ \big|k!\,e_k(b)-p_1^k\big|\le|p_1|^k\Big(\exp\Big(\frac{k^2S}{|p_1|^2}\Big)-1\Big).
+\]
+\end{lemma}
+\begin{proof}
+As formal power series, $\prod_j(1+ub_j)=e^{p_1u}e^{\rho(u)}$ with $\rho(u)=\sum_{m\ge2}(-1)^{m-1}p_mu^m/m$.
+Write $e^{\rho}=\sum_mc_mu^m$; then $c_0=1$, $c_1=0$, and $k!e_k=\sum_{m=0}^kc_m\,p_1^{k-m}\,k!/(k-m)!$.
+Since $|p_m|\le B^{m-2}S$, and the coefficients of $e^{\rho}$ are polynomials with nonnegative coefficients in those of $\rho$,
+we get $|c_m|\le\tilde c_m$, where $\sum\tilde c_mu^m=\exp(\sigma(u))$ and $\sigma(u)=\sum_{m\ge2}B^{m-2}Su^m/m$.
+Put $x=k/|p_1|$, so $xB\le\frac12$. Using $k!/(k-m)!\le k^m$,
+$|k!e_k-p_1^k|\le|p_1|^k\sum_{m\ge2}\tilde c_mx^m=|p_1|^k(e^{\sigma(x)}-1)$.
+Finally, $\sigma(x)\le Sx^2\sum_{m\ge2}2^{2-m}/m=4(\log2-\frac12)Sx^2\le Sx^2$.
+\end{proof}
+
+\begin{theorem}[Lower bound]\label{thm:loweruniform}
+For $d\ge2$ and $1\le k\le(\log d)/4$, the polynomial
+\[
+ \widetilde P_{d,k}=\operatorname{Re}_{\mathrm{coeff}}(e^{-ik\arg p_1}Q_d)
+\]
+lies in $\Kclass$ and satisfies
+\[
+ K_{d,k}\ge\widetilde P_{d,k}^{(k)}(1)\ge|p_1|^k\Big(2-e^{k^2S/|p_1|^2}\Big)
+ \ge\Big(\frac{L_d}{\pi}\Big)^k\Big(2-e^{\pi^2k^2/(2\log^2d)}\Big)
+ \ge\Big(\frac{L_d}{\pi}\Big)^k\Big(1-\frac{7k^2}{\log^2d}\Big).
+\]
+In this range the bracket $2-e^{\pi^2k^2/(2\log^2d)}$ is at least $0.63$, while the weaker final bracket $1-7k^2/\log^2d$ is at least $0.5625$.
+\end{theorem}
+\begin{proof}
+Put $\psi=k\arg p_1$. Taking the real part after multiplying by $e^{-i\psi}$ does not increase the modulus on the real line, so the bound for $Q_d$ proves admissibility. Moreover,
+\[
+ \widetilde P_{d,k}^{(k)}(1)=\operatorname{Re}(e^{-i\psi}k!e_k(b)),
+ \qquad e^{-i\psi}p_1^k=|p_1|^k .
+\]
+Lemma~\ref{lem:witnessdata} gives
+\[
+ kB\le\frac{5kd}8\le\frac{5\pi k}{8\log d}|p_1|\le\frac{|p_1|}2,\qquad
+ \frac{k^2S}{|p_1|^2}\le\frac{\pi^2k^2}{2\log^2d}\le\frac{\pi^2}{32}.
+\]
+Apply Lemma~\ref{lem:ek}, then use $e^y-1\le ye^y\le1.37y$ for $y\le\pi^2/32$.
+\end{proof}
+
+\begin{remark}[Phase]
+The paper's witness $P_{d,k}=\operatorname{Re}_{\mathrm{coeff}}(i^{-k}Q_d)$ gives $|p_1|^k[\cos(k\phi_d)-(e^{k^2S/|p_1|^2}-1)]$.
+Here $\phi_d=\arctan(d/(2\mu_d))\le\pi/(2\log d)$ is the phase defect caused by $\operatorname{Re}p_1=d/2$. This bound is also
+$(L_d/\pi)^k(1-O(k^2/\log^2d))$. Rotating by $e^{-ik\arg p_1}$ simply removes the phase issue. The $O(d)$ correction in $\mu_d$ helps here,
+since $\mu_d\ge L_d/\pi$.
+\end{remark}
+
+\begin{corollary}[$k$th-root lower bound]\label{cor:lowerroot}
+$\min_{1\le k\le(\log d)/4}K_{d,k}^{1/k}/(L_d/\pi)\ge1-o(1)$.
+\end{corollary}
+\begin{proof}
+For $k\le\sqrt{\log d}$ the final bracket $1-7k^2/\log^2d$ is $\ge1-7/\log d$. For $k>\sqrt{\log d}$ use the bracket $2-e^{\pi^2k^2/(2\log^2d)}\ge0.63$, and $0.63^{1/\sqrt{\log d}}\to1$.
+\end{proof}
+
+\subsection{Transfer to Harris--Markov constants}
+Write $h=U_dP$, $h(x)=(1-x)^dP\big(\frac{1+x}{1-x}\big)$, which is \eqref{eq:scaledprojective} with $x=\varepsilon_dw$. As in the proof of the
+$M_{d,k}$ assertion of Theorem~\ref{thm:asymptotic} (Lemma~\ref{lem:projective}), every Harris-admissible $h$ has this form with $P\in\Kclass$,
+and $U_dP$ is admissible for every $P\in\Kclass$.
+
+\begin{theorem}\label{thm:Muniform}
+\textup{(i)} For $d\ge3$ and $1\le k\le L_d/(16\pi)$,
+\[
+ M_{d,k}\le\Big(\frac{2L_d}{\pi}\Big)^k\frac{k!e^k}{k^k}\frac{\sqrt\pi}{2\sqrt k}
+ \exp\Big(k\lambda_d+\frac{\pi k}{2\log d}+\frac{4\pi k^2}{L_d}+\frac{8(1+2\pi k\log(2\pi k))}{\log d}\Big).
+\]
+\textup{(ii)} For $d\ge2$ and every $k\ge1$, with $\chi_j=\cot\theta_j$,
+\[
+ M_{d,k}\ge (U_dP_{d,k})^{(k)}(0)=k!\,e_k(\chi_1,\dots,\chi_d)\ge\Big(\frac{2L_d}{\pi}\Big)^k\Big(1-\frac{1.3\,k^2}{\log^2d}\Big).
+\]
+\end{theorem}
+\begin{proof}
+(i) Let $g(w)=h(\varepsilon_dw)=(1-\varepsilon_dw)^dF(\xi)$, where $\xi=2w/(1-\varepsilon_dw)$ and $F(\xi)=P(1+\varepsilon_d\xi)$, and let
+$|w|=\rho=\pi k/2$. Then $\varepsilon_d\rho\le1/32$, $|\xi|\le R:=2\rho/(1-\varepsilon_d\rho)\le2\pi k\le L_d/8$, and
+$|1-\varepsilon_dw|^d\le e^{d\varepsilon_d\rho}=e^{\pi k/(2\log d)}$. Moreover
+$\operatorname{Im}\xi=2\operatorname{Im}w/|1-\varepsilon_dw|^2$, so $|\operatorname{Im}\xi|\le2\rho|\sin\theta|(1+4\varepsilon_d\rho)$.
+Corollary~\ref{cor:Fbound} at radius $R$ and the circle average from the proof of Theorem~\ref{thm:upperuniform}, now with
+$a=k(1+\lambda_d)(1+4\varepsilon_d\rho)\ge k$, give the bound. Also $k!\rho^{-k}e^k=(2/\pi)^kk!e^k/k^k$ and
+$4\varepsilon_d\rho k(1+\lambda_d)\le4\pi k^2/L_d$.
+
+(ii) Since $b_j=\frac12+\frac i2\chi_j$,
+\[
+ U_dQ_d(x)=(1-x)^d\prod_j\Big(1+\frac{2xb_j}{1-x}\Big)=\prod_j(1-x+2xb_j)=\prod_j(1+ix\chi_j).
+\]
+$U_d$ is real-linear and commutes with $Q\mapsto Q^*$, so $(U_dP_{d,k})^{(k)}(0)=\operatorname{Re}(i^{-k}\,i^kk!e_k(\chi))=k!e_k(\chi)$.
+All $\chi_j>0$. Among the terms of $q_1^k=(\sum \chi_j)^k$, those with distinct indices sum to $k!e_k$, and those with a repeated index sum to at most
+$\binom k2q_2q_1^{k-2}$, where $q_2=\sum \chi_j^2$. Hence $k!e_k(\chi)\ge q_1^k(1-k^2q_2/(2q_1^2))$.
+Now $q_1=2\mu_d\ge2L_d/\pi$ (Lemma~\ref{lem:witnessdata}) and $q_2\le\sum\theta_j^{-2}\le(2d+1)^2/6$. So
+$k^2q_2/(2q_1^2)\le\pi^2k^2(2d+1)^2/(48L_d^2)\le1.3k^2/\log^2d$.
+\end{proof}
+
+\begin{theorem}[Growing derivative orders]\label{thm:growing}
+\textup{(a)} Uniformly in $1\le k\le(\log d)/4$,
+\[
+ K_{d,k}^{1/k}=\frac{d\log d}{\pi}(1+o(1)),\qquad M_{d,k}^{1/k}=\frac{2d\log d}{\pi}(1+o(1)).
+\]
+The upper halves hold uniformly whenever $\log k=o(\log d)$. The lower half for $M$ holds for $k\le(\log d)/2$.
+
+\textup{(b)} Let $k(d)=o(\log d/\log\log d)$. Then
+\[
+ 1\le\liminf_{d\to\infty}\min_{1\le k\le k(d)}\frac{K_{d,k}}{(L_d/\pi)^k},\qquad
+ \limsup_{d\to\infty}\max_{1\le k\le k(d)}\frac{K_{d,k}}{(L_d/\pi)^k}\le2,
+\]
+and the same holds for $M_{d,k}/(2L_d/\pi)^k$. For each fixed $k$ both ratios tend to $1$ (Theorem~\ref{thm:asymptotic}).
+For $k=k(d)\to\infty$ the upper constant is $\lim\frac{k!e^k}{k^k}\cdot\frac{e^{-a}}\pi\int_{-\pi/2}^{\pi/2}e^{a\cos\varphi}d\varphi=\sqrt{2\pi k}\cdot\sqrt{2/(\pi k)}=2$.
+For every $k$ it is at most $\frac{\pi}{\sqrt2}e^{1/(12k)}\le2.43$.
+\end{theorem}
+\begin{proof}
+(a) Corollaries~\ref{cor:upperroot} and \ref{cor:lowerroot}. For $M$, argue in the same way with Theorem~\ref{thm:Muniform} and the fixed-$k$ upper bound for bounded $k$.
+In the lower half, the bracket $1-1.3k^2/\log^2d$ in Theorem~\ref{thm:Muniform}(ii) is $\ge0.67$ for $k\le(\log d)/2$.
+(b) The lower bound is $1-7k(d)^2/\log^2d\to1$. For the upper bound, split at a fixed $k_0$: for $k\le k_0$ use Theorem~\ref{thm:asymptotic}.
+For $k_0<k\le k(d)$ the exponential factors in Theorems~\ref{thm:upperuniform} and \ref{thm:Muniform} are $1+o(1)$,
+because $k\lambda_d\to0$ and $k\log k/\log d\to0$. The remaining prefactor is $2+O(1/k_0)$ by Laplace's method.
+\end{proof}
+
+\begin{remark}[Gaps]
+(1) For $k\to\infty$ the ratio statement has a factor-$2$ gap. The Cauchy-average bound does not see the cancellation in
+$\cos(w/\pi-k\pi/2)$, whose modulus is about $\frac12e^{|\operatorname{Im}w|/\pi}$. Closing the gap needs a Bernstein inequality that is
+quantitative in $k$ for the near-limit functions $F_{d,P}$.
+We conjecture that $K_{d,k}\sim(L_d/\pi)^k$ and $M_{d,k}\sim(2L_d/\pi)^k$ uniformly for $k=o(\log d/\log\log d)$; this is not proved here.
+(2) For $\log d/\log\log d\lesssim k\le(\log d)/4$ only the $k$th-root asymptotics are proved. The upper ratio carries
+$e^{k\lambda_d}$, and the lower carries $(\pi\mu_d/L_d)^k=\exp(k(\gamma+\log\frac2\pi+o(1))/\log d)$.
+(3) The $k$th-root range of these particular estimates is superseded by Theorem~\ref{thm:sublinear}, which uses the scale $d\log(d/k)$. The relative-asymptotic conjecture in (1) is not resolved here.
+\end{remark}
+
+\subsection{The full sublinear range}\label{subsec:sublinear}
+We prove Theorem~\ref{thm:sublinear}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sublinear}]
+Write $\varpi=\log(d/k)$, so $\varpi\to\infty$. We first take $k\to\infty$. As in the proof of Theorem~\ref{thm:nearbyupper}, for each $\eta>0$ put $A=(\kappa^\sharp(X)+\eta)/\pi>0$ and choose a fixed $\delta$ with $\kappa_X(\delta)\leq\kappa^\sharp(X)+\eta$. The uniform Poisson estimate there, now with radius $r$ rather than the fixed-order scale, gives
+\[
+ \sup_{|z|=r}\log|P(x+zy)|\leq A d r\log(1/r)+C_{\eta,X}d r
+\]
+for all sufficiently small $r$, all unit vectors $x,y$, and admissible $P$. Here and below the restriction of $P$ to the affine line is continued as a one-variable polynomial. The ball reduces to the unit sphere by homogeneity, as in Theorem~\ref{thm:unifsmooth}. Take $r=k/(Ad\varpi)$, which tends to zero, and apply Cauchy's estimate. Since
+\[
+ \frac{Adr\log(1/r)+C_{\eta,X}dr}{k}
+ =\frac{\varpi+\log(A\varpi)}{\varpi}+\frac{C_{\eta,X}}{A\varpi}\longrightarrow 1,
+\]
+Stirling's formula gives an upper bound $Ad\varpi(1+o(1))$ for the $k$th root. Let $\eta$ decrease to zero. For $K_{d,k}$ the same argument uses the corner of $\log\max(1,|t|)$ at $1$, of slope jump $1$, and Lemmas~\ref{lem:poissonQ} and \ref{lem:cornerQ}. The result for $M_{d,k}$ follows by using $\ell^1(\R^2)$, where $\kappa^\sharp=2$ and $\mu_{d,k}=M_{d,k}$.
+
+For the lower bound we may assume $\kappa^\sharp(X)>0$. Use the nearby functionals and polynomial $\Omega_d$ in the proof of Theorem~\ref{thm:nearbylower}. Write $\varkappa_d=b_{+,d}-b_{-,d}\to\kappa^\sharp(X)$, $c_d=(b_{+,d}+b_{-,d})/2$, and $\theta_j=\pi j/(2d+1)$. The restriction to its selected line is exactly
+\[
+ \Omega_d(x_d+t y_d)=r_d^d\prod_{j=1}^d(1+(c_d+i u_j)t),
+ \qquad u_j=\tfrac12 \varkappa_d\cot\theta_j,\qquad r_d=1-2d^{-2}.
+\]
+In particular $u_j\geq0$ for all sufficiently large $d$, since $\varkappa_d\to\kappa^\sharp(X)>0$. Put $E(z)=e_k(u_1+z,\ldots,u_d+z)$, where $e_k$ is the elementary symmetric polynomial. Then $E$ is $\big(\prod_j(z+u_j)\big)^{(d-k)}/(d-k)!$, so its roots are nonpositive and real by Rolle's theorem, including multiplicities. Its leading coefficient is positive. Comparing distances to its roots gives
+\[
+ |e_k(c_d+i u_1,\ldots,c_d+i u_d)|=|E(-i c_d)|\geq E(0).
+\]
+Rotating the phase of $\Omega_d$ and taking its real part gives a real admissible polynomial with absolute $k$th derivative at least $r_d^d k!e_k(u)$. The same argument applies to $K_{d,k}$ using $Q_d(1+t)$, for which $\varkappa_d=1$, $c_d=1/2$ and $r_d=1$.
+
+Discard $j\leq k$. The remaining terms have total $T=(\varkappa_d d/\pi)\log(d/k)+O(d)$ and maximum $B=O(d/k)$: use that $\cot\theta-\theta^{-1}$ is bounded for $0<\theta\leq\pi/2$, and compare the harmonic tail with an integral. In the sum of ordered products of $k$ distinct remaining terms, each extension has remaining mass at least $T-(k-1)B$. Iterating, $k!e_k(u)\geq(T-(k-1)B)^k$ once $d$ is large. The prefactor satisfies $r_d^{d/k}\to1$. This proves the sharp lower bound. Bounded subsequences of $k$ are covered by the fixed-order limits (Theorems~\ref{thm:dichintro} and \ref{thm:asymptotic}), since $\varpi/\log d\to1$ for bounded $k$. These two cases prove the assertion for every permitted sequence.
+\end{proof}
+
+\subsection{Proportional orders for the worst-space constant}\label{subsec:proportionalM}
+
+\begin{theorem}[Proportional Harris--Markov limit]\label{thm:proportionalM}
+For $d\geq1$, $\chi_j=\cot(\pi j/(2d+1))$, and $0\leq k\leq d$, with the natural order-zero convention,
+\[
+ k!e_k(\chi)\ \leq M_{d,k}\ \leq \sqrt{4d+2}\,(d+1)\,k!e_k(\chi).
+\]
+If $k/d\to\alpha\in(0,1)$, put
+\[
+ I(r)=\frac{2}{\pi}\int_0^{\pi/2}\log(1+r\cot\theta)\,d\theta.
+\]
+There is a unique $r_\alpha>0$ with $r_\alpha I'(r_\alpha)=\alpha$, and
+\[
+ \frac{M_{d,k}^{1/k}}{d}\longrightarrow
+ \frac{\alpha}{e}\frac{\exp(I(r_\alpha)/\alpha)}{r_\alpha}.
+\]
+At $\alpha=\frac12$ the limit is $\exp(4G/\pi-1)$, where
+$G=\sum_{j=0}^\infty(-1)^j/(2j+1)^2$ is Catalan's constant.
+\end{theorem}
+
+\begin{proof}
+For $q(z)=\prod_j(1-i\chi_j z)$, the projective root product of Theorem~\ref{thm:Muniform} gives on the real line
+\[
+ |q(t)|^2=\frac{1}{2d+1}\sum_{j=0}^{2d}a^{2d-j}b^j,
+ \qquad a=1+t,\quad b=1-t.
+\]
+Let $V=\max(|a|,|b|)=1+|t|$. If $a,b$ have the same sign or one is zero, the sum is at least $V^{2d}$. In the opposite-sign case it is $(|a|^{2d+1}+|b|^{2d+1})/(|a|+|b|)\geq V^{2d}/2$. The upper bound is $(2d+1)V^{2d}$. Thus $\abs{q(t)}$ is between $V^d/\sqrt{4d+2}$ and $V^d$. A phase-rotated real part gives the lower bound. For any real admissible $h$ the quotient $h/q$ is holomorphic on the upper half-plane and bounded at infinity, with limiting value bounded by the same real-axis bound. The maximum principle there and reflection give on $|z|=r$ the estimate
+\[
+ |h(z)|\leq\sqrt{4d+2}\prod_j(1+r\chi_j).
+\]
+By Newton's inequalities the positive $e_j(\chi)$ form a log-concave sequence. Choose $r>0$ so that $e_k r^k$ is a largest term of the sequence $e_jr^j$ (for an endpoint choose $r$ sufficiently small or large). Cauchy's estimate yields the finite bound.
+
+For the limit, in logarithmic radius $u=\log r$ the convex functions
+\[
+ J_d(u)=d^{-1}\sum_{j=1}^d\log(1+e^u\chi_j)
+\]
+converge locally uniformly to $I(e^u)$ by Riemann sums. The endpoint singularity at $\theta=0$ is bounded by $C+|\log\theta|$ on each compact range of $u$ and contributes uniformly $O(\delta(1+|\log\delta|))$ for $\theta\leq\delta$. The derivative of $I(e^u)$ is strictly increasing from $0$ to $1$ by differentiating inside the integral. Consequently minimizers of $J_d(u)-(k/d)u$ remain in a fixed compact interval and the minimum converges to $I(r_\alpha)-\alpha\log r_\alpha$: for example, bound their locations by secants of the converging convex functions on either side of the unique limiting minimizer. At each $r$, $\sum_j e_j r^j\geq e_k r^k$; at a mode radius the reverse bound holds up to $d+1$. Thus the limit of $d^{-1}\log e_k$ is the same minimum. Stirling's formula and the finite comparison finish the proof. At $\alpha=\frac12$, reflection $\theta\mapsto\pi/2-\theta$ gives $r_\alpha=1$; integrating $\log(\sin\theta+\cos\theta)-\log\sin\theta$ gives $I(1)=\frac12\log2+2G/\pi$, using the Fourier series of $\log(2\cos\theta)$ on $[0,\pi/4]$.
+\end{proof}
+
+\begin{remark}[Real versus complex]\label{rem:catalan}
+Suppose $k/d\to\frac12$. Theorem~\ref{thm:proportionalM} and Harris's
+sharp complex formula \cite[Corollary~3]{Harris} give
+\[
+ \frac1d\log\frac{M_{d,k}}{k!}\longrightarrow \tfrac12\log 2+2G/\pi,
+ \qquad
+ \frac1d\log\frac{c^{\C}_{d,k}}{k!}\longrightarrow \log 2 .
+\]
+Consequently
+\[
+ \frac{M_{d,k}}{c^{\C}_{d,k}}
+ =\exp\!\left[\left(\frac{2G}{\pi}-\frac12\log 2+o(1)\right)d\right],
+ \qquad \frac{2G}{\pi}-\frac12\log 2\approx0.23655 .
+\]
+For illustration only, linear programming at $d=60$ gives estimates
+$2.735$, $2.096$, $1.201$, and $0.764$ for $M_{d,k}^{1/k}/d$ at
+$k/d=0.1$, $0.2$, $0.5$, and $0.75$, respectively. The corresponding
+limits are $2.654$, $2.052$, $1.181$, and $0.750$. These finite-degree
+estimates are not used in the proofs.
+\end{remark}
+
+The proportional limit is not a function only of $\kappa^\sharp(X)$. At $\alpha=1/2$ the normalized $k$th root for $X=\R$ tends to $2/e$, by differentiating $x^d$. On $\ell^{4/3}(\R^2)$, importing a polynomial from $\ell^1(\R^2)$ and scaling it by $2^{-d/4}$ gives a lower limit at least $\exp(4G/\pi-1)/\sqrt2>2/e$. Both spaces have $\kappa^\sharp=0$. Section~\ref{sec:spectrum} identifies the information that the proportional directional spectrum retains.
+
+\section{Sharpness on the discrete cube}\label{sec:walsh}
+\subsection{The upper bound}
+Let $f$ be a real $d$-homogeneous Walsh polynomial, normalized by $\norm{f}_\infty=1$. Its multilinear extension satisfies $\abs{f(z)}\leq1$ for $z\in[-1,1]^n$: each value is a convex combination of vertex values. Homogeneity therefore gives
+\begin{equation}\label{eq:growth}
+ \abs{f(z)}\leq\norm{z}_\infty^d,\qquad z\in\R^n.
+\end{equation}
+Fix a vertex $x$, choose $\omega_i\in\{-1,1\}$ so that $\omega_i\partial_i f(x)=\abs{\partial_i f(x)}$, and set $h(t)=f(x+t\omega)$. By \eqref{eq:growth}, $\abs{h(t)}\leq(1+\abs{t})^d$, and $h\in\Pspace$. The chain rule gives
+\[
+ h'(0)=\sum_i\abs{\partial_i f(x)}=\sum_i\abs{D_i f(x)}.
+\]
+Thus $S_d\leq M_d$. This is the case $X=\ell^\infty(\R^n)$, $k=1$ of the upper bound in Proposition~\ref{prop:harris}, evaluated at a vertex.
+
+\subsection{Bivariate homogenization}
+Given any $h(t)=\sum_{j=0}^d a_j t^j\in\Hclass$, let
+\begin{equation}\label{eq:G}
+ G(u,v)=2^{-d}\sum_{j=0}^d a_j(u-v)^j(u+v)^{d-j}.
+\end{equation}
+The polynomial $G$ is homogeneous of degree $d$, and for $u+v\neq0$ we have
+\begin{align*}
+ \abs{G(u,v)}&=2^{-d}\abs{u+v}^d\abs{h((u-v)/(u+v))}\\
+ &\leq2^{-d}(\abs{u+v}+\abs{u-v})^d\\
+ &=\max(\abs{u},\abs{v})^d.
+\end{align*}
+The bound extends by continuity to $u+v=0$. Moreover $G(1+t,1-t)=h(t)$ for all $t$, giving
+\begin{equation}\label{eq:direction}
+ \partial_u G(1,1)-\partial_v G(1,1)=h'(0).
+\end{equation}
+The linear change from the $\ell^1$ norm to the $\ell^\infty$ norm in two real dimensions is essential here; without it, the bivariate homogenization need not satisfy the stronger growth bound used in \cite[Section 5.2]{FHKL}.
+
+\subsection{Multilinear lifting}
+For $N\geq d$ and $0\leq j\leq d$, set
+\[
+ \mathcal E_{N,j}(x)=\binom Nj^{-1}\sum_{\substack{A\subseteq[N]\\\abs{A}=j}}x^A,
+ \qquad \overline x=N^{-1}\sum_{i=1}^N x_i,
+\]
+with $\mathcal E_{N,0}=1$. A sampling comparison gives the uniform estimate
+\begin{equation}\label{eq:sampling}
+ \abs{\mathcal E_{N,j}(x)-\overline x^{\,j}}\leq\frac{j(j-1)}N,
+ \qquad x\in[-1,1]^N.
+\end{equation}
+Indeed, $\overline x^{\,j}$ is the expected product under $j$ independent draws from $[N]$. Conditional on all draws being distinct, the expectation is $\mathcal E_{N,j}(x)$. Both products have absolute value at most one. The probability of any repeated index is at most $\binom{j}{2}/N$, proving \eqref{eq:sampling}.
+
+Write $G(u,v)=\sum_{j=0}^d g_j u^j v^{d-j}$ and define
+\begin{equation}\label{eq:F}
+ W_N(x,y)=\sum_{j=0}^d g_j \mathcal E_{N,j}(x)\mathcal E_{N,d-j}(y),
+ \qquad x,y\in\cube^N.
+\end{equation}
+Every monomial contains exactly $d$ distinct variables, so $W_N$ is a $d$-homogeneous Walsh polynomial. Both factors $\mathcal E_{N,j}$ and powers of block averages have absolute value at most one on the cube. By \eqref{eq:sampling},
+\begin{equation}\label{eq:error}
+ \abs{W_N(x,y)-G(\overline x,\overline y)}
+ \leq \frac{d(d-1)}N\sum_{j=0}^d\abs{g_j}.
+\end{equation}
+Using the bound on $G$ gives $\norm{W_N}_\infty\leq1+\eta_N$, where $\eta_N=d(d-1)\sum_j\abs{g_j}/N\to0$ for fixed $h$ and $d$.
+
+The diagonal substitution is exact, not asymptotic:
+\[
+ W_N(u\mathbf1,v\mathbf1)=G(u,v),\qquad u,v\in\R.
+\]
+Differentiating at $(u,v)=(1,1)$ yields
+\begin{align*}
+ &\sum_{i=1}^N\partial_{x_i}W_N(\mathbf1,\mathbf1)
+  -\sum_{i=1}^N\partial_{y_i}W_N(\mathbf1,\mathbf1)\\
+ &\hspace{30mm}=\partial_uG(1,1)-\partial_vG(1,1)=h'(0).
+\end{align*}
+At this vertex ordinary and discrete derivatives coincide. The triangle inequality consequently gives
+\begin{equation}\label{eq:finite}
+ \frac{\sum_{i=1}^{2N}\abs{D_iW_N(\mathbf1,\mathbf1)}}{\norm{W_N}_\infty}
+ \geq \frac{\abs{h'(0)}}{1+\eta_N},
+\end{equation}
+provided $h$ is nonzero (then $G$ and $W_N$ are nonzero, by the exact diagonal identities). For $d=2$ and the extremal polynomial $h(t)=4t$ one has $G(u,v)=u^2-v^2$, and $W_N$ equals $N/(N-1)$ times the two-block example of \cite[Section 3.2]{FHKL}.
+
+\begin{proof}[Completion of the proof of Theorem \ref{thm:walsh}]
+Taking $N\to\infty$ in \eqref{eq:finite} and then the supremum over $h\in\Hclass$ proves $S_d\geq M_d$. The reverse inequality was established in the upper-bound subsection above. The last identity in \eqref{eq:sharp} follows from the bijection of Lemma \ref{lem:projective} and $h'(0)=2P'(1)-dP(1)$. The sharp asymptotic formula follows from Theorem \ref{thm:asymptotic}.
+\end{proof}
+
+\section{Scope and consequences for the influence problem}\label{sec:scope}
+The pointwise upper bound $2K_d$ in \cite[Lemma~5.6]{FHKL} satisfies $2K_d\sim M_d=S_d$. It therefore gives no asymptotic improvement over the Harris--Markov bound underlying their Theorem~3.6, even though the pointwise inequality in Lemma~5.6 remains valid. The main consequence for the influence problem is a sharp distinction between pointwise and averaged inequalities. Define the average total influence by
+\[
+ I^{(1)}(f)=\sum_{i=1}^n\E_{x\in\cube^n}\abs{D_i f(x)}.
+\]
+Theorem \ref{thm:walsh} rules out the pointwise estimate $\max_x\sum_i\abs{D_i f(x)}\leq Cd\norm{f}_\infty$ for all real homogeneous Walsh polynomials, for any absolute constant $C$. It does not establish that $I^{(1)}(f)$ can be superlinear in $d$.
+
+In fact, the particular lifting used here illustrates why the two questions differ. For fixed $h$ and $d$, orthogonality of Walsh characters in \eqref{eq:F} gives
+\[
+ \norm{W_N}_2^2=\sum_{j=0}^d\frac{g_j^2}{\binom Nj\binom N{d-j}}=O_{h,d}(N^{-d}).
+\]
+By Cauchy--Schwarz and the homogeneous energy identity,
+\begin{align*}
+ I^{(1)}(W_N)&\leq\sqrt{2N}\left(\sum_{i=1}^{2N}\norm{D_iW_N}_2^2\right)^{1/2}\\
+ &=\sqrt{2Nd}\,\norm{W_N}_2=O_{h,d}(N^{(1-d)/2}).
+\end{align*}
+For $d\geq2$ this tends to zero, although the pointwise derivative at the selected vertex stays at least $\abs{h'(0)}$. For a nonzero $h$, the norms $\norm{W_N}_\infty$ converge to $\norm{G}_{L^\infty([-1,1]^2)}>0$ by \eqref{eq:error} and density of block averages as $N\to\infty$. Thus the same vanishing assertion holds after normalizing by $\norm{W_N}_\infty$.
+
+This leaves the average-influence conjecture untouched. The refuted statement is precisely the weighted extremal conjecture \eqref{eq:conjecture}, and the sharp bound obtained on the cube is for the pointwise gradient, not a Bohnenblust--Hille constant.
+
+\section{The proportional directional spectrum}\label{sec:spectrum}
+This and the next two sections study a finer invariant than the constants of Theorem~\ref{thm:dichintro}, namely the full profile of proportional rates of a planar norm.
+
+
+Let $N$ be a norm on $\R^2$ invariant under separate changes of the signs of the two coordinates, normalized by $N(e_1)=N(e_2)=1$. Write $W(t)=N(1,t)$ and
+\[
+ D_{d,k}(N)=\sup_{\norm{P}_N\leq1}|\widehat D^kP(e_1)e_2|,
+ \qquad f(u)=\log W(e^u),
+ \qquad \mathcal L(u)=\frac{1}{\pi\cosh u}.
+\]
+Here $P$ is a real $d$-homogeneous polynomial and $\norm P_N=\sup_{N(z)\leq1}|P(z)|$. Setting $h(t)=P(1,t)$ identifies the problem exactly with $k!$ times the supremum of $|[t^k]h(t)|$ over $\deg h\leq d$ and $|h(t)|\leq W(t)^d$. Indeed, homogenization reconstructs $P$ and continuity gives the growth bound on the line with first coordinate zero. The symmetries give $\max(1,|t|)\leq W(t)\leq1+|t|$. The function $f$ is convex: by duality it is the supremum of $\log(a+be^u)$ over nonnegative dual coordinates $a,b$, not both zero. Its right derivative $p$ is nondecreasing, with limits $0$ and $1$. Also
+\[
+ f(u)\longrightarrow0\ (u\to-\infty),
+ \qquad f(u)-u\longrightarrow0\ (u\to+\infty).
+\]
+Convolution below is in the $u$ variable and $\Phi_N=\mathcal L*f$.
+
+\begin{lemma}[A uniform spectral factor on a normed plane]\label{lem:spectral-factor}
+Let $N$ be any norm on $\R^2$, not necessarily sign-invariant, and $s\in\R$. For $n\geq2$ there is a complex polynomial $q_n$ of degree $n$, all of whose zeros lie strictly below the real axis, such that
+\[
+ B_n^{-1}N(1,s+t)^n\leq|q_n(t)|\leq N(1,s+t)^n
+ \quad (t\in\R),\qquad 1\leq B_n\leq C n.
+\]
+The constant $C$ is absolute. If $N(1,s+t)$ is even in $t$, $q_n$ can be chosen with $q_n(0)>0$ and $q_n(-\bar z)=\overline{q_n(z)}$. Also, in all cases,
+\[
+ \log|q_n(x+iy)|=\mathcal P_{x+iy}[\log|q_n|]\qquad (y>0),
+\]
+where $\mathcal P$ denotes the upper-half-plane Poisson integral.
+\end{lemma}
+
+\begin{proof}
+Take a $1/n$-net in the dual unit sphere with $m\leq C_0n^2$ elements $L_j$. A maximal separated family has this cardinality bound by comparing disjoint balls of radius $1/(2n)$ with a containing ball, using area in the dual plane. If the weight is even, include the reflected functionals on the affine line; specifically, for $a+bt=L(1,s+t)$ use the reflection $a-bt$. These reflected affine functions obey the same pointwise bound on this line, whether or not the reflection is initially available as a dual isometry; this at most doubles $m$. The polynomial
+\[
+ m^{-1}\sum_j L_j(1,s+t)^{2n}
+\]
+is positive on the real line, has degree $2n$, and is bounded there between $m^{-1}(1-1/n)^{2n}N(1,s+t)^{2n}$ and $N(1,s+t)^{2n}$. Taking the roots in the lower half-plane and the appropriate magnitude for the leading coefficient gives $q_n$ by conjugate pairing. In the even case the roots in the lower half-plane are invariant under $z\mapsto-\bar z$; the phase at zero fixes the claimed identity. The Poisson identity follows by adding the single-root identities in the proof of Lemma~\ref{lem:poissonQ}, since no root is above or on the real line.
+\end{proof}
+
+\begin{theorem}[Proportional directional spectrum]\label{thm:spectrum}
+For every normalized sign-invariant planar norm $N$ and every $k/d\to\alpha\in(0,1)$,
+\begin{equation}\label{eq:direct-spectrum}
+ S_N(\alpha):=\lim_{d\to\infty}\frac{1}{d}\log\frac{D_{d,k}(N)}{k!}
+ =\inf_{u\in\R}\big(\Phi_N(u)-\alpha u\big).
+\end{equation}
+The infimum is attained at the unique $u_\alpha$ satisfying $\Phi_N'(u_\alpha)=\alpha$. In particular $D_{d,k}(N)^{1/k}/d\to(\alpha/e)\exp(S_N(\alpha)/\alpha)$.
+\end{theorem}
+
+\begin{proof}
+Let $q_n$ be the factor of Lemma~\ref{lem:spectral-factor} at $s=0$. Set $A_n(r)=q_n(ir)$. Its coefficients are real and nonnegative: the roots are in the open left half-plane and come in conjugate pairs or are negative real roots. Normalize each corresponding linear or quadratic factor at its constant term, which gives positive coefficients. By the Poisson identity and the substitution $t=e^{u+v}$ in the even real-line integral,
+\begin{equation}\label{eq:pressure-approx}
+ \big|n^{-1}\log A_n(e^u)-\Phi_N(u)\big|
+ \leq n^{-1}\log B_n\qquad(u\in\R).
+\end{equation}
+If $h$ is admissible, the boundary inequality for $h/q_d$ and the maximum principle in the upper half-plane give $|h(z)|\leq B_d|q_d(z)|$ there. At infinity the quotient has a finite limit also controlled by the boundary bound. Real coefficients give the estimate by reflection below, and positivity of $A_d$ gives the circle bound $B_d A_d(r)$. Cauchy's estimate and \eqref{eq:pressure-approx} give the upper bound in \eqref{eq:direct-spectrum} at every $u$.
+
+Let $\nu=df'_+$; it is a probability measure. The derivative of $\Phi_N$ increases strictly from $0$ to $1$ since $\Phi_N''=\mathcal L*\nu>0$. This also gives the unique saddle point. For the lower bound reserve $m=\lceil d^{2/3}\rceil$ degrees and put $n=d-m$. For $A_n(r)=\sum_j a_{n,j}r^j$ tilt the coefficients to a probability distribution with probabilities $a_{n,j}r^j/A_n(r)$. The factorization above makes the tilted degree a sum of independent variables taking values in $\{0,1,2\}$, so its variance is at most $4n$. The mean is the derivative of $\log A_n(e^u)$ with respect to $u$ and strictly increases from $0$ to $n$. Choose $u_d$ so the mean is $k-m/2$, which lies in $(0,n)$ for large $d$. Convexity and \eqref{eq:pressure-approx} imply $u_d\to u_\alpha$ by bounding derivatives between secants of the convergent pressures on either side of the limiting saddle. Chebyshev's inequality shows that the interval $[k-m,k]$ has probability at least $1-O(n/m^2)$, so some $j$ therein has probability at least $c/(m+1)$. For that $j$,
+\[
+ d^{-1}\log a_{n,j}\ \geq\ \Phi_N(u_\alpha)-\alpha u_\alpha-o(1).
+\]
+Taking the real part of $i^j q_n(t)$ realizes the coefficient $a_{n,j}$ without raising the real-axis bound. Multiplying by $t^{k-j}$ yields an admissible polynomial for degree $d$, since $W(t)\geq\max(1,|t|)$ and $k-j\leq m$. Its $k$th coefficient is the chosen coefficient. This proves the limit; Stirling's formula gives the final assertion.
+\end{proof}
+
+\subsection{Inversion and data from a restricted range of orders}\label{subsec:inverse-spectrum}
+
+\begin{theorem}[Spectral determination]\label{thm:spectrum-inverse}
+The function $S_N$ determines the norm $N$. In fact its exact restriction to any nonempty open subinterval of $(0,1)$ suffices.
+\end{theorem}
+
+\begin{proof}
+With full data, convex duality gives
+\begin{equation}\label{eq:inverse-duality}
+ \Phi_N(u)=\sup_{0<\alpha<1}\big(S_N(\alpha)+\alpha u\big).
+\end{equation}
+The convolution kernel has Fourier transform $\operatorname{sech}(\pi\xi/2)$ in the convention $\widehat h(\xi)=\int e^{-i\xi u}h(u)\,du$. In particular $\Phi_N''=\mathcal L*\nu$ determines the finite measure $\nu$. The two affine ambiguities in recovering $f$ from $\nu$ are fixed by $f(-\infty)=0$ and $p(-\infty)=0$. The first quadrant determines all of $N$.
+
+For local data, $S_N'(\alpha)=-u_\alpha$ and $-S_N''(\alpha)=1/\Phi_N''(u_\alpha)$. Thus an open interval of orders determines $\Phi_N''$ on an open interval of $u$. A direct moment construction is also available. Let $\mu$ be the pushforward of $\nu$ under $a\mapsto e^{2a}$. Then
+\begin{equation}\label{eq:stieltjes-spectrum}
+ G(x):=\frac{\pi}{2\sqrt{x}}\Phi_N''\!\left(\tfrac12\log x\right)
+  =\int_{(0,\infty)}\frac{\sqrt y}{x+y}\,d\mu(y)\qquad(x>0).
+\end{equation}
+At any $x_0$ in the known interval of $x$, the quantities
+$(-1)^j x_0^j G^{(j)}(x_0)/j!$ are the moments of the finite measure obtained from $\sqrt y/(x_0+y)\,d\mu(y)$ by $y\mapsto z=x_0/(x_0+y)$. This map is one-to-one, and the weight is positive. Polynomials are dense in the continuous functions on $[0,1]$, so the moments determine the measure, hence $\nu$ and $N$. For instance, the moments give the masses $\int \binom mj z^j(1-z)^{m-j}\,d\sigma(z)$ for the recovered measure $\sigma$; placing these masses at $j/m$ converges weakly to $\sigma$ by Bernstein approximation. These masses must all be nonnegative, which gives necessary tests for a candidate spectrum. This local assertion concerns exact data only.
+\end{proof}
+
+\section{Optimal stability and spectral curvature}\label{sec:geometry-spectrum}
+
+\subsection{Sharp logarithmic stability}
+
+For normalized sign-invariant planar norms define
+\[
+ \Delta(N,M)=\sup_{z\ne0}\left|\log\frac{N(z)}{M(z)}\right|,
+ \qquad \varepsilon(N,M)=\sup_{0<\alpha<1}|S_N(\alpha)-S_M(\alpha)|.
+\]
+
+\begin{theorem}[Optimal modulus of reconstruction]\label{thm:stability-spectrum}
+There exist absolute constants $c,C>0$ such that, for all sufficiently small $\epsilon>0$,
+\[
+ \frac{c}{\log(1/\epsilon)}
+ \leq\sup_{\varepsilon(N,M)\leq\epsilon}\Delta(N,M)
+ \leq\frac{C}{\log(1/\epsilon)} .
+\]
+The supremum is over normalized sign-invariant planar norms.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Let $h=f_N-f_M$. By homogeneity and symmetry $\Delta(N,M)=\norm h_\infty$. Taking infima in \eqref{eq:direct-spectrum} and suprema in \eqref{eq:inverse-duality} gives the exact identity
+\[
+ \norm{\mathcal L*h}_\infty=\varepsilon(N,M).
+\]
+The functions $f_N,f_M$ have slopes in $[0,1]$, so $h$ is uniformly Lipschitz. Choose a Schwartz function $\psi$ with $\widehat\psi$ supported in $[-1,1]$ and $\widehat\psi(0)=1$, and let $\psi_R(u)=R\psi(Ru)$. Then
+$\norm{h-\psi_R*h}_\infty\leq C_1/R$. Further,
+$\psi_R*h=\mathcal M_R*(\mathcal L*h)$ where
+\[
+ \widehat{\mathcal M_R}(\xi)=\widehat\psi(\xi/R)\cosh(\pi\xi/2).
+\]
+Plancherel and Cauchy--Schwarz with the weight $(1+u^2)^{-1}$ give
+$\norm{\mathcal M_R}_1\leq C_2(1+R)^2e^{\pi R/2}$ for $R\geq1$, by bounding both its multiplier and the derivative of the multiplier in $L^2$. These convolution identities also hold distributionally for bounded $h$. Taking $R=(1/\pi)\log(1/\epsilon)$ proves the upper bound.
+\end{proof}
+
+\begin{proof}[Lower bound]
+Choose $H$ real, even and Schwartz with $H(0)>0$. Require its Fourier transform to be supported in $[-2,-1]\cup[1,2]$. Set
+\[
+ g_\lambda(u)=\lambda^{-1}H(\lambda u)e^{-u^2},\qquad \lambda\geq1.
+\]
+The Gaussian multiplication broadens the spectrum of $\lambda^{-1}H(\lambda u)$ by convolution with a Gaussian. On $|\xi|<\lambda/2$ its Fourier $L^1$ mass is $O(\lambda^{-1}e^{-c_0\lambda^2})$; on the complement the multiplier $\widehat{\mathcal L}(\xi)$ is $O(e^{-\pi\lambda/4})$. Thus
+\begin{equation}\label{eq:oscillation-hidden}
+ \norm{\mathcal L*g_\lambda}_\infty\leq C_3\lambda^{-1}e^{-c_1\lambda},
+ \qquad g_\lambda(0)=H(0)/\lambda .
+\end{equation}
+It remains to realize the oscillation inside the class of norms.
+
+Let $p_0(u)=(1+e^{-2u})^{-1}$, with density $p_0'=2p_0(1-p_0)$. Write $m_\lambda=\int|g_\lambda''|$ and take the even probability density
+\[
+ b_\lambda=\frac{|g_\lambda''|+p_0'}{1+m_\lambda}.
+\]
+The Schwartz bounds and the Gaussian imply, uniformly in $\lambda$, $m_\lambda\leq C_4$ and
+$\int_{|u|\geq v}|g_\lambda''(u)|\,du\leq C_5e^{-2v}$ for $v\geq0$. For example $|g_\lambda''(u)|$ is bounded by a constant times
+$\lambda(1+\lambda|u|)^{-4}(1+u^2)e^{-u^2}$, which gives both claims. Choose a sufficiently small fixed $\tau>0$ and then set $\eta=\tau/(2(1+C_4))$. Define probability densities and their convex primitives by
+\[
+ \nu_\pm(u)=(1-\tau)p_0'(u)+\tau b_\lambda(u)\pm\eta g_\lambda''(u),
+ \qquad f_\pm(u)=\int_{\R}(u-a)_+\nu_\pm(a)\,da .
+\]
+The densities are nonnegative and even, have total mass one and mean zero. Their distribution functions $p_\pm=f_\pm'$ satisfy
+$|p_\pm-p_0|\leq C_6\tau\min(p_0,1-p_0)$: integrate the difference from either tail using the tail estimate above. Also $f_\pm''\geq 2(1-\tau)p_0(1-p_0)$. Taking $\tau$ sufficiently small ensures
+\[
+ f_\pm''\geq p_\pm(1-p_\pm),
+\]
+because $p_\pm(1-p_\pm)\leq(1+C_6\tau)^2p_0(1-p_0)$.
+
+For clarity, this last differential inequality ensures that
+$W_\pm(t)=\exp(f_\pm(\log t))$ is convex for $t>0$: its second derivative is $W_\pm(t)t^{-2}(f_\pm''-p_\pm(1-p_\pm))$. Its tangent slopes and intercepts are nonnegative, since $0\leq p_\pm\leq1$. Its limits at zero and, after division by $t$, at infinity, are both one by the mass and mean conditions. Taking the supremum of its tangent affine functions $a+bt$, and replacing these with $a|x|+b|y|$, yields a sign-invariant norm $N_\pm$ with the required axis normalization and $N_\pm(1,t)=W_\pm(t)$ for $t\geq0$. By integrating twice and using the vanishing at $-\infty$, $f_+-f_-=2\eta g_\lambda$. Equation~\eqref{eq:oscillation-hidden} and the duality identity give a spectral gap at most $C_7e^{-c_1\lambda}/\lambda$ but $\Delta(N_+,N_-)\geq2\eta H(0)/\lambda$. Choosing $\lambda$ a sufficiently large constant times $\log(1/\epsilon)$ completes the proof.
+\end{proof}
+
+\subsection{Curvature comparison and rigidity}
+
+Use the subscripts $1$ and $\infty$ for the $\ell^1$ and $\ell^\infty$ norms in the plane, respectively.
+
+\begin{theorem}[Sharp curvature comparison]\label{thm:spectral-curvature}
+For every normalized sign-invariant planar norm $N$ and every $\alpha\in(0,1)$,
+\[
+ \frac{\pi}{\sin(\pi\alpha)}
+ =-S_\infty''(\alpha)\ \leq\ -S_N''(\alpha)\ \leq\ -S_1''(\alpha).
+\]
+Equality at one interior order ratio on the left forces $N=\ell^\infty$; equality at one such ratio on the right forces $N=\ell^1$. At $\alpha=1/2$, the three curvatures for $\ell^\infty$, $\ell^2$ and $\ell^1$ are respectively $\pi$, $4$ and $(1/2-1/\pi)^{-1}$.
+\end{theorem}
+
+\begin{proof}
+Write $p=f'_+$ and $\nu=dp$. Let $\Theta(x)=(2/\pi)\arctan(e^x)$, so
+$\Theta'=\mathcal L=\pi^{-1}\sin(\pi\Theta)$, and $\Phi_N'(u)=\int\Theta(u-a)\,d\nu(a)$ by integration by parts. At the point $u$ with $\Phi_N'(u)=\alpha$, the latter equation and strict concavity of $\sin(\pi x)$ on $(0,1)$ give
+\[
+ \Phi_N''(u)=\pi^{-1}\int\sin(\pi\Theta(u-a))\,d\nu(a)
+ \leq\pi^{-1}\sin\left(\pi\int\Theta(u-a)\,d\nu(a)\right)
+ =\pi^{-1}\sin(\pi\alpha).
+\]
+Equality means $\nu$ is a point mass since $\Theta$ is strictly increasing. The axis normalization fixes this mass at zero, giving $f(u)=u_+$ and $N=\ell^\infty$.
+
+For the opposite comparison use the convex graph of $W$. Its right tangent slope $W'_+(t)$ is nondecreasing and the intercept $W(t)-tW'_+(t)$ is nonincreasing. Both are nonnegative by the dual representation. For $t=e^u$,
+\[
+ e^{-u}\frac{p(u)}{1-p(u)}
+   =\frac{W'_+(t)}{W(t)-tW'_+(t)}
+\]
+is therefore nondecreasing, with the natural endpoint conventions. The difference of $p(u)$ and any translate of $p_1(u)=e^u/(1+e^u)$ can only change sign from negative to positive. Choose a translate $p_1(\,\cdot-b)$ so its convolution with $\mathcal L$ at $u$ equals $\alpha$, and set $D(a)=p(a)-p_1(a-b)$. Then $\int\mathcal L(u-a)D(a)\,da=0$. Its derivative in $u$ is the same weighted integral with multiplier $-\tanh(u-a)$, strictly increasing in $a$. Subtract the value of this multiplier at a sign transition of $D$. The integrand becomes nonnegative, with strictly positive integral unless $D=0$ almost everywhere. (If $D$ has only one sign, the zero integral already forces it to vanish.) This proves $\Phi_N''(u)\geq\Phi_1''(u-b)$, at the same value of the first derivative. Equality gives a translated logistic $p$; the asymptotic normalization of $f$ at both ends fixes the translate at zero. Inverting the curvatures by $-S_N''=1/\Phi_N''$ proves the result.
+
+For $\ell^2$, the Poisson integral of $\frac12\log(1+t^2)$ at $ir$ is $\log(1+r)$ by the single-root formula, giving curvature $4$ at $r=1$. For $\ell^1$, the pressure at $r$ equals $I(r)$ in Theorem~\ref{thm:proportionalM}, either by Theorem~\ref{thm:spectrum} and duality or by the uniform root-product bounds. Direct differentiation gives
+\[
+ rI'(r)=\frac{r^2-(2r/\pi)\log r}{1+r^2};
+\]
+its logarithmic derivative at $r=1$ is $1/2-1/\pi$. Symmetry places the half-order saddle at $r=1$ in both cases.
+\end{proof}
+
+\section{Paired jets and arbitrary planar norms}\label{sec:paired}
+
+The preceding directional theorem uses sign invariance to turn a spectral factor into a positive coefficient sequence. A different observable removes the sign-invariance hypothesis. Let $N$ now be an arbitrary norm on the real coordinate plane. For $s\in\R$, $0\leq j\leq d$, define the real paired coefficient
+\[
+ A_{d,j}(N;s)=\sup_{\norm P_N\leq1}
+  \left|[t^{2j}]\big(P(1,s+t)P(1,s-t)\big)\right|,
+\]
+where the same real homogeneous polynomial of degree $d$ occurs twice. This is a quadratic observable in the ordinary jets of $P$ at $(1,s)$, not the original single-jet constant. Let
+\[
+ U_{N,s}(r)=\frac1\pi\int_{\R}\frac{r}{r^2+t^2}\log N(1,s+t)\,dt
+ \quad(r>0).
+\]
+
+\begin{theorem}[Two-center recovery and finite-degree observation]\label{thm:two-center}
+There is an absolute constant $C$ such that for $d\geq2$,
+\[
+ \sup_{r>0}\left|
+ \frac{1}{2d}\log\max_{0\leq j\leq d}\big(A_{d,j}(N;s)r^{2j}\big)
+       -U_{N,s}(r)\right|\leq C\frac{\log(d+1)}d .
+\]
+The two sequences of tables at $s=0$ and $s=1$ determine $N$ uniquely. No coordinate reflection symmetry and no axis normalization are required.
+\end{theorem}
+
+\begin{proof}
+Put $W_s(t)=N(1,s+t)$ and let $q=q_d$ be the factor from Lemma~\ref{lem:spectral-factor} for this weight. Define the polynomial
+\[
+ Q(z)=q(z)\overline{q(-\bar z)}.
+\]
+Its roots are below the real axis and are invariant under $z\mapsto-\bar z$. Thus $Q(ir)=\sum_{\ell=0}^{2d}a_\ell r^\ell$ with nonnegative real coefficients, by factoring after rotation as in Theorem~\ref{thm:spectrum}; the normalization is $Q(0)=|q(0)|^2>0$. Also $Q(ir)=|q(ir)|^2$ and $Q(-ir)=|q(-ir)|^2$, hence the even coefficients contribute at least $Q(ir)/2$ to $Q(ir)$.
+
+For an admissible $h(t)=P(1,s+t)$ the quotient $h(z)h(-z)/Q(z)$ is holomorphic in the upper half-plane. On its boundary the norm bound gives absolute value at most $B_d^2$, and the estimate holds also at infinity by the boundary limit. The maximum principle, reflection for the real numerator, and positivity of the rotated coefficients yield
+\[
+ \max_j A_{d,j}(N;s)r^{2j}\leq B_d^2 Q(ir)
+\]
+by Cauchy's estimate on $|z|=r$. In the other direction write $q=p+ib$ with real coefficient polynomials $p,b$. The even coefficients of $Q(z)$ are the sum of the even coefficients of $p(z)p(-z)$ and $b(z)b(-z)$, because the imaginary cross term is odd. Both $p,b$ meet the real bound $W_s^d$ and each is the restriction of an admissible homogeneous polynomial under the affine change $t\mapsto t-s$. It follows that $A_{d,j}(N;s)\geq a_{2j}/2$. Taking the largest even term and using the even subtotal gives
+\[
+ \frac{Q(ir)}{4(d+1)}
+ \leq \max_j A_{d,j}(N;s)r^{2j}\leq B_d^2 Q(ir).
+\]
+Finally $(2d)^{-1}\log Q(ir)=d^{-1}\log|q(ir)|$ differs from $U_{N,s}(r)$ by at most $d^{-1}\log B_d$. This proves the finite estimate.
+
+To see reconstruction, write $g(t)=\log N(1,t)$ and $F_s(t)=g(s+t)+g(s-t)$. The recovered $U_{N,s}(e^u)$ is the convolution of $\mathcal L$ with $F_s(e^u)/2$. This input grows at most linearly in $u$ and is continuous. The nonvanishing Fourier multiplier gives injectivity also on such functions: interpret them as tempered distributions and use smooth compactly supported tests in frequency to divide locally by the multiplier. Thus $F_s$ is determined. From $F_1(t+1)-F_0(t)=g(t+2)-g(t)$,
+\[
+ g(t)=\lim_{m\to\infty}\left(\log|t+2m|+\log N(0,1)
+      -\sum_{j=0}^{m-1}\big[F_1(t+2j+1)-F_0(t+2j)\big]\right).
+\]
+The constant $\log N(0,1)$ is determined by
+$F_0(t)/2-\log|t|\to\log N(0,1)$ as $t\to+\infty$, using continuity and homogeneity. Finally $N(x,y)=|x|\exp(g(y/x))$ for $x\ne0$, and continuity determines the remaining axis. The finite-degree estimate concerns the Poisson observations, not exact recovery from a single finite table.
+\end{proof}
+
+\appendix
+\section{Formal verification and reproducibility}\label{sec:lean}
+The Lean~4 companion and build instructions are available in the
+\href{https://github.com/planicrand/normed-space-markov-lean/tree/main/v0.9.1}{v0.9.1 companion directory}.
+The earlier fixed-order and scalar/Walsh releases remain available in their original forms.
+
+The companion is pinned to Lean 4.24.0 and Mathlib v4.24.0.
+The coverage ledger \path{COVERAGE.md} maps the 54 numbered results to the
+Lean declarations that verify them. To reproduce the checks, run
+\path{lake exe cache get}, then \path{bash verification/replay_paper.sh}.
+The build treats warnings as errors. The endpoint audits check dependencies
+rather than relying on a textual search for placeholders; all audited endpoints
+use only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The numerical tables and literature comparisons are not part of this claim.
+
+The verified stability upper bound uses a fourth-power sinc window and its
+two imaginary translates to invert the hyperbolic-secant multiplier.
+For the lower bound, the checked construction uses a modulated sinc window
+with a Gaussian envelope. Its frequency representation gives the exponential
+suppression, while curvature compensation yields two actual axis-normalized,
+sign-invariant planar norms. These choices give the same logarithmic modulus
+as the argument in the text. The small-degree inequalities needed for the
+refutation corollary are checked by exact rational certificates.
+
+\section*{AI-assistance disclosure}
+AI systems, including ChatGPT and Claude, assisted in developing and reviewing parts of the mathematical arguments, drafting and revising the manuscript, numerical checks, and implementing and debugging the companion Lean formalization. The scope of the kernel-checked results is specified in Appendix~\ref{sec:lean}.
+
+
+\begin{thebibliography}{99}
+\bibitem{BE} P. Borwein and T. Erd\'elyi, \emph{Polynomials and Polynomial Inequalities}, Graduate Texts in Mathematics 161, Springer, 1995, p. 339.
+\bibitem{BE2} P. Borwein and T. Erd\'elyi, \emph{Markov--Bernstein type inequalities under Littlewood-type coefficient constraints}, author-hosted preprint, \url{https://people.tamu.edu/~terdelyi/papers-online/newmarkov.pdf}.
+\bibitem{Boas} R. P. Boas, Jr., \emph{Entire Functions}, Academic Press, New York, 1954.
+\bibitem{EI} A. Eskenazis and P. Ivanisvili, \emph{Polynomial inequalities on the Hamming cube}, Probab. Theory Related Fields \textbf{178} (2020), 235--287. \href{https://doi.org/10.1007/s00440-020-00973-y}{doi:10.1007/s00440-020-00973-y}. See also \href{https://arxiv.org/abs/1902.02406}{arXiv:1902.02406}.
+\bibitem{MurakamiScalar} T. Murakami, \emph{Sharp asymptotics of Harris--Markov constants and pointwise sensitivity of homogeneous Walsh polynomials}, Hexagon Math preprint 2612.01017v1 (2026), \url{https://hexagonmath.org/2612.01017v1}.
+\bibitem{FHKL} Y. Filmus, H. Hatami, N. Keller and N. Lifshitz, \emph{On the sum of the $L^1$ influences of bounded functions}, Israel J. Math. \textbf{214} (2016), 167--192. \href{https://doi.org/10.1007/s11856-016-1355-0}{doi:10.1007/s11856-016-1355-0}. See also \href{https://arxiv.org/abs/1404.3396v3}{arXiv:1404.3396v3}, Sections 3.2 and 5.2.
+\bibitem{FO} C. Frappier and P. Olivier, \emph{Inequalities and representation formulas for functions of exponential type}, J. Austral. Math. Soc. Ser. A \textbf{58} (1995), 15--26. \href{https://doi.org/10.1017/S1446788700038052}{doi:10.1017/S1446788700038052}.
+\bibitem{Harris} L. A. Harris, \emph{A Bernstein--Markov theorem for normed spaces}, J. Math. Anal. Appl. \textbf{208} (1997), 476--486. \href{https://doi.org/10.1006/jmaa.1997.5339}{doi:10.1006/jmaa.1997.5339}.
+\bibitem{Harris98} L. A. Harris, \emph{Coefficients of polynomials of restricted growth on the real line}, J. Approx. Theory \textbf{93} (1998), 293--312. \href{https://www.ms.uky.edu/~larry/paper.dir/coeff.pdf}{Author's manuscript}; \href{https://www.ms.uky.edu/~larry/paper.dir/tableI.pdf}{Table I}, \href{https://www.ms.uky.edu/~larry/paper.dir/tableII.pdf}{Table II}.
+\bibitem{HarrisOsc} L. A. Harris, \emph{Optimal oscillation points for polynomials of restricted growth on the real line}, in T. M. Rassias (ed.), Approximation Theory and Applications, Hadronic Press, 1998, pp. 85--106.
+\bibitem{Kilgore} T. Kilgore, \emph{The Bernstein inequality for certain weighted algebraic and trigonometric polynomials}, J. Inequal. Appl. \textbf{7} (2002), 613--621.
+\bibitem{Klurman} O. Klurman, \emph{V. Markov's problem for monotone polynomials}, \href{https://arxiv.org/abs/1205.0846}{arXiv:1205.0846}, 2012.
+\bibitem{KS} A. Kro\'o and J. Szabados, \emph{Constructive properties of self-reciprocal polynomials}, Analysis \textbf{14} (1994), 319--339.
+\bibitem{Revesz07} Sz. Gy. R\'ev\'esz, \emph{Inequalities for multivariate polynomials}, \href{https://arxiv.org/abs/math/0703387}{arXiv:math/0703387}, 2007.
+\bibitem{RS} Sz. Gy. R\'ev\'esz and Y. Sarantopoulos, \emph{On Markov constants of homogeneous polynomials over real normed spaces}, East J. Approx. \textbf{9} (2003), 277--304. \href{https://users.renyi.hu/~revesz/HarrisEJA.pdf}{Author-hosted full text}.
+\bibitem{ST} E. B. Saff and V. Totik, \emph{Logarithmic Potentials with External Fields}, Grundlehren der mathematischen Wissenschaften 316, Springer, 1997.
+\bibitem{Totik} V. Totik, \emph{Weighted polynomial approximation with slowly varying weights}, J. Approx. Theory \textbf{99} (1999), 258--288.
+\bibitem{DS} R. J. Duffin and A. C. Schaeffer, \emph{Some inequalities concerning functions of exponential type}, Bull. Amer. Math. Soc. \textbf{43} (1937), 554--556.
+\bibitem{Harris75} L. A. Harris, \emph{Bounds on the derivatives of holomorphic functions of vectors}, in: Proc. Colloq. Analysis, Rio de Janeiro, 1972, Hermann, Paris, 1975.
+\bibitem{Kilgore05} T. Kilgore, J. Inequal. Appl. \textbf{2005}, no.~4, 413--421, \href{https://doi.org/10.1155/JIA.2005.413}{doi:10.1155/JIA.2005.413}.
+\bibitem{MS02} G. A. Mu\~noz-Fern\'andez and Y. Sarantopoulos, \emph{Bernstein and Markov-type inequalities for polynomials on real Banach spaces}, Math. Proc. Cambridge Philos. Soc. (2002).
+\bibitem{CS19} M. Chatzakou and Y. Sarantopoulos, \emph{Bernstein and Markov-type inequalities for polynomials on $L_p(\mu)$ spaces}, Dolomites Res. Notes Approx. \textbf{12} (2019), 16--28. \href{https://arxiv.org/abs/2003.11002}{arXiv:2003.11002}.
+\bibitem{LT} J. Lindenstrauss and L. Tzafriri, \emph{Classical Banach Spaces II: Function Spaces}, Ergebnisse der Mathematik 97, Springer, 1979.
+\bibitem{Fan92} J. Fan, \emph{Deconvolution with supersmooth distributions}, Canad. J. Statist. \textbf{20} (1992), 155--169. \href{https://doi.org/10.2307/3315465}{doi:10.2307/3315465}.
+\bibitem{LewisThompson} T. Lewis and J. W. Thompson, \emph{Dispersive distributions, and the connection between dispersivity and strong unimodality}, J. Appl. Probab. \textbf{18} (1981), 76--90.
+\end{thebibliography}
+\end{document}

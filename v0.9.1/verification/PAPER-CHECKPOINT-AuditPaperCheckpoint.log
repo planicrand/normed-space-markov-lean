@@ -1,0 +1,201 @@
+'FHKL.Completion.paper_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.root_local_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.paper_walsh_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.compare_constants_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.homogeneous_walsh_sensitivity_eq_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.markov_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.markov_asymptotic_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.NormMarkov.markov_vanishes_iff_uniformSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Weighted.normalized_jet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Weighted.jet_log_max_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Weighted.jet_log_one_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Weighted.complex_ordinary_jet_le_real_weighted_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Weighted.jet_degree_budget_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectrum.pressureFrom_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectrum.spectrum_nonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectrum.pressure_nonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Paired.even_coeff_paired_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Paired.paired_even_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Paired.profile_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Paired.profile_reconstruct_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Paired.log_norm_affine_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Paired.affine_plane_norm_eq_of_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.norm_coeff_affine_product_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.factorial_mul_elemSymm_ge_tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.cotTailAvailable_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.norm_iteratedDeriv_le_sublinear_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.sublinearUpperError_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Weighted.corner_witness_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.cotangent_affine_coeff_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectrum.integral_score_nonneg_of_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectrum.integral_score_eq_zero_iff_of_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV09.eventually_normed_sublinear_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.K_div_M_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.normed_moving_tail_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.eventually_normed_sublinear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.normed_markov_sublinear_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.normed_sublinear_limit_diverging_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Harris.normed_markov_eq_MOrder_of_unit_lifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Harris.plane_markov_eq_MOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Harris.MOrder_sublinear_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV09.KOrder_sublinear_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.powerOrder_normed_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.powerOrder_MOrder_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.powerOrder_KOrder_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.harrisSpectralFactor_no_upper_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.factorial_elementary_cot_le_MOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.harrisSpectralFactor_real_sq_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.harrisSpectralFactor_degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.harrisSpectralFactor_eval_ir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.positiveLogConcave_prod_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.exists_cotangent_modal_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.harris_factor_quotient_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.harris_factor_norm_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.polynomial_quotient_upper_half_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.harris_factor_quotient_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.harris_admissible_bound_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.cotangent_generating_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.MOrder_finite_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.MOrder_log_coefficient_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.cotLogPressure_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.cotLogPressure_exists_modal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.cotLogPressure_pointwise_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.cotLogPressure_tendstoUniformlyOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.cotIntegralPressure_hasDerivAt_logarithmic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.cotIntegralSlope_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.cotIntegralSlope_tendsto_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.cotIntegralSlope_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.existsUnique_cotIntegralSlope_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.cotIntegralSlope_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.cotLogPressure_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.cotElementary_log_tendsto_at_saddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.MOrder_coefficient_log_tendsto_at_saddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.cotIntegralPressure_hasDerivAt_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Proportional.existsUnique_cotIntegralRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.MOrder_proportional_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.MOrder_half_tendsto_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.cotIntegralPressure_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.MOrder_half_tendsto_catalan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Proportional.paper_proportional_MOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.exists_unitBall_norm_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.exists_dual_unitBall_norming_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.exists_upperHalfPlane_spectral_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.exists_spectral_factor_of_affine_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.upperHalfPlane_factor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.normalize_spectral_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.polynomial_log_eq_poisson_of_upperHalfPlane_zeroFree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.Completion.integrable_kernel_and_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.Completion.spectral_factor_poisson_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.uniform_planar_spectral_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.uniform_coordinate_planar_spectral_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.even_poisson_eq_sech_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.spectral_factor_sech_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.rotated_spectral_factor_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.real_stable_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.positive_stableLinearFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.positive_stableQuadraticFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.real_stable_coefficients_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.rotated_spectral_factor_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.tiltedMean_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.tiltedVariance_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.tilted_sum_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.tilted_sum_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.tilted_sum_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.stable_tiltedVariance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.tilted_exists_large_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.exists_positive_radius_tiltedMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.tilted_exists_in_degree_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.log_eval_exp_sub_tiltedMean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.directionalCoefficient_le_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.coefficient_le_directionalCoefficient_of_degree_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.rotated_coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.directionalCoefficient_ge_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_directionalCoefficient_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.sechKernel_integrable_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.max_zero_le_sechPressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.abs_saddle_le_of_uniform_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.projectiveLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_projective_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_projective_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_KOrder_root_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_KOrder_root_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.MOrder_root_uniform_subpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Weighted.paper_degree_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.bddBelow_pressure_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.tendsto_pressure_variational_of_comparisons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_pressure_lower_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_spare_degree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_directional_log_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_directional_root_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.signInvariant_normalized_planar_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.normalized_logProfile_asymptotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_slice_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.homogeneousDirectional_eq_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.logProfile_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.logProfile_secant_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.logProfile_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.profileSlope_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.sechProfile_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.sechProfileSlope_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_sechWeight_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_sechPressure_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_sechPressure_unique_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.paper_proportional_directional_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_pressureFrom_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_nearby_norming_functionals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.width_eq_normOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.kappaSharp_eq_twice_initialSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_nearby_finite_dimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_nearby_markov_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_nearby_markov_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.cotSum_even_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_explicit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.paper_scalar_corner' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+import FHKLNormCornerWeight
+import FHKLNormCornersTranslated
+
+#print axioms FHKL.MarkovV091.right_norm_support_slope
+#print axioms FHKL.MarkovV091.two_norm_support_slopes
+#print axioms FHKL.MarkovV091.cornerH2_of_reflected_derivatives
+#print axioms FHKL.MarkovV091.planar_norm_weight_H1
+#print axioms FHKL.MarkovV091.paper_planar_norm_corner_centered
+#print axioms FHKL.MarkovV091.paper_two_dimensional_norm_corner
+#print axioms FHKL.MarkovV091.paper_planar_norm_corner_all

@@ -1,0 +1,587 @@
+name = "fhkl_refutation"
+version = "0.9.2"
+defaultTargets = ["FHKL", "FHKLDirect", "FHKLWalshSensitivity", "FHKLSharp", "FHKLCompletionVerified", "FHKLCompletion", "FHKLNormGeometry", "FHKLNormMarkov", "FHKLNormJets", "FHKLNormRoots", "FHKLNormMoving", "FHKLNormLower", "FHKLNormPoisson", "FHKLNormUpper", "FHKLNormConsequences", "FHKLPairedRecovery", "FHKLPairedCoefficients", "FHKLSpectralDuality", "MarkovSublinear", "FHKLGeneralWeighted", "FHKLWeightedTransfer", "MarkovCotangentTail", "MarkovSublinearSaddle", "FHKLWeightedLimits", "MarkovCotangentWitness", "FHKLSpectralCrossing", "MarkovNormSublinearUpper", "FHKLScalarRatios", "MarkovNormSublinearLower", "FHKLSublinearLimit", "MarkovNormSublinearLimit", "FHKLHarrisLift", "MarkovScalarSublinear", "MarkovKOrderSublinear", "FHKLPowerOrders", "FHKLProportionalFinite", "FHKLModalRadius", "FHKLPositiveCoefficient", "FHKLProportionalComparison", "FHKLCotPressureLimit", "FHKLProportionalSaddle", "FHKLCatalanLimit", "FHKLSpectralFactor", "FHKLPlanarNet", "FHKLPlanarFactor", "FHKLPlanarPressure", "FHKLPlanarStable", "FHKLPlanarTilt", "FHKLPlanarDirectional", "FHKLPlanarCoercive", "FHKLUniformRoots", "FHKLProjectiveExact", "FHKLDegreeDeficit", "FHKLPlanarSaddle", "FHKLPlanarNormBounds", "FHKLPlanarHomogeneous", "FHKLPlanarProfile", "FHKLPlanarPressureSlope", "FHKLPlanarSpectrumExact", "FHKLNearbyExact", "FHKLExplicitExact", "FHKLScalarCornerExact", "FHKLLocalSpectrum", "FHKLStieltjesMoments", "FHKLStieltjesInjective", "FHKLEvenStieltjes", "FHKLPlanarInverseExact", "FHKLPairedInverse", "FHKLPairedFactor", "FHKLPairedScalar", "FHKLPairedHomogeneous", "FHKLPairedObservation", "FHKLProfileStieltjes", "FHKLSechDistribution", "FHKLPlanarCurvature", "FHKLCurvatureJensen", "FHKLPlanarSlopeCrossing", "FHKLCurvatureRigidity", "FHKLSechScore", "FHKLDiamondPressure", "FHKLCurvatureCrossingExact", "FHKLCurvatureDiamondRigid", "FHKLCurvatureComparison", "FHKLCurvatureExamples", "FHKLGeneralPoissonExact", "FHKLInactiveCorner", "FHKLSechFourier", "FHKLScalarPoissonBoundary", "FHKLNonsmoothExact", "FHKLUniformWeightExact", "FHKLCotSharpFinite", "FHKLUniformWeightH1", "FHKLUniformScaleKernel", "FHKLUniformScaleExact", "FHKLUniformDini", "FHKLWitnessFiniteExact", "FHKLVectorMarkov", "FHKLHarrisExamples", "FHKLGeneralCornerRemainder", "FHKLGeneralCornerAffine", "FHKLGeneralCornerExact", "FHKLGeneralCornerLimits", "FHKLGeneralCornerUpper", "FHKLGeneralNormalFamily", "FHKLDiniCorner", "FHKLParallelogramCriterion", "FHKLOppositeSigns", "FHKLAlignedRootLimit", "FHKLAlignedParallelogram", "FHKLScalarExplicitTail", "FHKLScalarCornerUniform", "FHKLCircleGaussian", "FHKLStirlingUpper", "FHKLScalarOrderUpper", "FHKLSymmetricRelative", "FHKLScalarOrderLower", "FHKLCayleyCircle", "FHKLHarrisOrderUpper", "FHKLWeightedCollisions", "FHKLHarrisOrderLower", "FHKLNormCornerSlopes", "FHKLNormCornerWeight", "FHKLNormCornersTranslated", "FHKLExactQuotient", "FHKLCircleLaplace", "FHKLFineCircleAverage", "FHKLExactGrowingUpper", "FHKLGrowingExact", "FHKLPowerRemainder", "FHKLFiniteLpDini", "FHKLFiniteDimensionalCorollary", "FHKLBlockSmooth", "FHKLReflexiveTransport", "FHKLSmoothBadBlocks", "FHKLBlockReflexive", "FHKLExactSmoothnessDichotomy", "FHKLSmoothCircleWitness", "FHKLShiftedBernstein", "FHKLSmoothPoissonLimit", "FHKLSmoothPoissonAffine", "FHKLSmoothPoissonFirstVariation", "FHKLSmoothEntire", "FHKLSmoothJetUpper", "FHKLSmoothCircleExact", "FHKLRSInterpolation", "FHKLRSSmallDegrees", "FHKLRSLowerExact", "FHKLRSRationalKernel", "FHKLRSHarrisPoisson", "FHKLRSRadialIntegral", "FHKLRSUpperExact", "FHKLStabilityWindow", "FHKLStabilityWindowBounds", "FHKLStabilityConvolution", "FHKLStabilityDeconvExact", "FHKLStabilityUpperPlanar", "FHKLStabilityNormRealization", "FHKLStabilityTangent", "FHKLStabilityLogNorm", "FHKLStabilityGaussianHide", "FHKLStabilityOscillation", "FHKLStabilityOscDeriv", "FHKLStabilityCompensation", "FHKLStabilityPrimitive", "FHKLStabilityLogistic", "FHKLStabilityPlaneLink", "FHKLStabilityWindowDecay", "FHKLStabilityOscTails", "FHKLStabilityOscMass", "FHKLStabilityLowerPlanar"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "FHKL"
+
+[[lean_lib]]
+name = "FHKLRootWitness"
+
+[[lean_lib]]
+name = "FHKLCotRoot"
+
+[[lean_lib]]
+name = "FHKLDirect"
+
+[[lean_lib]]
+name = "FHKLBdd"
+
+[[lean_lib]]
+name = "FHKLWalshUpper"
+
+[[lean_lib]]
+name = "FHKLWalshVertex"
+
+[[lean_lib]]
+name = "FHKLWalshSampling"
+
+[[lean_lib]]
+name = "FHKLWalshLower"
+
+[[lean_lib]]
+name = "FHKLWalshSensitivity"
+
+[[lean_lib]]
+name = "FHKLHigher"
+
+[[lean_lib]]
+name = "FHKLRSFinite"
+
+[[lean_lib]]
+name = "FHKLCotAsymptotic"
+
+[[lean_lib]]
+name = "FHKLAnalytic"
+
+[[lean_lib]]
+name = "FHKLSharp"
+
+[[lean_lib]]
+name = "FHKLCompletion"
+
+[[lean_lib]]
+name = "FHKLCompletionCalculus"
+
+[[lean_lib]]
+name = "FHKLCompletionCot"
+
+[[lean_lib]]
+name = "FHKLCompletionMontel"
+
+[[lean_lib]]
+name = "FHKLCompletionPhase"
+
+[[lean_lib]]
+name = "FHKLCompletionVerified"
+
+[[lean_lib]]
+name = "FHKLCompletionRootLimit"
+
+[[lean_lib]]
+name = "FHKLCompletionCorner"
+
+[[lean_lib]]
+name = "FHKLCompletionPoisson"
+
+[[lean_lib]]
+name = "FHKLCompletionProjective"
+
+[[lean_lib]]
+name = "FHKLBernsteinNodes"
+
+[[lean_lib]]
+name = "FHKLBernsteinRational"
+
+[[lean_lib]]
+name = "FHKLBernsteinComparison"
+
+[[lean_lib]]
+name = "FHKLCompletionBernstein"
+
+[[lean_lib]]
+name = "FHKLNormGeometry"
+
+[[lean_lib]]
+name = "FHKLNormMarkov"
+
+[[lean_lib]]
+name = "FHKLNormJets"
+
+[[lean_lib]]
+name = "FHKLNormRoots"
+
+[[lean_lib]]
+name = "FHKLNormMoving"
+
+[[lean_lib]]
+name = "FHKLNormLower"
+
+[[lean_lib]]
+name = "FHKLNormPoisson"
+
+[[lean_lib]]
+name = "FHKLNormUpper"
+
+[[lean_lib]]
+name = "FHKLNormConsequences"
+
+[[lean_lib]]
+name = "FHKLPairedRecovery"
+
+[[lean_lib]]
+name = "FHKLPairedCoefficients"
+
+[[lean_lib]]
+name = "FHKLSpectralDuality"
+
+[[lean_lib]]
+name = "MarkovSublinear"
+
+[[lean_lib]]
+name = "FHKLGeneralWeighted"
+
+[[lean_lib]]
+name = "FHKLWeightedTransfer"
+
+[[lean_lib]]
+name = "MarkovCotangentTail"
+
+[[lean_lib]]
+name = "MarkovSublinearSaddle"
+
+[[lean_lib]]
+name = "FHKLWeightedLimits"
+
+[[lean_lib]]
+name = "MarkovCotangentWitness"
+
+[[lean_lib]]
+name = "FHKLSpectralCrossing"
+
+[[lean_lib]]
+name = "MarkovNormSublinearUpper"
+
+[[lean_lib]]
+name = "FHKLScalarRatios"
+
+[[lean_lib]]
+name = "MarkovNormSublinearLower"
+
+[[lean_lib]]
+name = "FHKLSublinearLimit"
+
+[[lean_lib]]
+name = "MarkovNormSublinearLimit"
+
+[[lean_lib]]
+name = "FHKLHarrisLift"
+
+[[lean_lib]]
+name = "MarkovScalarSublinear"
+
+[[lean_lib]]
+name = "MarkovKOrderSublinear"
+
+[[lean_lib]]
+name = "FHKLPowerOrders"
+
+[[lean_lib]]
+name = "FHKLProportionalFinite"
+
+[[lean_lib]]
+name = "FHKLModalRadius"
+
+[[lean_lib]]
+name = "FHKLPositiveCoefficient"
+
+[[lean_lib]]
+name = "FHKLProportionalComparison"
+
+[[lean_lib]]
+name = "FHKLCotPressureLimit"
+
+[[lean_lib]]
+name = "FHKLProportionalSaddle"
+
+[[lean_lib]]
+name = "FHKLCatalanLimit"
+
+[[lean_lib]]
+name = "FHKLSpectralFactor"
+
+[[lean_lib]]
+name = "FHKLPlanarNet"
+
+[[lean_lib]]
+name = "FHKLPlanarFactor"
+
+[[lean_lib]]
+name = "FHKLPlanarPressure"
+
+[[lean_lib]]
+name = "FHKLPlanarStable"
+
+[[lean_lib]]
+name = "FHKLPlanarTilt"
+
+[[lean_lib]]
+name = "FHKLPlanarDirectional"
+
+[[lean_lib]]
+name = "FHKLPlanarCoercive"
+
+[[lean_lib]]
+name = "FHKLUniformRoots"
+
+[[lean_lib]]
+name = "FHKLProjectiveExact"
+
+[[lean_lib]]
+name = "FHKLDegreeDeficit"
+
+[[lean_lib]]
+name = "FHKLPlanarSaddle"
+
+[[lean_lib]]
+name = "FHKLPlanarNormBounds"
+
+[[lean_lib]]
+name = "FHKLPlanarHomogeneous"
+
+[[lean_lib]]
+name = "FHKLPlanarProfile"
+
+[[lean_lib]]
+name = "FHKLPlanarPressureSlope"
+
+[[lean_lib]]
+name = "FHKLPlanarSpectrumExact"
+
+[[lean_lib]]
+name = "FHKLNearbyExact"
+
+[[lean_lib]]
+name = "FHKLExplicitExact"
+
+[[lean_lib]]
+name = "FHKLScalarCornerExact"
+
+[[lean_lib]]
+name = "FHKLLocalSpectrum"
+
+[[lean_lib]]
+name = "FHKLStieltjesMoments"
+
+[[lean_lib]]
+name = "FHKLStieltjesInjective"
+
+[[lean_lib]]
+name = "FHKLEvenStieltjes"
+
+[[lean_lib]]
+name = "FHKLPlanarInverseExact"
+
+[[lean_lib]]
+name = "FHKLPairedInverse"
+
+[[lean_lib]]
+name = "FHKLPairedFactor"
+
+[[lean_lib]]
+name = "FHKLPairedScalar"
+
+[[lean_lib]]
+name = "FHKLPairedHomogeneous"
+
+[[lean_lib]]
+name = "FHKLPairedObservation"
+
+[[lean_lib]]
+name = "FHKLProfileStieltjes"
+
+[[lean_lib]]
+name = "FHKLSechDistribution"
+
+[[lean_lib]]
+name = "FHKLPlanarCurvature"
+
+[[lean_lib]]
+name = "FHKLCurvatureJensen"
+
+[[lean_lib]]
+name = "FHKLPlanarSlopeCrossing"
+
+[[lean_lib]]
+name = "FHKLCurvatureRigidity"
+
+[[lean_lib]]
+name = "FHKLSechScore"
+
+[[lean_lib]]
+name = "FHKLDiamondPressure"
+
+[[lean_lib]]
+name = "FHKLCurvatureCrossingExact"
+
+[[lean_lib]]
+name = "FHKLCurvatureDiamondRigid"
+
+[[lean_lib]]
+name = "FHKLCurvatureComparison"
+
+[[lean_lib]]
+name = "FHKLCurvatureExamples"
+
+[[lean_lib]]
+name = "FHKLGeneralPoissonExact"
+
+[[lean_lib]]
+name = "FHKLInactiveCorner"
+
+[[lean_lib]]
+name = "FHKLSechFourier"
+
+[[lean_lib]]
+name = "FHKLScalarPoissonBoundary"
+
+[[lean_lib]]
+name = "FHKLNonsmoothExact"
+
+[[lean_lib]]
+name = "FHKLUniformWeightExact"
+
+[[lean_lib]]
+name = "FHKLCotSharpFinite"
+
+[[lean_lib]]
+name = "FHKLUniformWeightH1"
+
+[[lean_lib]]
+name = "FHKLUniformScaleKernel"
+
+[[lean_lib]]
+name = "FHKLUniformScaleExact"
+
+[[lean_lib]]
+name = "FHKLUniformDini"
+
+[[lean_lib]]
+name = "FHKLWitnessFiniteExact"
+
+[[lean_lib]]
+name = "FHKLVectorMarkov"
+
+[[lean_lib]]
+name = "FHKLHarrisExamples"
+
+[[lean_lib]]
+name = "FHKLGeneralCornerRemainder"
+
+[[lean_lib]]
+name = "FHKLGeneralCornerAffine"
+
+[[lean_lib]]
+name = "FHKLGeneralCornerExact"
+
+[[lean_lib]]
+name = "FHKLGeneralCornerLimits"
+
+[[lean_lib]]
+name = "FHKLGeneralCornerUpper"
+
+[[lean_lib]]
+name = "FHKLGeneralNormalFamily"
+
+[[lean_lib]]
+name = "FHKLDiniCorner"
+
+[[lean_lib]]
+name = "FHKLParallelogramCriterion"
+
+[[lean_lib]]
+name = "FHKLOppositeSigns"
+
+[[lean_lib]]
+name = "FHKLAlignedRootLimit"
+
+[[lean_lib]]
+name = "FHKLAlignedParallelogram"
+
+[[lean_lib]]
+name = "FHKLScalarExplicitTail"
+
+[[lean_lib]]
+name = "FHKLScalarCornerUniform"
+
+[[lean_lib]]
+name = "FHKLCircleGaussian"
+
+[[lean_lib]]
+name = "FHKLStirlingUpper"
+
+[[lean_lib]]
+name = "FHKLScalarOrderUpper"
+
+[[lean_lib]]
+name = "FHKLSymmetricRelative"
+
+[[lean_lib]]
+name = "FHKLScalarOrderLower"
+
+[[lean_lib]]
+name = "FHKLCayleyCircle"
+
+[[lean_lib]]
+name = "FHKLHarrisOrderUpper"
+
+[[lean_lib]]
+name = "FHKLWeightedCollisions"
+
+[[lean_lib]]
+name = "FHKLHarrisOrderLower"
+
+[[lean_lib]]
+name = "FHKLNormCornerSlopes"
+
+[[lean_lib]]
+name = "FHKLNormCornerWeight"
+
+[[lean_lib]]
+name = "FHKLNormCornersTranslated"
+
+[[lean_lib]]
+name = "FHKLExactQuotient"
+
+[[lean_lib]]
+name = "FHKLCircleLaplace"
+
+[[lean_lib]]
+name = "FHKLFineCircleAverage"
+
+[[lean_lib]]
+name = "FHKLExactGrowingUpper"
+
+[[lean_lib]]
+name = "FHKLGrowingExact"
+
+[[lean_lib]]
+name = "FHKLPowerRemainder"
+
+[[lean_lib]]
+name = "FHKLFiniteLpDini"
+
+[[lean_lib]]
+name = "FHKLFiniteDimensionalCorollary"
+
+[[lean_lib]]
+name = "FHKLBlockSmooth"
+
+[[lean_lib]]
+name = "FHKLReflexiveTransport"
+
+[[lean_lib]]
+name = "FHKLSmoothBadBlocks"
+
+[[lean_lib]]
+name = "FHKLBlockReflexive"
+
+[[lean_lib]]
+name = "FHKLExactSmoothnessDichotomy"
+
+[[lean_lib]]
+name = "FHKLSmoothCircleWitness"
+
+[[lean_lib]]
+name = "FHKLShiftedBernstein"
+
+[[lean_lib]]
+name = "FHKLSmoothPoissonLimit"
+
+[[lean_lib]]
+name = "FHKLSmoothPoissonAffine"
+
+[[lean_lib]]
+name = "FHKLSmoothPoissonFirstVariation"
+
+[[lean_lib]]
+name = "FHKLSmoothEntire"
+
+[[lean_lib]]
+name = "FHKLSmoothJetUpper"
+
+[[lean_lib]]
+name = "FHKLSmoothCircleExact"
+
+[[lean_lib]]
+name = "FHKLRSInterpolation"
+
+[[lean_lib]]
+name = "FHKLRSSmallDegrees"
+
+[[lean_lib]]
+name = "FHKLRSLowerExact"
+
+[[lean_lib]]
+name = "FHKLRSRationalKernel"
+
+[[lean_lib]]
+name = "FHKLRSHarrisPoisson"
+
+[[lean_lib]]
+name = "FHKLRSRadialIntegral"
+
+[[lean_lib]]
+name = "FHKLRSUpperExact"
+
+[[lean_lib]]
+name = "FHKLStabilityWindow"
+
+[[lean_lib]]
+name = "FHKLStabilityWindowBounds"
+
+[[lean_lib]]
+name = "FHKLStabilityConvolution"
+
+[[lean_lib]]
+name = "FHKLStabilityDeconvExact"
+
+[[lean_lib]]
+name = "FHKLStabilityUpperPlanar"
+
+[[lean_lib]]
+name = "FHKLStabilityNormRealization"
+
+[[lean_lib]]
+name = "FHKLStabilityTangent"
+
+[[lean_lib]]
+name = "FHKLStabilityLogNorm"
+
+[[lean_lib]]
+name = "FHKLStabilityGaussianHide"
+
+[[lean_lib]]
+name = "FHKLStabilityOscillation"
+
+[[lean_lib]]
+name = "FHKLStabilityOscDeriv"
+
+[[lean_lib]]
+name = "FHKLStabilityCompensation"
+
+[[lean_lib]]
+name = "FHKLStabilityPrimitive"
+
+[[lean_lib]]
+name = "FHKLStabilityLogistic"
+
+[[lean_lib]]
+name = "FHKLStabilityPlaneLink"
+
+[[lean_lib]]
+name = "FHKLStabilityWindowDecay"
+
+[[lean_lib]]
+name = "FHKLStabilityOscTails"
+
+[[lean_lib]]
+name = "FHKLStabilityOscMass"
+
+[[lean_lib]]
+name = "FHKLStabilityLowerPlanar"

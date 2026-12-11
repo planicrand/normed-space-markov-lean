@@ -1,0 +1,22 @@
+'FHKL.MarkovV091.Spectral.sechCDF_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.sechKernel_eq_sin_CDF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.sech_slope_eq_integral_CDF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_pressure_second_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_spectrum_second_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.sech_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_spectral_curvature_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_spectral_curvature_lower_rigid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.logProfile_one_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.sech_shifted_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.sech_score_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_pressure_curvature_lower_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FHKL.MarkovV091.Spectral.profile_eq_log_diamond_of_ae_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.planar_spectral_curvature_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.square_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.euclidean_curvature_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.diamond_curvature_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FHKL.MarkovV091.Spectral.paper_spectral_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
